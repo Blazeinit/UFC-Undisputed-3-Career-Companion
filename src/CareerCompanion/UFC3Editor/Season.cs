@@ -56,7 +56,7 @@ internal class Season
 			string path = WinFile(settings, c, p);
 			if (File.Exists(path) && int.TryParse(File.ReadAllText(path), out var result2) && (result2 == 7 || result2 == 1 || result2 == 2 || result2 == 5 || result2 == 4))
 			{
-				return Finish093.Preference(result2);
+				return FightResult.Preference(result2);
 			}
 		}
 		catch (IOException)
@@ -105,7 +105,7 @@ internal class Season
 					2 => "L", 
 					1 => "W", 
 					_ => "D", 
-				} + " / " + Finish093.Name(num3));
+				} + " / " + FightResult.Name(num3));
 			}
 		}
 		recent = string.Join("    ", list);

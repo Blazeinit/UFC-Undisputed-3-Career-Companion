@@ -53,10 +53,10 @@ public partial class EditorForm
 		Panel val8 = val7;
 		Label val9 = new Label();
 		val9.Dock = (DockStyle)5;
-		val9.ForeColor = Mint07;
+		val9.ForeColor = Mint;
 		val9.TextAlign = (ContentAlignment)64;
 		val9.Font = new Font("Segoe UI", 9f, (FontStyle)1);
-		tracking07 = val9;
+		tracking = val9;
 		CheckBox val10 = new CheckBox();
 		val10.Text = "Auto track";
 		val10.Width = 104;
@@ -65,24 +65,24 @@ public partial class EditorForm
 		val10.Padding = new Padding(10, 0, 0, 0);
 		val10.ForeColor = Ink.Light;
 		val10.Font = new Font("Segoe UI", 9f);
-		auto07 = val10;
-		val8.Controls.Add(tracking07);
-		val8.Controls.Add(auto07);
+		autoTrack = val10;
+		val8.Controls.Add(tracking);
+		val8.Controls.Add(autoTrack);
 		val4.Controls.Add(val8, 1, 0);
 		SmoothPanel smoothPanel = new SmoothPanel();
 		smoothPanel.Dock = (DockStyle)5;
 		smoothPanel.Margin = new Padding(3, 0, 3, 9);
-		metrics07 = smoothPanel;
-		metrics07.Paint += new PaintEventHandler(DrawMetrics07);
-		val4.Controls.Add(metrics07, 0, 1);
-		val4.SetColumnSpan(metrics07, 2);
+		metricsPanel = smoothPanel;
+		metricsPanel.Paint += new PaintEventHandler(DrawMetrics);
+		val4.Controls.Add(metricsPanel, 0, 1);
+		val4.SetColumnSpan(metricsPanel, 2);
 		SmoothPanel smoothPanel2 = new SmoothPanel();
 		smoothPanel2.Dock = (DockStyle)5;
 		smoothPanel2.BackColor = Ink.Card;
 		smoothPanel2.Margin = new Padding(3, 0, 7, 0);
-		bio07 = smoothPanel2;
-		bio07.Paint += new PaintEventHandler(DrawBio07);
-		val4.Controls.Add(bio07, 0, 2);
+		bioPanel = smoothPanel2;
+		bioPanel.Paint += new PaintEventHandler(DrawBio);
+		val4.Controls.Add(bioPanel, 0, 2);
 		TableLayoutPanel val11 = new TableLayoutPanel();
 		val11.Dock = (DockStyle)5;
 		val11.RowCount = 4;
@@ -111,12 +111,12 @@ public partial class EditorForm
 		val12.Dock = (DockStyle)5;
 		val12.TextAlign = (ContentAlignment)16;
 		val12.ForeColor = Ink.Light;
-		controls.Add((historyTitle100 = val12), 0, 0);
-		history07.CellMouseClick += delegate (object sender, DataGridViewCellMouseEventArgs e)
+		controls.Add((historyTitle = val12), 0, 0);
+		fightHistory.CellMouseClick += delegate (object sender, DataGridViewCellMouseEventArgs e)
 		{
-			if ((int)e.Button == 2097152 && e.RowIndex >= 0 && season07 != null && ruleFile != null)
+			if ((int)e.Button == 2097152 && e.RowIndex >= 0 && careerSeason != null && ruleFile != null)
 			{
-				int num3 = season07.n - 1 - e.RowIndex;
+				int num3 = careerSeason.n - 1 - e.RowIndex;
 				int num4 = 119868 + num3 * 28;
 				if (fighter.Caf[num4 + 8] == 1)
 				{
@@ -126,15 +126,15 @@ public partial class EditorForm
 					foreach (int num5 in array4)
 					{
 						int choice = num5;
-						ToolStripMenuItem val19 = new ToolStripMenuItem((choice == 0) ? ("Use game result (" + Method07(fighter.Caf[num4 + 9]) + ")") : Method07(choice));
-						val19.Checked = choice != 0 && Method07(choice) == Method07(season07.methods[num3]);
+						ToolStripMenuItem val19 = new ToolStripMenuItem((choice == 0) ? ("Use game result (" + MethodName(fighter.Caf[num4 + 9]) + ")") : MethodName(choice));
+						val19.Checked = choice != 0 && MethodName(choice) == MethodName(careerSeason.methods[num3]);
 						val19.Click += delegate
 						{
 							Guard(delegate
 							{
 								Directory.CreateDirectory(Path.GetDirectoryName(path));
 								string text2 = path + "." + Guid.NewGuid().ToString("N");
-								File.WriteAllText(text2, Finish093.Preference(choice).ToString());
+								File.WriteAllText(text2, FightResult.Preference(choice).ToString());
 								if (File.Exists(path))
 								{
 									File.Replace(text2, path, null);
@@ -143,7 +143,7 @@ public partial class EditorForm
 								{
 									File.Move(text2, path);
 								}
-								Preview65();
+								PreviewRealism();
 								RefreshHome();
 								status.Text = "Win method updated in the editor only. Game save unchanged.";
 							});
@@ -161,22 +161,22 @@ public partial class EditorForm
 				}
 			}
 		};
-		history07.ReadOnly = true;
-		history07.RowTemplate.Height = 42;
-		history07.ColumnHeadersHeight = 29;
-		history07.Font = new Font("Segoe UI", 10f);
-		history07.Margin = Padding.Empty;
-		history07.SelectionMode = (DataGridViewSelectionMode)1;
+		fightHistory.ReadOnly = true;
+		fightHistory.RowTemplate.Height = 42;
+		fightHistory.ColumnHeadersHeight = 29;
+		fightHistory.Font = new Font("Segoe UI", 10f);
+		fightHistory.Margin = Padding.Empty;
+		fightHistory.SelectionMode = (DataGridViewSelectionMode)1;
 		string[] array2 = new string[5] { "Result", "Opponent", "Method", "Rd", "Time" };
 		foreach (string text in array2)
 		{
-			history07.Columns.Add(text, text);
+			fightHistory.Columns.Add(text, text);
 		}
 		int[] array3 = new int[5] { 70, 157, 105, 46, 64 };
 		for (int k = 0; k < 5; k++)
 		{
-			history07.Columns[k].FillWeight = array3[k];
-			history07.Columns[k].MinimumWidth = k switch
+			fightHistory.Columns[k].FillWeight = array3[k];
+			fightHistory.Columns[k].MinimumWidth = k switch
 			{
 				4 => 59, 
 				3 => 42, 
@@ -187,18 +187,18 @@ public partial class EditorForm
 		val13.Dock = (DockStyle)5;
 		val13.Margin = Padding.Empty;
 		Panel val14 = val13;
-		val14.Controls.Add(history07);
+		val14.Controls.Add(fightHistory);
 		SmoothPanel smoothPanel3 = new SmoothPanel();
 		smoothPanel3.Dock = (DockStyle)5;
 		smoothPanel3.BackColor = Ink.Page;
-		debut100 = smoothPanel3;
-		val14.Controls.Add(debut100);
-		debut100.BringToFront();
-		debut100.Paint += delegate (object sender, PaintEventArgs e)
+		debutPanel = smoothPanel3;
+		val14.Controls.Add(debutPanel);
+		debutPanel.BringToFront();
+		debutPanel.Paint += delegate (object sender, PaintEventArgs e)
 		{
 			Graphics graphics = e.Graphics;
-			int width = debut100.Width;
-			int height = debut100.Height;
+			int width = debutPanel.Width;
+			int height = debutPanel.Height;
 			if (width < 120 || height < 45 || fighter == null)
 			{
 				return;
@@ -229,93 +229,93 @@ public partial class EditorForm
 		val15.TextAlign = (ContentAlignment)16;
 		val15.Font = new Font("Segoe UI", 9f);
 		val15.Margin = Padding.Empty;
-		note07 = val15;
-		results.Controls.Add(note07, 0, 3);
+		trackingNote = val15;
+		results.Controls.Add(trackingNote, 0, 3);
 		SmoothPanel smoothPanel4 = new SmoothPanel();
 		smoothPanel4.Dock = (DockStyle)5;
 		smoothPanel4.Margin = Padding.Empty;
 		smoothPanel4.BackColor = Ink.Card;
-		breakdown07 = smoothPanel4;
-		breakdown07.Paint += new PaintEventHandler(DrawWins07);
-		results.Controls.Add(breakdown07, 0, 2);
+		breakdownPanel = smoothPanel4;
+		breakdownPanel.Paint += new PaintEventHandler(DrawWinBreakdown);
+		results.Controls.Add(breakdownPanel, 0, 2);
 		val4.Controls.Add(results, 1, 2);
-		story07 = Btn("Edit backstory", delegate
+		storyButton = Btn("Edit backstory", delegate
 		{
-			Guard(EditStory07);
+			Guard(EditBackstory);
 		});
-		review07 = Btn("Review realism", delegate
+		reviewRealismButton = Btn("Review realism", delegate
 		{
 			tabs.SelectedIndex = 8;
 		});
-		Button obj = story07;
-		Padding margin = (review07.Margin = new Padding(3, 9, 4, 6));
+		Button obj = storyButton;
+		Padding margin = (reviewRealismButton.Margin = new Padding(3, 9, 4, 6));
 		obj.Margin = margin;
-		review07.BackColor = Ink.Red;
-		val4.Controls.Add(Pair10(view10 = Btn("Fight card", delegate
+		reviewRealismButton.BackColor = Ink.Red;
+		val4.Controls.Add(ButtonPair(viewCardButton = Btn("Fight card", delegate
 		{
-			ShowCard10(!card10);
-		}), story07), 0, 3);
-		val4.Controls.Add(Pair10(press10 = Btn("Press room", delegate
+			ShowFightCard(!showingCard);
+		}), storyButton), 0, 3);
+		val4.Controls.Add(ButtonPair(pressButton = Btn("Press room", delegate
 		{
-			Guard(Press10);
-		}), review07), 1, 3);
+			Guard(PressConference);
+		}), reviewRealismButton), 1, 3);
 		this.Shown += delegate
 		{
-			Animate10();
+			AnimateCard();
 		};
-		history07.CellClick += delegate (object o, DataGridViewCellEventArgs e)
+		fightHistory.CellClick += delegate (object o, DataGridViewCellEventArgs e)
 		{
 			if (e.RowIndex >= 0)
 			{
-				row10 = e.RowIndex;
-				ShowCard10(show: true);
+				cardRow = e.RowIndex;
+				ShowFightCard(show: true);
 			}
 		};
 		tabs.SelectedIndexChanged += delegate
 		{
 			if (tabs.SelectedIndex == 9)
 			{
-				Animate10();
+				AnimateCard();
 			}
 		};
 		this.FormClosed += delegate
 		{
-			if (guest10 != null)
+			if (cardOpponentPhoto != null)
 			{
-				guest10.Dispose();
+				cardOpponentPhoto.Dispose();
 			}
-			(motion10).Dispose();
+			(cardMotion).Dispose();
 		};
 		Timer val17 = new Timer();
 		val17.Interval = 2200;
 		Timer timer = val17;
 		timer.Tick += delegate
 		{
-			Tick07();
+			TickDashboard();
 		};
-		auto07.CheckedChanged += delegate
+		autoTrack.CheckedChanged += delegate
 		{
-			watch07 = new SaveWatch();
-			Tick07();
+			saveWatch = new SaveWatch();
+			TickDashboard();
 		};
 		timer.Start();
 		this.FormClosed += delegate
 		{
 			(timer).Dispose();
-			if (face07 != null)
+			if (facePhoto != null)
 			{
-				face07.Dispose();
+				facePhoto.Dispose();
 			}
 		};
 	}
 
-	private void Track07(string text, bool ok)
+	private void SetTracking(string text, bool ok)
 	{
-		tracking07.Text = text;
-		tracking07.ForeColor = (ok ? Mint07 : Ink.Gold);
+		tracking.Text = text;
+		tracking.ForeColor = (ok ? Mint : Ink.Gold);
 	}
 
-	private void Tick07()
+	private void TickDashboard()
 	{
 		if (!this.Enabled || loading || !this.Visible || this.IsDisposed)
 		{
@@ -323,27 +323,27 @@ public partial class EditorForm
 		}
 		if (this.fighter == null || !this.fighter.Career)
 		{
-			Track07("Select a career", ok: false);
+			SetTracking("Select a career", ok: false);
 			return;
 		}
-		if (!auto07.Checked)
+		if (!autoTrack.Checked)
 		{
-			Track07("Tracking off", ok: false);
+			SetTracking("Tracking off", ok: false);
 			return;
 		}
-		bool flag = dirty || save65.Enabled || stats.IsCurrentCellInEditMode || tech.IsCurrentCellInEditMode || background.IsCurrentCellInEditMode;
+		bool flag = dirty || saveRealismButton.Enabled || stats.IsCurrentCellInEditMode || tech.IsCurrentCellInEditMode || background.IsCurrentCellInEditMode;
 		try
 		{
-			Fighter fighter = watch07.Poll(this.fighter, flag);
+			Fighter fighter = saveWatch.Poll(this.fighter, flag);
 			if (flag)
 			{
-				Track07("Paused for edits", ok: false);
+				SetTracking("Paused for edits", ok: false);
 				return;
 			}
 			if (fighter != null)
 			{
-				Season season = new Season(fighter.Caf, switches.Select((CheckBox x) => x.Checked).ToArray(), (int)startAge.Value, applied65);
-				bool flag2 = season07 == null || season.key != season07.key;
+				Season season = new Season(fighter.Caf, switches.Select((CheckBox x) => x.Checked).ToArray(), (int)startAge.Value, appliedRealism);
+				bool flag2 = careerSeason == null || season.key != careerSeason.key;
 				foreach (Fighter item in fighters.Items)
 				{
 					if (item.ListPath == fighter.ListPath && item.Record == null)
@@ -357,40 +357,40 @@ public partial class EditorForm
 				this.fighter.RawBank = fighter.RawBank;
 				banner.Current = null;
 				LoadFighter();
-				if (flag2 && season07.n > 0)
+				if (flag2 && careerSeason.n > 0)
 				{
-					Flash10();
+					FlashOverlay();
 				}
 				watchText = (flag2 ? "History updated  " : "Save synced  ") + DateTime.Now.ToString("HH:mm");
 				status.Text = (flag2 ? "Fight history changed. Review the latest result in Dashboard. No edits applied." : "Career save refreshed. No edits applied.");
 			}
-			Track07((watchText.Length > 0) ? watchText : "●   Watching save", ok: true);
+			SetTracking((watchText.Length > 0) ? watchText : "●   Watching save", ok: true);
 		}
 		catch (InvalidDataException ex)
 		{
-			Track07(ex.Message.StartsWith("Fighter changed") ? "Reload saves" : "Waiting for valid save", ok: false);
+			SetTracking(ex.Message.StartsWith("Fighter changed") ? "Reload saves" : "Waiting for valid save", ok: false);
 		}
 		catch (IOException)
 		{
-			Track07("Waiting for save", ok: false);
+			SetTracking("Waiting for save", ok: false);
 		}
 		catch (UnauthorizedAccessException)
 		{
-			Track07("Cannot read save", ok: false);
+			SetTracking("Cannot read save", ok: false);
 		}
 		catch (Exception)
 		{
-			auto07.Checked = false;
-			Track07("Reload saves", ok: false);
+			autoTrack.Checked = false;
+			SetTracking("Reload saves", ok: false);
 		}
 	}
 
-	private static string Method07(int m)
+	private static string MethodName(int m)
 	{
-		return Finish093.Name(m);
+		return FightResult.Name(m);
 	}
 
-	internal static string Opponent07(byte[] ranking, Roster r, int entry)
+	internal static string OpponentName(byte[] ranking, Roster r, int entry)
 	{
 		int num = 16 + 56 * entry;
 		if (ranking == null || ranking.Length < num + 56 || Binary.Name(ranking, 0, 8) != "Ranking" || entry >= Binary.U32(ranking, 12))
@@ -405,13 +405,13 @@ public partial class EditorForm
 		return value;
 	}
 
-	private string Default07()
+	private string DefaultBackstory()
 	{
 		if (fighter != null && fighter.Record != null)
 		{
-			return Bio100.Text(fighter.Name);
+			return Biography.Text(fighter.Name);
 		}
-		if (dan07)
+		if (isDanLeblanc)
 		{
 			return "At a Sydney gym, Dan was always the last to leave. His coach called him The Dragon because he saved his fire for the final round. At 27, he’s taking that patience into the middleweight division.";
 		}
@@ -426,26 +426,26 @@ public partial class EditorForm
 	{
 		banner.Record = null;
 		banner.Invalidate();
-		if (bio07 == null)
+		if (bioPanel == null)
 		{
 			return;
 		}
-		watch07 = new SaveWatch();
+		saveWatch = new SaveWatch();
 		watchText = "";
-		season07 = null;
+		careerSeason = null;
 		booking = null;
 		storyFile = null;
-		history07.Rows.Clear();
-		if (face07 != null)
+		fightHistory.Rows.Clear();
+		if (facePhoto != null)
 		{
-			face07.Dispose();
+			facePhoto.Dispose();
 		}
-		face07 = ((fighter == null) ? null : Portrait.For(fighter, large: true));
-		dan07 = fighter != null && fighter.Name.Equals("Dan Leblanc", StringComparison.OrdinalIgnoreCase);
-		limit07 = CareerLength.Count(paramSource);
-		age07 = (int)startAge.Value;
-		storyText = Default07();
-		note07.Text = ((fighter != null && fighter.Pending) ? "Finish career setup in-game, save, then choose Reload saves." : "Select a career to track saved fights.");
+		facePhoto = ((fighter == null) ? null : Portrait.For(fighter, large: true));
+		isDanLeblanc = fighter != null && fighter.Name.Equals("Dan Leblanc", StringComparison.OrdinalIgnoreCase);
+		careerFights = CareerLength.Count(paramSource);
+		startingAge = (int)startAge.Value;
+		storyText = DefaultBackstory();
+		trackingNote.Text = ((fighter != null && fighter.Pending) ? "Finish career setup in-game, save, then choose Reload saves." : "Select a career to track saved fights.");
 		if (fighter != null)
 		{
 			string text = Binary.Identity(root, fighter);
@@ -470,11 +470,11 @@ public partial class EditorForm
 		{
 			try
 			{
-				Season season = (season07 = Current65());
+				Season season = (careerSeason = CurrentSeason());
 				banner.Record = season;
 				banner.Invalidate();
 				byte[] ranking = null;
-				byte[] extra = Extra07.Read(root, fighter.Caf);
+				byte[] extra = CareerExtra.Read(root, fighter.Caf);
 				try
 				{
 					ranking = File.ReadAllBytes(Binary.Asset(root, "DAT\\careermode\\career_ranking.bin"));
@@ -485,14 +485,14 @@ public partial class EditorForm
 				catch (UnauthorizedAccessException)
 				{
 				}
-				booking = Match09.Read(fighter.Caf, extra, ranking, roster);
+				booking = Matchup.Read(fighter.Caf, extra, ranking, roster);
 				for (int num = season.n - 1; num >= 0; num--)
 				{
 					int num2 = 119868 + num * 28;
 					byte[] caf = fighter.Caf;
-					int num3 = Extra07.Resolve(caf, (Binary.U16(caf, num2) == 1000) ? (num2 + 2) : num2, extra);
+					int num3 = CareerExtra.Resolve(caf, (Binary.U16(caf, num2) == 1000) ? (num2 + 2) : num2, extra);
 					int num4 = caf[num2 + 8];
-					DataGridViewRow val = history07.Rows[history07.Rows.Add(new object[5]
+					DataGridViewRow val = fightHistory.Rows[fightHistory.Rows.Add(new object[5]
 					{
 						num4 switch
 						{
@@ -500,60 +500,60 @@ public partial class EditorForm
 							1 => "WIN", 
 							_ => "DRAW", 
 						},
-						Opponent07(ranking, roster, num3),
-						Method07(season.methods[num]),
+						OpponentName(ranking, roster, num3),
+						MethodName(season.methods[num]),
 						(caf[num2 + 5] == 0) ? "—" : caf[num2 + 5].ToString(),
-						Finish093.Time(caf, num2)
+						FightResult.Time(caf, num2)
 					})];
 					if (season.methods[num] != caf[num2 + 9])
 					{
 						val.Cells[2].Style.ForeColor = Ink.Gold;
-						val.Cells[2].ToolTipText = "Edited result. Game recorded " + Method07(caf[num2 + 9]) + ". Right-click to restore.";
+						val.Cells[2].ToolTipText = "Edited result. Game recorded " + MethodName(caf[num2 + 9]) + ". Right-click to restore.";
 					}
 					val.Cells[0].Style.ForeColor = num4 switch
 					{
 						2 => Color.Salmon, 
-						1 => Mint07, 
+						1 => Mint, 
 						_ => Ink.Gold, 
 					};
 					val.Cells[1].ToolTipText = string.Concat(val.Cells[1].Value, "   /   Career entry ", num3);
 				}
-				history07.ClearSelection();
-				note07.Text = ((!switches[0].Checked) ? "Realism off    /    No automatic changes to your fighter." : ((season.changed ? "REVIEW    /    " : "REALISM    /    ") + season.effects.Trim().Replace("\n", "    •    ")));
+				fightHistory.ClearSelection();
+				trackingNote.Text = ((!switches[0].Checked) ? "Realism off    /    No automatic changes to your fighter." : ((season.changed ? "REVIEW    /    " : "REALISM    /    ") + season.effects.Trim().Replace("\n", "    •    ")));
 			}
 			catch (InvalidDataException ex5)
 			{
-				note07.Text = ex5.Message;
+				trackingNote.Text = ex5.Message;
 			}
 		}
-		if (booking != null && season07 != null && !switches[0].Checked)
+		if (booking != null && careerSeason != null && !switches[0].Checked)
 		{
-			note07.Text = "Up next    /    " + booking.name + "      •      Realism off";
+			trackingNote.Text = "Up next    /    " + booking.name + "      •      Realism off";
 		}
-		story07.Enabled = storyFile != null;
-		review07.Enabled = fighter != null && fighter.Career;
-		review07.Text = ((season07 != null && season07.changed) ? "Review pending effects" : "Review realism");
-		Track07((season07 == null) ? "No career data" : (auto07.Checked ? "●   Watching save" : "Tracking off"), season07 != null && auto07.Checked);
-		metrics07.Invalidate();
-		bio07.Invalidate();
-		breakdown07.Invalidate();
+		storyButton.Enabled = storyFile != null;
+		reviewRealismButton.Enabled = fighter != null && fighter.Career;
+		reviewRealismButton.Text = ((careerSeason != null && careerSeason.changed) ? "Review pending effects" : "Review realism");
+		SetTracking((careerSeason == null) ? "No career data" : (autoTrack.Checked ? "●   Watching save" : "Tracking off"), careerSeason != null && autoTrack.Checked);
+		metricsPanel.Invalidate();
+		bioPanel.Invalidate();
+		breakdownPanel.Invalidate();
 		RefreshSocial();
-		row10 = ((booking != null) ? (-1) : 0);
-		view10.Enabled = booking != null || history07.Rows.Count > 0;
-		press10.Enabled = season07 != null;
-		bool flag = fighter != null && season07 != null && season07.n == 0;
-		history07.Visible = !flag;
-		debut100.Visible = flag;
-		historyTitle100.Text = ((fighter != null && season07 != null && season07.n == 0) ? "BEFORE THE DEBUT     /     FIGHTER PROFILE" : "FIGHT HISTORY      /      Right-click a win to edit");
-		debut100.Invalidate();
-		ShowCard10(view10.Enabled);
+		cardRow = ((booking != null) ? (-1) : 0);
+		viewCardButton.Enabled = booking != null || fightHistory.Rows.Count > 0;
+		pressButton.Enabled = careerSeason != null;
+		bool flag = fighter != null && careerSeason != null && careerSeason.n == 0;
+		fightHistory.Visible = !flag;
+		debutPanel.Visible = flag;
+		historyTitle.Text = ((fighter != null && careerSeason != null && careerSeason.n == 0) ? "BEFORE THE DEBUT     /     FIGHTER PROFILE" : "FIGHT HISTORY      /      Right-click a win to edit");
+		debutPanel.Invalidate();
+		ShowFightCard(viewCardButton.Enabled);
 	}
 
-	private void DrawWins07(object sender, PaintEventArgs e)
+	private void DrawWinBreakdown(object sender, PaintEventArgs e)
 	{
-		int width = breakdown07.Width;
-		int height = breakdown07.Height;
-		if (height < 50 || width < 40 || season07 == null)
+		int width = breakdownPanel.Width;
+		int height = breakdownPanel.Height;
+		if (height < 50 || width < 40 || careerSeason == null)
 		{
 			return;
 		}
@@ -563,18 +563,18 @@ public partial class EditorForm
 		Color[] array3 = new Color[4]
 		{
 			Color.FromArgb(250, 65, 80),
-			Mint07,
+			Mint,
 			Ink.Gold,
 			Ink.Dim
 		};
-		for (int i = 0; i < season07.n; i++)
+		for (int i = 0; i < careerSeason.n; i++)
 		{
 			int num = 119868 + 28 * i;
 			byte[] caf = fighter.Caf;
 			if (caf[num + 8] == 1)
 			{
 				int num2;
-				switch (season07.methods[i])
+				switch (careerSeason.methods[i])
 				{
 				default:
 					num2 = 3;
@@ -597,7 +597,7 @@ public partial class EditorForm
 				array[num2]++;
 			}
 		}
-		if (season07.n == 0)
+		if (careerSeason.n == 0)
 		{
 			Studio.Fade(graphics, new Rectangle(0, 0, width, height), Ink.Black, Ink.Card, 0f);
 			Ink.Type(graphics, "CAMP REPORT     /     STRONGEST ATTRIBUTES", "Segoe UI", 11f, Ink.Gold, new Rectangle(18, 4, width - 28, 23), (FontStyle)1, 0);
@@ -605,14 +605,14 @@ public partial class EditorForm
 			int num4 = 0;
 			{
 				foreach (int item in (from v in Enumerable.Range(0, 22)
-					orderby season07.ratings[v] descending
+					orderby careerSeason.ratings[v] descending
 					select v).Take(num3))
 				{
 					int num5 = 26 + num4++ * ((height - 26) / num3);
-					int num6 = season07.ratings[item];
+					int num6 = careerSeason.ratings[item];
 					Ink.Type(graphics, Labels[item], "Segoe UI", 13f, Ink.Light, new Rectangle(18, num5, width / 2 - 14, 24), (FontStyle)1, 0);
 					Ink.Fill(graphics, Ink.Line, width / 2, num5 + 10, width / 2 - 66, 5);
-					Ink.Fill(graphics, Mint07, width / 2, num5 + 10, (int)((width / 2 - 66) * Math.Min(1f, num6 / 100f) * phase10), 5);
+					Ink.Fill(graphics, Mint, width / 2, num5 + 10, (int)((width / 2 - 66) * Math.Min(1f, num6 / 100f) * cardPhase), 5);
 					Ink.Type(graphics, num6.ToString(), "Segoe UI", 14f, Ink.Light, new Rectangle(width - 50, num5, 48, 24), (FontStyle)1, 0);
 				}
 				return;
@@ -639,11 +639,11 @@ public partial class EditorForm
 		{
 			if (array[j] != 0)
 			{
-				float num13 = 360f * array[j] / Math.Max(1, season07.w);
+				float num13 = 360f * array[j] / Math.Max(1, careerSeason.w);
 				Pen val2 = new Pen(array3[j], num11);
 				try
 				{
-					graphics.DrawArc(val2, num9, num10, num8, num8, num12, ((num13 == 360f) ? 360f : (num13 - 2f)) * phase10);
+					graphics.DrawArc(val2, num9, num10, num8, num8, num12, ((num13 == 360f) ? 360f : (num13 - 2f)) * cardPhase);
 				}
 				finally
 				{
@@ -652,8 +652,8 @@ public partial class EditorForm
 				num12 += num13;
 			}
 		}
-		int num14 = ((season07.w != 0) ? ((int)Math.Round(100.0 * (array[0] + array[1]) / season07.w)) : 0);
-		Ink.Type(graphics, (season07.w == 0) ? "—" : (num14 + "%"), "Impact", (num8 >= 80) ? 23 : 15, Ink.Light, new Rectangle(num9, num10 - ((num8 >= 80) ? 8 : 0), num8, num8), 0, (TextFormatFlags)1);
+		int num14 = ((careerSeason.w != 0) ? ((int)Math.Round(100.0 * (array[0] + array[1]) / careerSeason.w)) : 0);
+		Ink.Type(graphics, (careerSeason.w == 0) ? "—" : (num14 + "%"), "Impact", (num8 >= 80) ? 23 : 15, Ink.Light, new Rectangle(num9, num10 - ((num8 >= 80) ? 8 : 0), num8, num8), 0, (TextFormatFlags)1);
 		if (num8 >= 80)
 		{
 			Ink.Type(graphics, "FINISH", "Segoe UI", 10f, Ink.Dim, new Rectangle(num9, height / 2 + 8, num8, 20), (FontStyle)1, (TextFormatFlags)1);
@@ -669,12 +669,12 @@ public partial class EditorForm
 		}
 	}
 
-	private void DrawMetrics07(object sender, PaintEventArgs e)
+	private void DrawMetrics(object sender, PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
-		int width = metrics07.Width;
-		int height = metrics07.Height;
-		Season season = season07;
+		int width = metricsPanel.Width;
+		int height = metricsPanel.Height;
+		Season season = careerSeason;
 		string[] array = new string[5]
 		{
 			(season != null && season.n == 60) ? "LAST 60   /   W–L–D" : "RECORD   /   W–L–D",
@@ -688,8 +688,8 @@ public partial class EditorForm
 			season.w + "–" + season.l + "–" + season.draw,
 			season.wins.ToString(),
 			season.ko.ToString(),
-			(age07 + season.year).ToString(),
-			season.year + 1 + " / " + ((limit07 > 0) ? (limit07 / 4).ToString() : "?")
+			(startingAge + season.year).ToString(),
+			season.year + 1 + " / " + ((careerFights > 0) ? (careerFights / 4).ToString() : "?")
 		});
 		for (int i = 0; i < 5; i++)
 		{
@@ -703,32 +703,32 @@ public partial class EditorForm
 			}
 			Ink.Fill(graphics, i switch
 			{
-				1 => Mint07, 
+				1 => Mint, 
 				0 => Studio.Hot, 
 				_ => Ink.Line, 
 			}, num, 0, 34, 3);
 			Ink.Type(graphics, array[i], "Segoe UI", 11f, Ink.Dim, new Rectangle(num + 12, 7, num2 - 17, 21), (FontStyle)1, 0);
-			Ink.Type(graphics, array2[i], "Segoe UI", 30f, (i == 1) ? Mint07 : ((i == 2 && season != null && season.ko > 0) ? Ink.Gold : Ink.Light), new Rectangle(num + 12, 26, num2 - 41, 49), (FontStyle)1, 0);
-			if (i == 4 && season != null && limit07 > 0)
+			Ink.Type(graphics, array2[i], "Segoe UI", 30f, (i == 1) ? Mint : ((i == 2 && season != null && season.ko > 0) ? Ink.Gold : Ink.Light), new Rectangle(num + 12, 26, num2 - 41, 49), (FontStyle)1, 0);
+			if (i == 4 && season != null && careerFights > 0)
 			{
 				Ink.Fill(graphics, Ink.Line, num, height - 4, num2, 4);
-				Ink.Fill(graphics, Ink.Red, num, height - 4, (int)(phase10 * Math.Min(num2, num2 * (season.year + 1) * 4 / limit07)), 4);
+				Ink.Fill(graphics, Ink.Red, num, height - 4, (int)(cardPhase * Math.Min(num2, num2 * (season.year + 1) * 4 / careerFights)), 4);
 			}
 		}
 	}
 
-	private void DrawBio07(object sender, PaintEventArgs e)
+	private void DrawBio(object sender, PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
-		int width = bio07.Width;
-		int height = bio07.Height;
+		int width = bioPanel.Width;
+		int height = bioPanel.Height;
 		if (width < 10 || height < 10)
 		{
 			return;
 		}
-		if (card10)
+		if (showingCard)
 		{
-			Poster10(graphics, width, height);
+			DrawPoster(graphics, width, height);
 			return;
 		}
 		int num = Math.Max(95, height - 139);
@@ -752,16 +752,16 @@ public partial class EditorForm
 		{
 			((IDisposable)val2)?.Dispose();
 		}
-		if (face07 != null)
+		if (facePhoto != null)
 		{
-			int num3 = ((face07.Width == 128) ? Math.Min(num, width / 2) : Math.Min((int)(num * 1.65), width * 11 / 10));
+			int num3 = ((facePhoto.Width == 128) ? Math.Min(num, width / 2) : Math.Min((int)(num * 1.65), width * 11 / 10));
 			graphics.InterpolationMode = (InterpolationMode)7;
-			graphics.DrawImage(face07, new Rectangle(width * 73 / 100 - num3 / 2, 2, num3, num3));
+			graphics.DrawImage(facePhoto, new Rectangle(width * 73 / 100 - num3 / 2, 2, num3, num3));
 		}
 		Studio.Fade(graphics, new Rectangle(0, num * 2 / 3, width, num / 3 + 1), Color.Transparent, Color.FromArgb(215, Ink.Black), 90f);
 		int num4 = num / 2;
 		int x = 18;
-		if (dan07)
+		if (isDanLeblanc)
 		{
 			Studio.Display(graphics, "THE", new Rectangle(x, num4 - 60, 65, 20), Studio.Hot);
 			Studio.Display(graphics, "DRAGON", new Rectangle(x, num4 - 34, width * 44 / 100, 41), Color.White);
@@ -770,8 +770,8 @@ public partial class EditorForm
 		{
 			Studio.Display(graphics, "PROFILE", new Rectangle(x, num4 - 34, width * 42 / 100, 32), Ink.Light);
 		}
-		Ink.Type(graphics, dan07 ? "MIDDLEWEIGHT" : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, 0);
-		Ink.Type(graphics, dan07 ? "Sydney, Australia" : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), 0, 0);
+		Ink.Type(graphics, isDanLeblanc ? "MIDDLEWEIGHT" : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, 0);
+		Ink.Type(graphics, isDanLeblanc ? "Sydney, Australia" : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), 0, 0);
 		if (booking != null && num > 211)
 		{
 			Ink.Fill(graphics, Ink.Black, 0, num - 39, width, 39);
@@ -780,7 +780,7 @@ public partial class EditorForm
 		}
 		graphics.Restore(val);
 		Ink.Fill(graphics, Studio.Hot, 15, num + 17, 15, 2);
-		Ink.Type(graphics, (fighter != null && fighter.Record != null && storyText == Default07()) ? "FIGHTER BIO" : "BACKSTORY", "Segoe UI", 12f, Ink.Light, new Rectangle(38, num + 8, width - 50, 20), (FontStyle)1, 0);
+		Ink.Type(graphics, (fighter != null && fighter.Record != null && storyText == DefaultBackstory()) ? "FIGHTER BIO" : "BACKSTORY", "Segoe UI", 12f, Ink.Light, new Rectangle(38, num + 8, width - 50, 20), (FontStyle)1, 0);
 		Font val3 = new Font("Segoe UI", (width > 395) ? 10.5f : 9.5f);
 		try
 		{
@@ -792,9 +792,9 @@ public partial class EditorForm
 		}
 	}
 
-	private void EditStory07()
+	private void EditBackstory()
 	{
-		ShowCard10(show: false);
+		ShowFightCard(show: false);
 		Form val = new Form();
 		val.Text = fighter.Name + "  /  Backstory";
 		val.Size = new Size(560, 350);
@@ -833,7 +833,7 @@ public partial class EditorForm
 			ok.SetBounds(380, 254, 140, 36);
 			Button reset = Btn("Use original", delegate
 			{
-				field.Text = Default07();
+				field.Text = DefaultBackstory();
 			});
 			reset.Dock = 0;
 			reset.SetBounds(18, 254, 140, 36);
@@ -861,7 +861,7 @@ public partial class EditorForm
 				{
 					Guard(delegate
 					{
-						Process.Start(Bio100.Source(athlete));
+						Process.Start(Biography.Source(athlete));
 					});
 				};
 				online.Click += async delegate
@@ -885,7 +885,7 @@ public partial class EditorForm
 						_ = 0;
 						try
 						{
-							string bio = await Task.Run(() => Bio100.Read(athlete));
+							string bio = await Task.Run(() => Biography.Read(athlete));
 							if (!dlg.IsDisposed)
 							{
 								field.Text = bio;
@@ -926,7 +926,7 @@ public partial class EditorForm
 				string text = field.Text.Trim();
 				if (text.Length == 0)
 				{
-					text = Default07();
+					text = DefaultBackstory();
 				}
 				Directory.CreateDirectory(Path.GetDirectoryName(storyFile));
 				string text2 = storyFile + "." + Guid.NewGuid().ToString("N");
@@ -940,8 +940,8 @@ public partial class EditorForm
 					File.Move(text2, storyFile);
 				}
 				storyText = text;
-				debut100.Invalidate();
-				bio07.Invalidate();
+				debutPanel.Invalidate();
+				bioPanel.Invalidate();
 				status.Text = "Backstory saved for " + fighter.Name + ".";
 			}
 		}
@@ -954,7 +954,7 @@ public partial class EditorForm
 		}
 	}
 
-	private Control Pair10(Button a, Button b)
+	private Control ButtonPair(Button a, Button b)
 	{
 		TableLayoutPanel val = new TableLayoutPanel();
 		val.Dock = (DockStyle)5;
@@ -971,81 +971,81 @@ public partial class EditorForm
 		return val2;
 	}
 
-	private void Animate10()
+	private void AnimateCard()
 	{
-		if (card10 && this.Visible && tabs.SelectedIndex == 9 && SystemInformation.IsMenuAnimationEnabled && !Environment.GetCommandLineArgs().Contains("--preview"))
+		if (showingCard && this.Visible && tabs.SelectedIndex == 9 && SystemInformation.IsMenuAnimationEnabled && !Environment.GetCommandLineArgs().Contains("--preview"))
 		{
-			motion10.Stop();
-			motion10.Tick -= Frame10;
-			motion10.Tick += Frame10;
-			phase10 = 0f;
-			start10 = Stopwatch.GetTimestamp();
-			motion10.Start();
+			cardMotion.Stop();
+			cardMotion.Tick -= AnimateCardFrame;
+			cardMotion.Tick += AnimateCardFrame;
+			cardPhase = 0f;
+			cardStart = Stopwatch.GetTimestamp();
+			cardMotion.Start();
 		}
 	}
 
-	private void Frame10(object sender, EventArgs e)
+	private void AnimateCardFrame(object sender, EventArgs e)
 	{
-		double num = Math.Min(1.0, (Stopwatch.GetTimestamp() - start10) / (Stopwatch.Frequency * 0.38));
-		phase10 = (float)(1.0 - Math.Pow(1.0 - num, 3.0));
+		double num = Math.Min(1.0, (Stopwatch.GetTimestamp() - cardStart) / (Stopwatch.Frequency * 0.38));
+		cardPhase = (float)(1.0 - Math.Pow(1.0 - num, 3.0));
 		if (num >= 1.0 || tabs.SelectedIndex != 9)
 		{
-			motion10.Stop();
-			phase10 = 1f;
+			cardMotion.Stop();
+			cardPhase = 1f;
 		}
-		bio07.Invalidate();
-		breakdown07.Invalidate();
-		metrics07.Invalidate();
+		bioPanel.Invalidate();
+		breakdownPanel.Invalidate();
+		metricsPanel.Invalidate();
 	}
 
-	private string Cell10(int col)
+	private string HistoryCell(int col)
 	{
-		if (row10 < 0 || row10 >= history07.Rows.Count)
+		if (cardRow < 0 || cardRow >= fightHistory.Rows.Count)
 		{
 			return "";
 		}
-		return Convert.ToString(history07.Rows[row10].Cells[col].Value);
+		return Convert.ToString(fightHistory.Rows[cardRow].Cells[col].Value);
 	}
 
-	private void ShowCard10(bool show)
+	private void ShowFightCard(bool show)
 	{
-		card10 = show && view10.Enabled;
-		view10.Text = (card10 ? "Fighter profile" : "Fight card");
-		if (guest10 != null)
+		showingCard = show && viewCardButton.Enabled;
+		viewCardButton.Text = (showingCard ? "Fighter profile" : "Fight card");
+		if (cardOpponentPhoto != null)
 		{
-			guest10.Dispose();
-			guest10 = null;
+			cardOpponentPhoto.Dispose();
+			cardOpponentPhoto = null;
 		}
-		if (!card10)
+		if (!showingCard)
 		{
-			motion10.Stop();
-			phase10 = 1f;
-			metrics07.Invalidate();
-			breakdown07.Invalidate();
+			cardMotion.Stop();
+			cardPhase = 1f;
+			metricsPanel.Invalidate();
+			breakdownPanel.Invalidate();
 		}
-		if (card10)
+		if (showingCard)
 		{
-			opponent10 = ((row10 < 0) ? booking.name : Cell10(1));
-			if (row10 < 0)
+			cardOpponent = ((cardRow < 0) ? booking.name : HistoryCell(1));
+			if (cardRow < 0)
 			{
-				guest10 = Art.Read(root, booking.id);
+				cardOpponentPhoto = Art.Read(root, booking.id);
 			}
 			else if (roster != null)
 			{
-				Donor donor = roster.Fighters.FirstOrDefault((Donor x) => x.Name == opponent10);
+				Donor donor = roster.Fighters.FirstOrDefault((Donor x) => x.Name == cardOpponent);
 				if (donor != null)
 				{
-					guest10 = DonorPhoto(donor);
+					cardOpponentPhoto = DonorPhoto(donor);
 				}
 			}
-			Animate10();
+			AnimateCard();
 		}
-		bio07.Invalidate();
+		bioPanel.Invalidate();
 	}
 
-	private void Poster10(Graphics g, int w, int h)
+	private void DrawPoster(Graphics g, int w, int h)
 	{
-		bool flag = row10 < 0;
+		bool flag = cardRow < 0;
 		int num = ((h < 320) ? 86 : 113);
 		int num2 = h - num;
 		int num3 = w / 2;
@@ -1056,11 +1056,11 @@ public partial class EditorForm
 		Rectangle r = new Rectangle(0, 0, w, num2);
 		Studio.Backdrop(g, r);
 		Studio.Fade(g, r, Color.FromArgb(185, 128, 1, 28), Color.FromArgb(180, 9, 22, 49), 0f);
-		int num4 = (int)((double)((1f - phase10) * w) * 0.05);
+		int num4 = (int)((double)((1f - cardPhase) * w) * 0.05);
 		Ink.Slant(g, Color.FromArgb(135, Ink.Black), num3 + 24, 12, num2, 55);
 		for (int i = 0; i < 2; i++)
 		{
-			Bitmap val = ((i == 0) ? face07 : guest10);
+			Bitmap val = ((i == 0) ? facePhoto : cardOpponentPhoto);
 			int num5 = i * num3;
 			GraphicsState val2 = g.Save();
 			g.SetClip(new Rectangle(num5, 32, num3, num2 - 32));
@@ -1073,31 +1073,31 @@ public partial class EditorForm
 			}
 			else
 			{
-				Studio.Display(g, ((i == 0) ? fighter.Name : (opponent10 + "?")).Substring(0, 1).ToUpperInvariant(), new Rectangle(num5 + num3 / 3, num2 / 3, num3 / 2, 55), Ink.Dim);
+				Studio.Display(g, ((i == 0) ? fighter.Name : (cardOpponent + "?")).Substring(0, 1).ToUpperInvariant(), new Rectangle(num5 + num3 / 3, num2 / 3, num3 / 2, 55), Ink.Dim);
 			}
 			g.Restore(val2);
 		}
 		Studio.Fade(g, new Rectangle(0, num2 / 2, w, num2 - num2 / 2), Color.Transparent, Ink.Black, 90f);
 		Ink.Fill(g, Ink.Black, 0, 0, w, 33);
-		Ink.Fill(g, Studio.Hot, 0, 0, (int)(w * phase10), 3);
-		Ink.Type(g, flag ? "UP NEXT     /     CONFIRMED MATCHUP" : ("FIGHT NIGHT     /     BOUT " + (history07.Rows.Count - row10).ToString("00")), "Segoe UI", 11f, Ink.Light, new Rectangle(13, 4, w - 22, 28), (FontStyle)1, 0);
+		Ink.Fill(g, Studio.Hot, 0, 0, (int)(w * cardPhase), 3);
+		Ink.Type(g, flag ? "UP NEXT     /     CONFIRMED MATCHUP" : ("FIGHT NIGHT     /     BOUT " + (fightHistory.Rows.Count - cardRow).ToString("00")), "Segoe UI", 11f, Ink.Light, new Rectangle(13, 4, w - 22, 28), (FontStyle)1, 0);
 		Studio.Display(g, "VS", new Rectangle(num3 - 17, num2 - 43, 38, 29), Ink.Gold);
 		Ink.Fill(g, Ink.Black, 0, num2, w, num);
 		TextFormatFlags align = (TextFormatFlags)32769;
 		for (int j = 0; j < 2; j++)
 		{
-			Ink.Type(g, ((j == 0) ? fighter.Name : opponent10).ToUpperInvariant(), "Impact", (w < 400) ? 16 : 19, Color.White, new Rectangle(j * num3 + 3, num2, num3 - 6, 29), 0, align);
+			Ink.Type(g, ((j == 0) ? fighter.Name : cardOpponent).ToUpperInvariant(), "Impact", (w < 400) ? 16 : 19, Color.White, new Rectangle(j * num3 + 3, num2, num3 - 6, 29), 0, align);
 		}
 		Ink.Fill(g, Ink.Line, 15, num2 + 32, w - 30, 1);
-		string text = (flag ? "MATCH BOOKED" : (Cell10(0) + "    /    " + Cell10(2) + "    /    R" + Cell10(3) + "    " + Cell10(4)));
-		Ink.Type(g, text, "Segoe UI", 14f, (Cell10(0) == "LOSS") ? Studio.Hot : Ink.Gold, new Rectangle(6, num2 + 35, w - 12, 28), (FontStyle)1, align);
+		string text = (flag ? "MATCH BOOKED" : (HistoryCell(0) + "    /    " + HistoryCell(2) + "    /    R" + HistoryCell(3) + "    " + HistoryCell(4)));
+		Ink.Type(g, text, "Segoe UI", 14f, (HistoryCell(0) == "LOSS") ? Studio.Hot : Ink.Gold, new Rectangle(6, num2 + 35, w - 12, 28), (FontStyle)1, align);
 		int num7 = 0;
 		int num8 = 0;
 		int num9 = 0;
-		foreach (DataGridViewRow item in history07.Rows)
+		foreach (DataGridViewRow item in fightHistory.Rows)
 		{
 			DataGridViewRow val3 = item;
-			if (val3.Index >= row10 && !(Convert.ToString(val3.Cells[1].Value) != opponent10))
+			if (val3.Index >= cardRow && !(Convert.ToString(val3.Cells[1].Value) != cardOpponent))
 			{
 				string text2 = Convert.ToString(val3.Cells[0].Value);
 				if (text2 == "WIN")
@@ -1114,20 +1114,20 @@ public partial class EditorForm
 				}
 			}
 		}
-		string text3 = (flag ? Pick100() : "");
-		string text4 = ((text3 != "") ? ("YOUR PREDICTION    /    " + text3) : ((history07.Rows.Count == 0) ? "CAREER DEBUT" : ((num7 + num8 + num9 > ((!flag) ? 1 : 0)) ? ("HEAD TO HEAD    /    " + num7 + "–" + num8 + "–" + num9) : "Select a fight in history to see its card")));
+		string text3 = (flag ? PredictionLine() : "");
+		string text4 = ((text3 != "") ? ("YOUR PREDICTION    /    " + text3) : ((fightHistory.Rows.Count == 0) ? "CAREER DEBUT" : ((num7 + num8 + num9 > ((!flag) ? 1 : 0)) ? ("HEAD TO HEAD    /    " + num7 + "–" + num8 + "–" + num9) : "Select a fight in history to see its card")));
 		Ink.Type(g, text4, "Segoe UI", 12f, Ink.Dim, new Rectangle(4, h - 25, w - 8, 21), 0, align);
 	}
 
-	private void Press10()
+	private void PressConference()
 	{
-		if (season07 == null)
+		if (careerSeason == null)
 		{
 			return;
 		}
 		bool flag = booking != null;
-		string text = (flag ? booking.name : ((history07.Rows.Count == 0) ? "" : Convert.ToString(history07.Rows[0].Cells[1].Value)));
-		string text2 = ((history07.Rows.Count == 0) ? "" : Convert.ToString(history07.Rows[0].Cells[0].Value));
+		string text = (flag ? booking.name : ((fightHistory.Rows.Count == 0) ? "" : Convert.ToString(fightHistory.Rows[0].Cells[1].Value)));
+		string text2 = ((fightHistory.Rows.Count == 0) ? "" : Convert.ToString(fightHistory.Rows[0].Cells[0].Value));
 		string text3 = (flag ? ("What happens when you face " + text + "?") : ((text == "") ? "What should fans expect from your debut?" : ("What did you take away from the " + text + " fight?")));
 		string[] array = (flag ? new string[3]
 		{
@@ -1205,7 +1205,7 @@ public partial class EditorForm
 			if ((int)dlg.ShowDialog(this) == 1)
 			{
 				tabs.SelectedIndex = 10;
-				Draft08((string)dlg.Tag);
+				DraftPost((string)dlg.Tag);
 			}
 		}
 		finally

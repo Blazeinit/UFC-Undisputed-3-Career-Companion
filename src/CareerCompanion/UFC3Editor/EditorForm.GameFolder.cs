@@ -107,17 +107,17 @@ public partial class EditorForm
 			});
 		}).Enabled = Directory.Exists(DefaultRoot);
 		menu.Items.Add(new ToolStripSeparator());
-		menu.Items.Add((pad10 ? "✓ " : "") + "Controller overlay   /   Back + Start", null, delegate
+		menu.Items.Add((gamepadOn ? "✓ " : "") + "Controller overlay   /   Back + Start", null, delegate
 		{
-			pad10 = !pad10;
-			prior10 = 0;
-			status.Text = (pad10 ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
+			gamepadOn = !gamepadOn;
+			gamepadPrior = 0;
+			status.Text = (gamepadOn ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
 		});
 		if (Binary.Reborn(root))
 		{
 			menu.Items.Add("Reborn portrait settings…", null, delegate
 			{
-				Guard(Readback10);
+				Guard(ToggleXeniaReadback);
 			});
 		}
 		menu.Items.Add("Choose another folder…", null, delegate
@@ -166,8 +166,8 @@ public partial class EditorForm
 		string text = Path.GetFullPath(path.Trim()).TrimEnd(new char[1] { '\\' });
 		Binary.Require(File.Exists(Binary.Asset(text, "DAT\\static_x.mpc")), "Select the Recomp folder containing assets.");
 		Binary.Require(!Binary.Reborn(text), "This edition supports native Recomp only.");
-		game09 = IntPtr.Zero;
-		notice10.Stop();
+		gameWindow = IntPtr.Zero;
+		overlayNotice.Stop();
 		root = text;
 		PlatformControls();
 		rootBox.Text = root;
@@ -221,7 +221,7 @@ public partial class EditorForm
 			string path2 = Binary.Saves(root);
 			if (Directory.Exists(path2))
 			{
-				foreach (string item2 in from f in Files100(root)
+				foreach (string item2 in from f in SaveFiles(root)
 					where Path.GetFileName(f).Equals("CAFPRM.DAT", StringComparison.OrdinalIgnoreCase)
 					select f)
 				{
@@ -275,7 +275,7 @@ public partial class EditorForm
 				}
 				background.Rows.Add(array2);
 			}
-			Scan100(list);
+			ScanCareers(list);
 			if (fighters.Items.Count > 0)
 			{
 				fighters.SelectedItem = fighters.Items.Cast<Fighter>().FirstOrDefault((Fighter f) => f.SelectionKey == previousPath) ?? fighters.Items[0];

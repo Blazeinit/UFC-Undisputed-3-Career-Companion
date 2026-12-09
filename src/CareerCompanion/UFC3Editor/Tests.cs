@@ -219,13 +219,13 @@ public static class Tests
 		Binary.Put16(array6, 16, 1);
 		Binary.Put16(array5, num4 + 6, 1000);
 		Binary.Put16(array5, num4 + 8, 0);
-		Check(Match09.Read(array5, null, array6, roster) == null, "Unconfirmed event cannot generate a rival post");
+		Check(Matchup.Read(array5, null, array6, roster) == null, "Unconfirmed event cannot generate a rival post");
 		array5[num4 + 316] = 128;
-		Match09 match = Match09.Read(array5, null, array6, roster);
+		Matchup match = Matchup.Read(array5, null, array6, roster);
 		Check(match != null && match.name == "Chuck Liddell", "Booked opponent is resolved from the active schedule");
 		Binary.Put16(array5, num4 + 6, 0);
 		Binary.Put16(array5, num4 + 8, 1000);
-		Check(Match09.Read(array5, null, array6, roster).name == match.name, "Player can be in either corner");
+		Check(Matchup.Read(array5, null, array6, roster).name == match.name, "Player can be in either corner");
 		int num5 = 0;
 		for (int num6 = 0; num6 < 100; num6++)
 		{
@@ -288,11 +288,11 @@ public static class Tests
 		Season season = new Season(history93, new bool[7], 27, new HashSet<string>());
 		Check(season.recent == "W / TKO    W / KO    W / KO", "All three WFA methods match the Fight History screenshot without preferences");
 		Check((from j in Enumerable.Range(0, 3)
-			select Finish093.Time(history93, 119868 + 28 * j)).SequenceEqual(new string[3] { "3:00", "3:37", "2:13" }), "All three WFA times verified");
+			select FightResult.Time(history93, 119868 + 28 * j)).SequenceEqual(new string[3] { "3:00", "3:37", "2:13" }), "All three WFA times verified");
 		Check(prediction.Resolve("@DanLeblanc", 1, season.methods[2], 1)[0].tag == "CALLED IT", "MacDonald round-one KO earns prediction credit");
 		for (int num9 = 7; num9 <= 10; num9++)
 		{
-			Check(Finish093.Name(num9) == "Decision", "Decision group " + num9 + " cannot trigger a knockout");
+			Check(FightResult.Name(num9) == "Decision", "Decision group " + num9 + " cannot trigger a knockout");
 		}
 		array7 = new string[4] { "next fight sub rnd 1", "sub rnd1", "submission rd1", "sub r1" };
 		foreach (string text4 in array7)
@@ -385,14 +385,14 @@ public static class Tests
 		Binary.Put16(array13, 22, 89);
 		Binary.Put32(array13, 24, num10 - 152);
 		Binary.Put32(array13, 28, 28);
-		ulong num11 = Extra07.Hash(array11, num10, 28);
+		ulong num11 = CareerExtra.Hash(array11, num10, 28);
 		for (int num12 = 0; num12 < 8; num12++)
 		{
 			array13[39 - num12] = (byte)(num11 >> 8 * num12);
 		}
-		Check(Extra07.Resolve(array11, num10 + 2, array13) == 399, "Verified Recomp sidecar resolves stand-in fighter");
+		Check(CareerExtra.Resolve(array11, num10 + 2, array13) == 399, "Verified Recomp sidecar resolves stand-in fighter");
 		array13[39] ^= 1;
-		Check(Extra07.Resolve(array11, num10 + 2, array13) == 89, "Mismatched sidecar cannot override history");
+		Check(CareerExtra.Resolve(array11, num10 + 2, array13) == 89, "Mismatched sidecar cannot override history");
 		array11[num10 + 8] = 2;
 		File.WriteAllBytes(save, array11);
 		monitor7 = new SaveWatch();

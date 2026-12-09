@@ -20,14 +20,14 @@ namespace UFC3Editor;
 public partial class EditorForm
 {
 
-	internal static string ReadbackValue10(string text)
+	internal static string XeniaReadbackValue(string text)
 	{
 		MatchCollection matchCollection = Regex.Matches(text, "(?m)^readback_resolve = \"(none|full)\"[ \\t]*(?:#[^\\r\\n]*)?\\r?$");
 		Binary.Require(matchCollection.Count == 1, "Unrecognized Xenia readback setting. No changes made.");
 		return matchCollection[0].Groups[1].Value;
 	}
 
-	internal static void WriteMode10(string folder, string target)
+	internal static void WriteXeniaReadback(string folder, string target)
 	{
 		Binary.Require(target == "none" || target == "full", "Unknown portrait mode.");
 		string[] array = new string[2]
@@ -40,7 +40,7 @@ public partial class EditorForm
 		byte[][] array3 = array2.Select(delegate(byte[] b)
 		{
 			string @string = enc.GetString(b);
-			string text3 = ReadbackValue10(@string);
+			string text3 = XeniaReadbackValue(@string);
 			return enc.GetBytes(Regex.Replace(@string, "(?m)^readback_resolve = \"" + text3 + "\"", "readback_resolve = \"" + target + "\""));
 		}).ToArray();
 		string text = Path.Combine(folder, "Readback backup " + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
@@ -75,17 +75,17 @@ public partial class EditorForm
 		}
 	}
 
-	private void Readback10()
+	private void ToggleXeniaReadback()
 	{
 		string text = Path.Combine(root, "Xenia Canary");
-		string text2 = ReadbackValue10(File.ReadAllText(Path.Combine(text, "xenia-offline.config.toml")));
-		string text3 = ReadbackValue10(File.ReadAllText(Path.Combine(text, "config\\5451087D.config.toml")));
+		string text2 = XeniaReadbackValue(File.ReadAllText(Path.Combine(text, "xenia-offline.config.toml")));
+		string text3 = XeniaReadbackValue(File.ReadAllText(Path.Combine(text, "config\\5451087D.config.toml")));
 		bool flag = text2 == "full" || text3 == "full";
 		string text4 = (flag ? "Restore performance mode? This disables GPU readback. Existing saved portraits are left intact." : "Enable full GPU readback temporarily? This can severely reduce performance. Resave your appearance in Customize, close Xenia, then return here to restore performance mode.");
 		if ((int)MessageBox.Show(this, "Offline   /   " + text2 + "      UFC   /   " + text3 + "\n\n" + text4 + "\n\nBoth settings files will be backed up.", "Reborn portrait settings", (MessageBoxButtons)4, (MessageBoxIcon)64, (MessageBoxDefaultButton)256) == 6)
 		{
 			Transactions.GameClosed();
-			WriteMode10(text, flag ? "none" : "full");
+			WriteXeniaReadback(text, flag ? "none" : "full");
 			status.Text = (flag ? "Performance mode restored." : "Full readback on. Restore performance mode after saving your appearance.");
 		}
 	}

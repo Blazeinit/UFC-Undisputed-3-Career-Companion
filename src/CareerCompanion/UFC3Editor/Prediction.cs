@@ -95,7 +95,7 @@ internal class Prediction
 
 	internal Buzz[] Resolve(string player, int outcome, int code, int actualRound)
 	{
-		string text = Finish093.Word(code);
+		string text = FightResult.Word(code);
 		string text2 = ((actualRound > 0) ? (" in round " + actualRound) : "");
 		string text3 = method + ((round > 0) ? (" in round " + round) : "");
 		string user = Handle(opponent);

@@ -83,7 +83,7 @@ internal class Buzz
 		{
 			text = text + " at " + clock;
 		}
-		string text2 = Finish093.Word(method);
+		string text2 = FightResult.Word(method);
 		string text3 = result switch
 		{
 			3 => "A draw for " + who + " and " + opponent + ". Who had it the other way? I need that rematch.", 

@@ -592,7 +592,7 @@ public partial class EditorForm
 		try
 		{
 			Binary.Require(fighter == null || fighter.Record == null, "Roster gear is shared with the original fighter. Individual gear requires a created fighter texture.");
-			Shorts10();
+			ShortsStudio();
 		}
 		catch (Exception ex)
 		{
@@ -610,7 +610,7 @@ public partial class EditorForm
 		}
 	}
 
-	private void Shorts10()
+	private void ShortsStudio()
 	{
 		Binary.Require(fighter != null && !fighter.Pending && roster != null, "Choose a saved fighter with completed setup.");
 		string path = Path.Combine(Path.GetDirectoryName(fighter.PathName), "CAFTEX.DAT");
@@ -1153,7 +1153,7 @@ public partial class EditorForm
 		val6.Dock = (DockStyle)5;
 		val6.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val7 = val6;
-		Button val8 = (career094 = Btn("Unlock body editor", delegate
+		Button val8 = (unlockBodyButton = Btn("Unlock body editor", delegate
 		{
 			Guard(delegate
 			{
@@ -1167,7 +1167,7 @@ public partial class EditorForm
 		val8.Width = 159;
 		val8.BackColor = Red;
 		val7.Controls.Add(val8);
-		Button val9 = (reset094 = Btn("Relock menu", delegate
+		Button val9 = (relockBodyButton = Btn("Relock menu", delegate
 		{
 			Guard(delegate
 			{
@@ -1178,7 +1178,7 @@ public partial class EditorForm
 		val9.Dock = 0;
 		val9.Width = 166;
 		val7.Controls.Add(val9);
-		Button val10 = (test094 = Btn("Test original Options…", delegate
+		Button val10 = (originalOptionsButton = Btn("Test original Options…", delegate
 		{
 			Guard(OptionsFallback);
 		}));

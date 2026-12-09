@@ -5,13 +5,13 @@ using System.Windows.Forms;
 
 namespace UFC3Editor;
 
-internal class Action09 : Button
+internal class ActionButton : Button
 {
 	private bool hover;
 
 	private bool down;
 
-	public Action09()
+	public ActionButton()
 	{
 		this.DoubleBuffered = true;
 	}

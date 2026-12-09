@@ -22,26 +22,26 @@ public partial class EditorForm
 
 	private void ConversationTools(Panel title)
 	{
-		mode094 = Btn("Replies  /  Built-in", delegate
+		replyModeButton = Btn("Replies  /  Built-in", delegate
 		{
 			SelectVoice();
 		});
-		mode094.Dock = 0;
-		mode094.SetBounds(180, 5, 185, 32);
-		title.Controls.Add(mode094);
-		mode094.BringToFront();
+		replyModeButton.Dock = 0;
+		replyModeButton.SetBounds(180, 5, 185, 32);
+		title.Controls.Add(replyModeButton);
+		replyModeButton.BringToFront();
 	}
 
 	private async void SelectVoice()
 	{
-		if (busy094)
+		if (replyBusy)
 		{
 			return;
 		}
-		if (model094 != "")
+		if (replyModel != "")
 		{
-			model094 = "";
-			mode094.Text = "Replies  /  Built-in";
+			replyModel = "";
+			replyModeButton.Text = "Replies  /  Built-in";
 			status.Text = "Using built-in replies.";
 		}
 		else
@@ -50,7 +50,7 @@ public partial class EditorForm
 			{
 				return;
 			}
-			mode094.Enabled = false;
+			replyModeButton.Enabled = false;
 			try
 			{
 				int num = default(int);
@@ -74,8 +74,8 @@ public partial class EditorForm
 						string model = text;
 						menu.Items.Add(model, null, delegate
 						{
-							model094 = model;
-							mode094.Text = "Replies  /  Local AI";
+							replyModel = model;
+							replyModeButton.Text = "Replies  /  Local AI";
 							status.Text = "Using " + model + " for new posts. Click again to switch off.";
 						});
 					}
@@ -86,7 +86,7 @@ public partial class EditorForm
 							(menu).Dispose();
 						});
 					};
-					menu.Show(mode094, 0, mode094.Height);
+					menu.Show(replyModeButton, 0, replyModeButton.Height);
 				}
 				catch (Exception)
 				{
@@ -100,7 +100,7 @@ public partial class EditorForm
 			{
 				if (!this.IsDisposed)
 				{
-					mode094.Enabled = true;
+					replyModeButton.Enabled = true;
 				}
 			}
 		}
@@ -108,7 +108,7 @@ public partial class EditorForm
 
 	private async void Enhance(string id)
 	{
-		if (model094 == "" || busy094 || social == null || room == null)
+		if (replyModel == "" || replyBusy || social == null || room == null)
 		{
 			return;
 		}
@@ -125,17 +125,17 @@ public partial class EditorForm
 			return;
 		}
 		string user = ((answer != null) ? answer.user : ((post.target != "") ? post.target : ((FanRoom.Index(address) >= 0) ? address : Buzz.Fans[Buzz.Seed(id) % Buzz.Fans.Length])));
-		string path = current08;
-		string model = model094;
+		string path = socialFile;
+		string model = replyModel;
 		BoutFact fact = room.Lookup(post);
 		List<Buzz> thread;
 		string history = (room.talks.TryGetValue(user, out thread) ? string.Join("\n", from x in thread.Where((Buzz x) => x.replyingTo.id != id).Reverse().Take(3)
 				.Reverse()
 			select "Fighter: " + x.replyingTo.body + "\nYou: " + x.body) : "");
-		string prompt = "You are " + user + ". " + FanRoom.Voice(user) + "\nFighter: " + player08 + "\nLast saved fight: " + ((fact == null) ? "unknown" : fact.Fact) + "\nNext opponent: " + ((post.opponent == "") ? "unknown" : post.opponent) + "\nRecent thread:\n" + history + "\nYour post being answered: " + post.parent + "\nFighter just wrote: " + post.body;
-		busy094 = true;
-		mode094.Text = "Writing a reply…";
-		mode094.Enabled = false;
+		string prompt = "You are " + user + ". " + FanRoom.Voice(user) + "\nFighter: " + playerName + "\nLast saved fight: " + ((fact == null) ? "unknown" : fact.Fact) + "\nNext opponent: " + ((post.opponent == "") ? "unknown" : post.opponent) + "\nRecent thread:\n" + history + "\nYour post being answered: " + post.parent + "\nFighter just wrote: " + post.body;
+		replyBusy = true;
+		replyModeButton.Text = "Writing a reply…";
+		replyModeButton.Enabled = false;
 		try
 		{
 			int num = default(int);
@@ -144,7 +144,7 @@ public partial class EditorForm
 			try
 			{
 				string text = await Task.Run(() => LocalVoice.Generate(model, prompt));
-				if (this.IsDisposed || current08 != path || social == null)
+				if (this.IsDisposed || socialFile != path || social == null)
 				{
 					return;
 				}
@@ -177,11 +177,11 @@ public partial class EditorForm
 		}
 		finally
 		{
-			busy094 = false;
+			replyBusy = false;
 			if (!this.IsDisposed)
 			{
-				mode094.Enabled = true;
-				mode094.Text = "Replies  /  Local AI";
+				replyModeButton.Enabled = true;
+				replyModeButton.Text = "Replies  /  Local AI";
 			}
 		}
 	}
@@ -227,7 +227,7 @@ public partial class EditorForm
 			RichTextBox history = val4;
 			Action<string, string, bool> action = delegate(string name, string body, bool mine)
 			{
-				history.SelectionColor = (mine ? Ink.Gold : Mint07);
+				history.SelectionColor = (mine ? Ink.Gold : Mint);
 				history.AppendText(name + "\n");
 				history.SelectionColor = Ink.Light;
 				history.AppendText(body + "\n\n");
@@ -244,7 +244,7 @@ public partial class EditorForm
 				}
 				if (buzz != null && hashSet.Add(buzz.id))
 				{
-					action(player08, buzz.body, arg3: true);
+					action(playerName, buzz.body, arg3: true);
 				}
 				if (hashSet.Add(item2.body))
 				{
@@ -274,7 +274,7 @@ public partial class EditorForm
 			};
 			if ((int)dlg.ShowDialog(this) == 1)
 			{
-				Draft08(item.user + " ", item);
+				DraftPost(item.user + " ", item);
 			}
 		}
 		finally

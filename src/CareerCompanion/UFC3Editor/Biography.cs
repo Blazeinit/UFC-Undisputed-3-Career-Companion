@@ -8,7 +8,7 @@ using System.Web.Script.Serialization;
 
 namespace UFC3Editor;
 
-internal static class Bio100
+internal static class Biography
 {
 	internal static string Text(string name)
 	{

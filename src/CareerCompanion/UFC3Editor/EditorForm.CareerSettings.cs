@@ -300,7 +300,7 @@ public partial class EditorForm
 			val5.Controls.Add(val7);
 			val7.CheckedChanged += delegate
 			{
-				Preview65();
+				PreviewRealism();
 			};
 		}
 		FlowLayoutPanel val8 = new FlowLayoutPanel();
@@ -317,7 +317,7 @@ public partial class EditorForm
 		val5.Controls.Add(val9);
 		startAge.ValueChanged += delegate
 		{
-			Preview65();
+			PreviewRealism();
 		};
 		TableLayoutPanel val11 = new TableLayoutPanel();
 		val11.Dock = (DockStyle)5;
@@ -334,31 +334,31 @@ public partial class EditorForm
 		val13.Dock = (DockStyle)5;
 		val13.Font = new Font("Segoe UI", 14f, (FontStyle)1);
 		val13.ForeColor = Ink.Light;
-		record65 = val13;
+		realismRecord = val13;
 		Label val14 = new Label();
 		val14.Dock = (DockStyle)5;
 		val14.ForeColor = Ink.Dim;
-		summary65 = val14;
+		realismSummary = val14;
 		Label val15 = new Label();
 		val15.Dock = (DockStyle)5;
 		val15.ForeColor = Ink.Gold;
-		preview65 = val15;
-		val12.Controls.Add(record65, 0, 0);
-		val12.Controls.Add(summary65, 0, 1);
-		val12.Controls.Add(preview65, 0, 2);
+		realismPreview = val15;
+		val12.Controls.Add(realismRecord, 0, 0);
+		val12.Controls.Add(realismSummary, 0, 1);
+		val12.Controls.Add(realismPreview, 0, 2);
 		FlowLayoutPanel val16 = new FlowLayoutPanel();
 		val16.Dock = (DockStyle)5;
 		val16.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val17 = val16;
-		save65 = Btn("Save rules", delegate
+		saveRealismButton = Btn("Save rules", delegate
 		{
-			Guard(Save65);
+			Guard(SaveRealism);
 		});
-		apply65 = Btn("Apply effects", delegate
+		applyRealismButton = Btn("Apply effects", delegate
 		{
-			Guard(Apply65);
+			Guard(ApplyRealism);
 		});
-		Button[] array3 = new Button[2] { save65, apply65 };
+		Button[] array3 = new Button[2] { saveRealismButton, applyRealismButton };
 		foreach (Button val18 in array3)
 		{
 			val18.Dock = 0;
@@ -374,20 +374,20 @@ public partial class EditorForm
 			};
 			val17.Controls.Add(val18);
 		}
-		apply65.BackColor = Red;
+		applyRealismButton.BackColor = Red;
 		val.Controls.Add(val17, 0, 2);
 	}
 
 	private void LoadRealism()
 	{
-		if (save65 == null)
+		if (saveRealismButton == null)
 		{
 			return;
 		}
-		reading65 = true;
+		readingRealism = true;
 		ruleFile = null;
-		applied65.Clear();
-		stored65 = "0011110 23";
+		appliedRealism.Clear();
+		storedRealism = "0011110 23";
 		try
 		{
 			if (fighter != null && fighter.Career)
@@ -398,16 +398,16 @@ public partial class EditorForm
 				{
 					string[] array = File.ReadAllLines(path);
 					Binary.Require(array.Length > 0 && Regex.IsMatch(array[0], "^[01]{7} (1[89]|[23]\\d|4[0-5])$"), "Invalid realism settings.");
-					stored65 = array[0];
-					applied65.UnionWith(array.Skip(1));
+					storedRealism = array[0];
+					appliedRealism.UnionWith(array.Skip(1));
 				}
 				ruleFile = path;
 			}
 			for (int i = 0; i < 7; i++)
 			{
-				switches[i].Checked = stored65[i] == '1';
+				switches[i].Checked = storedRealism[i] == '1';
 			}
-			startAge.Value = int.Parse(stored65.Substring(8));
+			startAge.Value = int.Parse(storedRealism.Substring(8));
 		}
 		catch (Exception ex)
 		{
@@ -415,19 +415,19 @@ public partial class EditorForm
 		}
 		finally
 		{
-			reading65 = false;
-			Preview65();
+			readingRealism = false;
+			PreviewRealism();
 		}
 	}
 
-	private Season Current65()
+	private Season CurrentSeason()
 	{
-		return new Season(fighter.Caf, switches.Select((CheckBox x) => x.Checked).ToArray(), (int)startAge.Value, applied65, ruleFile);
+		return new Season(fighter.Caf, switches.Select((CheckBox x) => x.Checked).ToArray(), (int)startAge.Value, appliedRealism, ruleFile);
 	}
 
-	private void Preview65()
+	private void PreviewRealism()
 	{
-		if (reading65 || apply65 == null)
+		if (readingRealism || applyRealismButton == null)
 		{
 			return;
 		}
@@ -437,11 +437,11 @@ public partial class EditorForm
 			switches[i].Enabled = flag;
 		}
 		startAge.Enabled = flag;
-		apply65.Enabled = false;
-		save65.Enabled = flag && RuleText() != stored65;
-		record65.Text = "Select a career save";
-		Label obj = summary65;
-		string text2 = (preview65.Text = "");
+		applyRealismButton.Enabled = false;
+		saveRealismButton.Enabled = flag && RuleText() != storedRealism;
+		realismRecord.Text = "Select a career save";
+		Label obj = realismSummary;
+		string text2 = (realismPreview.Text = "");
 		obj.Text = text2;
 		if (!flag)
 		{
@@ -449,19 +449,19 @@ public partial class EditorForm
 		}
 		try
 		{
-			Season season = Current65();
-			record65.Text = season.w + " – " + season.l + " – " + season.draw + "    /    " + ((season.n == 60) ? "Last 60 fights" : "Saved fights");
-			summary65.Text = "Year " + (season.year + 1) + "     •     Modeled age " + (startAge.Value + season.year) + "\n" + season.ko + " consecutive " + (switches[1].Checked ? "KO / TKO" : "KO") + " losses     •     " + season.wins + " straight wins\n\n" + season.recent;
-			preview65.Text = (save65.Enabled ? "UNSAVED RULES" : "LATEST RESULT") + "\n\n" + season.effects;
-			apply65.Enabled = season.changed && !save65.Enabled;
+			Season season = CurrentSeason();
+			realismRecord.Text = season.w + " – " + season.l + " – " + season.draw + "    /    " + ((season.n == 60) ? "Last 60 fights" : "Saved fights");
+			realismSummary.Text = "Year " + (season.year + 1) + "     •     Modeled age " + (startAge.Value + season.year) + "\n" + season.ko + " consecutive " + (switches[1].Checked ? "KO / TKO" : "KO") + " losses     •     " + season.wins + " straight wins\n\n" + season.recent;
+			realismPreview.Text = (saveRealismButton.Enabled ? "UNSAVED RULES" : "LATEST RESULT") + "\n\n" + season.effects;
+			applyRealismButton.Enabled = season.changed && !saveRealismButton.Enabled;
 		}
 		catch (Exception ex)
 		{
-			preview65.Text = ex.Message;
+			realismPreview.Text = ex.Message;
 		}
 	}
 
-	private void Write65(IEnumerable<string> entries)
+	private void WriteRealismRules(IEnumerable<string> entries)
 	{
 		Directory.CreateDirectory(Path.GetDirectoryName(ruleFile));
 		string text = ruleFile + "." + Guid.NewGuid().ToString("N");
@@ -476,34 +476,34 @@ public partial class EditorForm
 		}
 	}
 
-	private void Save65()
+	private void SaveRealism()
 	{
-		Write65(applied65);
-		stored65 = RuleText();
-		Preview65();
+		WriteRealismRules(appliedRealism);
+		storedRealism = RuleText();
+		PreviewRealism();
 		RefreshHome();
 		status.Text = "Rules saved for " + fighter.Name + ". No fighter data changed.";
 	}
 
-	private void Apply65()
+	private void ApplyRealism()
 	{
 		Binary.Require(!fighterDirty, "Save or discard pending fighter edits first.");
-		Season season = Current65();
-		Binary.Require(season.changed && RuleText() == stored65, "Reload and review the latest result first.");
+		Season season = CurrentSeason();
+		Binary.Require(season.changed && RuleText() == storedRealism, "Reload and review the latest result first.");
 		if ((int)MessageBox.Show(this, this.fighter.Name + "\n\n" + season.effects + "\n\nApply these changes to the save? Disabling realism later keeps applied edits.", "Career realism", (MessageBoxButtons)4) != 6)
 		{
 			return;
 		}
 		Transactions.GameClosed();
 		Dictionary<string, byte[]> change = this.fighter.Edit(season.ratings, season.actions, new Dictionary<int, int>(), moves);
-		HashSet<string> hashSet = new HashSet<string>(applied65);
+		HashSet<string> hashSet = new HashSet<string>(appliedRealism);
 		hashSet.Add(season.key);
 		if (season.aged)
 		{
 			hashSet.Add("year" + season.year);
 		}
-		Binary.Require(File.ReadAllLines(ruleFile).SequenceEqual(new string[1] { stored65 }.Concat(applied65)), "Rules changed. Reload saves.");
-		Write65(hashSet);
+		Binary.Require(File.ReadAllLines(ruleFile).SequenceEqual(new string[1] { storedRealism }.Concat(appliedRealism)), "Rules changed. Reload saves.");
+		WriteRealismRules(hashSet);
 		string path;
 		try
 		{
@@ -511,7 +511,7 @@ public partial class EditorForm
 		}
 		catch
 		{
-			Write65(applied65);
+			WriteRealismRules(appliedRealism);
 			throw;
 		}
 		if (this.fighter.Record != null)

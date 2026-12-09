@@ -87,11 +87,11 @@ public partial class EditorForm
 		save.BackColor = Red;
 		save.ForeColor = Color.White;
 		val3.Controls.Add(save);
-		live094 = Btn("Live ratings", delegate
+		liveRatingsButton = Btn("Live ratings", delegate
 		{
 			Guard(LiveWindow);
 		});
-		Button val6 = live094;
+		Button val6 = liveRatingsButton;
 		val6.Dock = 0;
 		val6.Width = 138;
 		val6.BackColor = Ink.Gold;
@@ -622,7 +622,7 @@ public partial class EditorForm
 
 	private void LoadFighter()
 	{
-		if (!loading && (fighterDirty || save65.Enabled) && fighters.SelectedItem != fighter)
+		if (!loading && (fighterDirty || saveRealismButton.Enabled) && fighters.SelectedItem != fighter)
 		{
 			if ((int)MessageBox.Show(this, "Discard unapplied changes to the current fighter?", "Switch fighter", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 			{
@@ -640,8 +640,8 @@ public partial class EditorForm
 			pendingCamps = null;
 			importing = false;
 			fighter = fighters.SelectedItem as Fighter;
-			Button obj = live094;
-			bool enabled = (career094.Enabled = fighter != null && fighter.Record == null && !Binary.Reborn(root));
+			Button obj = liveRatingsButton;
+			bool enabled = (unlockBodyButton.Enabled = fighter != null && fighter.Record == null && !Binary.Reborn(root));
 			obj.Enabled = enabled;
 			stats.Rows.Clear();
 			tech.Rows.Clear();

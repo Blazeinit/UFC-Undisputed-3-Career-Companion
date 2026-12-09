@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace UFC3Editor;
 
-internal class Match09
+internal class Matchup
 {
 	internal string name;
 
@@ -12,13 +12,13 @@ internal class Match09
 
 	internal int id;
 
-	internal static Match09 Read(byte[] c, byte[] extra, byte[] ranking, Roster roster)
+	internal static Matchup Read(byte[] c, byte[] extra, byte[] ranking, Roster roster)
 	{
 		if (c == null || ranking == null || roster == null || ranking.Length < 16 || Binary.Name(ranking, 0, 8) != "Ranking")
 		{
 			return null;
 		}
-		Match09 match = null;
+		Matchup match = null;
 		for (int i = 0; i < 4; i++)
 		{
 			int num = 117928 + 320 * i;
@@ -35,7 +35,7 @@ internal class Match09
 				{
 					continue;
 				}
-				int num5 = Extra07.Resolve(c, (num3 == 1000) ? (num2 + 4) : (num2 + 2), extra, num2, 16);
+				int num5 = CareerExtra.Resolve(c, (num3 == 1000) ? (num2 + 4) : (num2 + 2), extra, num2, 16);
 				if (num5 >= Binary.U32(ranking, 12) || 16 + 56 * num5 + 56 > ranking.Length)
 				{
 					continue;
@@ -47,7 +47,7 @@ internal class Match09
 					{
 						return null;
 					}
-					Match09 match2 = new Match09();
+					Matchup match2 = new Matchup();
 					match2.name = value;
 					match2.id = num6;
 					match2.handle = "@" + Regex.Replace(value, "[^\\p{L}\\p{N}]", "");

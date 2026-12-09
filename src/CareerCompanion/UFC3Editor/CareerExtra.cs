@@ -3,7 +3,7 @@ using System.IO;
 
 namespace UFC3Editor;
 
-internal static class Extra07
+internal static class CareerExtra
 {
 	internal static ulong Hash(byte[] b, int p, int n)
 	{

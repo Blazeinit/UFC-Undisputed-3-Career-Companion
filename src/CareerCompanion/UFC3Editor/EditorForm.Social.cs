@@ -61,7 +61,7 @@ public partial class EditorForm
 		Control.ControlCollection controls2 = val6.Controls;
 		Label val8 = new Label();
 		val8.Text = "●   SIMULATED FEED";
-		val8.ForeColor = Mint07;
+		val8.ForeColor = Mint;
 		val8.Font = new Font("Segoe UI", 9f, (FontStyle)1);
 		val8.Dock = (DockStyle)4;
 		val8.Width = 285;
@@ -84,24 +84,24 @@ public partial class EditorForm
 		val9.AutoScroll = true;
 		val9.Margin = new Padding(3, 0, 6, 0);
 		val9.BackColor = Ink.Page;
-		feed08 = val9;
-		val4.Controls.Add(feed08, 0, 1);
-		feed08.SizeChanged += delegate
+		feed = val9;
+		val4.Controls.Add(feed, 0, 1);
+		feed.SizeChanged += delegate
 		{
-			ResizeCards08();
+			ResizeFeedCards();
 		};
-		feed08.Scroll += delegate
+		feed.Scroll += delegate
 		{
-			feed08.Invalidate();
+			feed.Invalidate();
 		};
-		feed08.Paint += delegate (object sender, PaintEventArgs e)
+		feed.Paint += delegate (object sender, PaintEventArgs e)
 		{
-			foreach (Control item in (ArrangedElementCollection)feed08.Controls)
+			foreach (Control item in (ArrangedElementCollection)feed.Controls)
 			{
 				Control val22 = item;
-				if (val22.Tag is Buzz { replyingTo: not null } buzz && val22.Bottom >= 0 && val22.Top <= feed08.Height)
+				if (val22.Tag is Buzz { replyingTo: not null } buzz && val22.Bottom >= 0 && val22.Top <= feed.Height)
 				{
-					Pen val23 = new Pen(buzz.rival ? Ink.Gold : Mint07, 2f);
+					Pen val23 = new Pen(buzz.rival ? Ink.Gold : Mint, 2f);
 					try
 					{
 						e.Graphics.DrawLines(val23, new Point[3]
@@ -132,10 +132,10 @@ public partial class EditorForm
 		smoothPanel.Dock = (DockStyle)5;
 		smoothPanel.Margin = new Padding(0, 0, 0, 9);
 		smoothPanel.BackColor = Ink.Card;
-		profileCard08 = smoothPanel;
-		profileCard08.Paint += delegate (object o, PaintEventArgs e)
+		profileCard = smoothPanel;
+		profileCard.Paint += delegate (object o, PaintEventArgs e)
 		{
-			int width = profileCard08.Width;
+			int width = profileCard.Width;
 			Graphics graphics = e.Graphics;
 			LinearGradientBrush val21 = new LinearGradientBrush(new Rectangle(0, 0, Math.Max(1, width), 100), Color.FromArgb(55, 30, 41), Ink.Card, 0f);
 			try
@@ -150,7 +150,7 @@ public partial class EditorForm
 			Studio.Fade(graphics, new Rectangle(0, 0, width, 100), Ink.Black, Color.FromArgb(140, Ink.Black), 0f);
 			Ink.Fill(graphics, Ink.Red, 0, 0, 4, 100);
 			Ink.Type(graphics, "FOLLOWERS", "Segoe UI", 11f, Ink.Dim, new Rectangle(16, 7, width - 25, 19), (FontStyle)1, 0);
-			Ink.Type(graphics, followers08.ToString("N0"), "Arial Narrow", 34f, Color.White, new Rectangle(15, 25, width - 28, 43), (FontStyle)1, 0);
+			Ink.Type(graphics, followerCount.ToString("N0"), "Arial Narrow", 34f, Color.White, new Rectangle(15, 25, width - 28, 43), (FontStyle)1, 0);
 			if (booking != null)
 			{
 				Ink.Type(graphics, "NEXT OPPONENT", "Segoe UI", 10f, Ink.Gold, new Rectangle(width / 2, 7, width / 2 - 10, 20), (FontStyle)1, 0);
@@ -158,7 +158,7 @@ public partial class EditorForm
 			}
 			Ink.Type(graphics, ((social != null) ? social.posts.Count : 0) + " posts     /     " + ((social != null) ? social.hearts.Count : 0) + " liked", "Segoe UI", 12f, Ink.Dim, new Rectangle(16, 68, width - 25, 23), 0, 0);
 		};
-		val11.Controls.Add(profileCard08, 0, 0);
+		val11.Controls.Add(profileCard, 0, 0);
 		TableLayoutPanel val12 = new TableLayoutPanel();
 		val12.Dock = (DockStyle)5;
 		val12.Margin = Padding.Empty;
@@ -177,8 +177,8 @@ public partial class EditorForm
 		val14.TextAlign = (ContentAlignment)16;
 		val14.Font = new Font("Segoe UI", 10f, (FontStyle)1);
 		val14.ForeColor = Ink.Light;
-		handle08 = val14;
-		val13.Controls.Add(handle08, 0, 0);
+		handleLabel = val14;
+		val13.Controls.Add(handleLabel, 0, 0);
 		TextBox val15 = new TextBox();
 		val15.Multiline = true;
 		val15.MaxLength = 280;
@@ -198,24 +198,24 @@ public partial class EditorForm
 		val16.Font = new Font("Segoe UI", 8.5f);
 		counter = val16;
 		val13.Controls.Add(counter, 0, 2);
-		post08 = Btn("Post to feed", delegate
+		postButton = Btn("Post to feed", delegate
 		{
-			Guard(Post08);
+			Guard(PublishPost);
 		});
-		post08.BackColor = Ink.Red;
-		post08.Margin = new Padding(3, 2, 3, 2);
-		val13.Controls.Add(post08, 0, 3);
+		postButton.BackColor = Ink.Red;
+		postButton.Margin = new Padding(3, 2, 3, 2);
+		val13.Controls.Add(postButton, 0, 3);
 		val11.Controls.Add(val13, 0, 1);
 		composer.TextChanged += delegate
 		{
-			Count08();
+			UpdateCounter();
 		};
 		composer.KeyDown += delegate (object o, KeyEventArgs e)
 		{
 			if (e.Control && (int)e.KeyCode == 13)
 			{
 				e.SuppressKeyPress = true;
-				Guard(Post08);
+				Guard(PublishPost);
 			}
 		};
 		TableLayoutPanel val17 = new TableLayoutPanel();
@@ -235,9 +235,9 @@ public partial class EditorForm
 		val19.ForeColor = Ink.Gold;
 		val19.TextAlign = (ContentAlignment)16;
 		val19.Font = new Font("Segoe UI", 9f);
-		info08 = val19;
-		val18.Controls.Add(info08, 0, 0);
-		val18.SetColumnSpan(info08, 3);
+		feedInfo = val19;
+		val18.Controls.Add(feedInfo, 0, 0);
+		val18.SetColumnSpan(feedInfo, 3);
 		for (int l = 0; l < 3; l++)
 		{
 			int i = l;
@@ -245,7 +245,7 @@ public partial class EditorForm
 			{
 				if (social != null)
 				{
-					Draft08((new string[3] { "Thank you to everyone who backed me. I heard you all night!", "Back in the gym. What do you want to see from camp?", "Who’s next? Give me the toughest name in the division." })[i]);
+					DraftPost((new string[3] { "Thank you to everyone who backed me. I heard you all night!", "Back in the gym. What do you want to see from camp?", "Who’s next? Give me the toughest name in the division." })[i]);
 				}
 			});
 			val20.Margin = new Padding((i != 0) ? 3 : 0, 2, (i != 2) ? 3 : 0, 6);
@@ -257,12 +257,12 @@ public partial class EditorForm
 			if (tabs.SelectedIndex == 10)
 			{
 				RefreshSocial();
-				ResizeCards08();
+				ResizeFeedCards();
 			}
 		};
 	}
 
-	private void Count08()
+	private void UpdateCounter()
 	{
 		object obj;
 		if (booking != null)
@@ -282,7 +282,7 @@ public partial class EditorForm
 		counter.ForeColor = ((prediction != null || composer.TextLength >= 270) ? Ink.Gold : Ink.Dim);
 	}
 
-	private void Draft08(string t, Buzz source = null)
+	private void DraftPost(string t, Buzz source = null)
 	{
 		if (composer.Text.Trim().Length <= 0 || (int)MessageBox.Show(this, "Replace the current draft?", "Social feed", (MessageBoxButtons)4) == 6)
 		{
@@ -293,7 +293,7 @@ public partial class EditorForm
 		}
 	}
 
-	private void Post08()
+	private void PublishPost()
 	{
 		if (social == null)
 		{
@@ -302,12 +302,12 @@ public partial class EditorForm
 		string body = composer.Text.Trim();
 		if (body == "")
 		{
-			info08.Text = "Write a post or pick a prompt below.";
+			feedInfo.Text = "Write a post or pick a prompt below.";
 			composer.Focus();
 			return;
 		}
-		Buzz post = Buzz.NewPost(body, anchor08, followers08, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
-		Capture09(post, answering);
+		Buzz post = Buzz.NewPost(body, anchorDate, followerCount, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
+		LinkReply(post, answering);
 		social.posts.Add(post);
 		try
 		{
@@ -322,12 +322,12 @@ public partial class EditorForm
 		composer.Clear();
 		RefreshSocial();
 		int num = timeline.FirstOrDefault((Buzz x) => x.id == post.id)?.count ?? 0;
-		info08.Text = ((post.gain >= 0) ? "+" : "") + post.gain + " followers    /    " + num + ((num == 1) ? " reply" : " replies");
+		feedInfo.Text = ((post.gain >= 0) ? "+" : "") + post.gain + " followers    /    " + num + ((num == 1) ? " reply" : " replies");
 		status.Text = "Posted to the simulated feed.";
 		Enhance(post.id);
 	}
 
-	private void Capture09(Buzz post, Buzz source)
+	private void LinkReply(Buzz post, Buzz source)
 	{
 		if (source != null && post.body.StartsWith(source.user + " ", StringComparison.OrdinalIgnoreCase))
 		{
@@ -354,7 +354,7 @@ public partial class EditorForm
 
 	private void Signing()
 	{
-		if (storyFile == null || season07 == null || social == null)
+		if (storyFile == null || careerSeason == null || social == null)
 		{
 			return;
 		}
@@ -373,7 +373,7 @@ public partial class EditorForm
 			Directory.CreateDirectory(Path.GetDirectoryName(text));
 			using FileStream stream = new FileStream(text, FileMode.CreateNew, FileAccess.Write);
 			using StreamWriter streamWriter = new StreamWriter(stream);
-			streamWriter.WriteLine(anchor08);
+			streamWriter.WriteLine(anchorDate);
 			streamWriter.WriteLine(social.posts.Count);
 		}
 		RefreshSocial();
@@ -417,7 +417,7 @@ public partial class EditorForm
 
 	private void RefreshSocial()
 	{
-		if (feed08 == null)
+		if (feed == null)
 		{
 			return;
 		}
@@ -432,14 +432,14 @@ public partial class EditorForm
 			opponentPhoto = ((photoId < 0) ? null : Art.Read(root, photoId));
 		}
 		string text = ((storyFile == null) ? "" : Path.ChangeExtension(storyFile, "feed.txt"));
-		if (current08 != text)
+		if (socialFile != text)
 		{
 			answering = null;
-			if (current08 != "")
+			if (socialFile != "")
 			{
-				drafts[current08] = composer.Text;
+				drafts[socialFile] = composer.Text;
 			}
-			current08 = text;
+			socialFile = text;
 			composer.Text = (drafts.ContainsKey(text) ? drafts[text] : "");
 		}
 		signing.Enabled = false;
@@ -447,11 +447,11 @@ public partial class EditorForm
 		room = null;
 		timeline.Clear();
 		social = null;
-		followers08 = 0;
-		anchor08 = "start";
-		player08 = ((fighter == null) ? "" : ("@" + Regex.Replace(fighter.Name, "[^\\p{L}\\p{N}]", "")));
-		handle08.Text = ((player08 == "") ? "Select a fighter" : ("Post as " + player08));
-		info08.Text = "Quick drafts   /   Edit before posting";
+		followerCount = 0;
+		anchorDate = "start";
+		playerName = ((fighter == null) ? "" : ("@" + Regex.Replace(fighter.Name, "[^\\p{L}\\p{N}]", "")));
+		handleLabel.Text = ((playerName == "") ? "Select a fighter" : ("Post as " + playerName));
+		feedInfo.Text = "Quick drafts   /   Edit before posting";
 		try
 		{
 			if (text != "")
@@ -460,15 +460,15 @@ public partial class EditorForm
 			}
 			if (social != null)
 			{
-				room = new FanRoom(player08);
+				room = new FanRoom(playerName);
 				List<Buzz> list = new List<Buzz>();
-				int num2 = ((season07 != null) ? season07.n : 0);
+				int num2 = ((careerSeason != null) ? careerSeason.n : 0);
 				for (int num3 = num2 - 1; num3 >= 0; num3--)
 				{
 					int num4 = 119868 + 28 * num3;
 					byte[] caf = fighter.Caf;
 					string key = Binary.Hex(Binary.Slice(caf, num4, 28));
-					list.Add(Buzz.Fight(key, dan07 ? "The Dragon" : fighter.Name, Convert.ToString(history07.Rows[num2 - 1 - num3].Cells[1].Value), caf[num4 + 8], season07.methods[num3], caf[num4 + 5], num3, Finish093.Time(caf, num4)));
+					list.Add(Buzz.Fight(key, isDanLeblanc ? "The Dragon" : fighter.Name, Convert.ToString(fightHistory.Rows[num2 - 1 - num3].Cells[1].Value), caf[num4 + 8], careerSeason.methods[num3], caf[num4 + 5], num3, FightResult.Time(caf, num4)));
 				}
 				int num5 = 0;
 				int num6 = 0;
@@ -481,7 +481,7 @@ public partial class EditorForm
 					int num11 = num2 - i - 1;
 					byte[] caf2 = fighter.Caf;
 					int num12 = caf2[num10 + 8];
-					string text2 = Finish093.Name(season07.methods[i]);
+					string text2 = FightResult.Name(careerSeason.methods[i]);
 					if (num12 == 1)
 					{
 						num5++;
@@ -509,9 +509,9 @@ public partial class EditorForm
 					}
 					BoutFact boutFact = new BoutFact();
 					boutFact.key = list[num11].id;
-					boutFact.name = Convert.ToString(history07.Rows[num11].Cells[1].Value);
+					boutFact.name = Convert.ToString(fightHistory.Rows[num11].Cells[1].Value);
 					boutFact.how = text2;
-					boutFact.time = Finish093.Time(caf2, num10);
+					boutFact.time = FightResult.Time(caf2, num10);
 					boutFact.outcome = num12;
 					boutFact.round = caf2[num10 + 5];
 					boutFact.wins = num5;
@@ -524,9 +524,9 @@ public partial class EditorForm
 				}
 				if (num2 > 0)
 				{
-					anchor08 = list[0].id;
+					anchorDate = list[0].id;
 				}
-				signing.Enabled = season07 != null;
+				signing.Enabled = careerSeason != null;
 				int num13 = -1;
 				int result = 0;
 				if (signing.Enabled && File.Exists(SigningFile()))
@@ -539,8 +539,8 @@ public partial class EditorForm
 						num13 = ((!(marker[0] == "start")) ? ((num14 < 0) ? (-1) : (num2 - num14)) : 0);
 					}
 				}
-				followers08 = Math.Max(25, 125 + list.Sum((Buzz x) => x.gain) + social.posts.Sum((Buzz x) => x.gain));
-				Prediction prediction = ((booking == null) ? null : Prediction.For(social.posts, anchor08, booking.name));
+				followerCount = Math.Max(25, 125 + list.Sum((Buzz x) => x.gain) + social.posts.Sum((Buzz x) => x.gain));
+				Prediction prediction = ((booking == null) ? null : Prediction.For(social.posts, anchorDate, booking.name));
 				if (prediction != null)
 				{
 					prediction.post.call = prediction.Label + "    /    " + booking.name;
@@ -560,10 +560,10 @@ public partial class EditorForm
 				};
 				if (booking != null)
 				{
-					Buzz buzz = booking.Message(player08, history07.Rows.Cast<DataGridViewRow>().Any((DataGridViewRow r) => Convert.ToString(r.Cells[1].Value) == booking.name), season07.wins);
+					Buzz buzz = booking.Message(playerName, fightHistory.Rows.Cast<DataGridViewRow>().Any((DataGridViewRow r) => Convert.ToString(r.Cells[1].Value) == booking.name), careerSeason.wins);
 					for (int j = 0; j < list.Count; j++)
 					{
-						if (Convert.ToString(history07.Rows[j].Cells[1].Value) != booking.name)
+						if (Convert.ToString(fightHistory.Rows[j].Cells[1].Value) != booking.name)
 						{
 							continue;
 						}
@@ -573,7 +573,7 @@ public partial class EditorForm
 						{
 							int num15 = num2 - 1 - j;
 							int num16 = 119868 + 28 * num15;
-							Buzz buzz2 = prediction2.Resolve(player08, fighter.Caf[num16 + 8], season07.methods[num15], fighter.Caf[num16 + 5])[0];
+							Buzz buzz2 = prediction2.Resolve(playerName, fighter.Caf[num16 + 8], careerSeason.methods[num15], fighter.Caf[num16 + 5])[0];
 							if (buzz2.tag != "UNCONFIRMED")
 							{
 								string text4 = ((buzz2.tag == "TURNED AROUND") ? "Still got that screenshot from the night I knocked you out. Calling the round again?" : ((buzz2.tag == "CALLED IT") ? "You called it last time. I’ve watched the replay more than you have. Let’s go again." : "Remember this prediction from our last fight? You making another one?"));
@@ -583,7 +583,7 @@ public partial class EditorForm
 								buzz3.quote = prediction2.post;
 								buzz3.user = booking.handle;
 								buzz3.tag = "REMATCH";
-								buzz3.body = player08 + " " + text4;
+								buzz3.body = playerName + " " + text4;
 								buzz3.likes = 145 + Buzz.Seed(booking.key) % 140;
 								buzz = buzz3;
 							}
@@ -592,7 +592,7 @@ public partial class EditorForm
 					}
 					if (buzz != null)
 					{
-						foreach (Buzz item in list2.Where((Buzz x) => x.anchor == anchor08 && x.opponent == booking.name).ToList())
+						foreach (Buzz item in list2.Where((Buzz x) => x.anchor == anchorDate && x.opponent == booking.name).ToList())
 						{
 							action(item);
 							list2.Remove(item);
@@ -603,7 +603,7 @@ public partial class EditorForm
 				foreach (Buzz fight in list)
 				{
 					int num17 = num2 - list.IndexOf(fight);
-					Buzz buzz4 = DanaPost(player08, room.history[fight.id], (num13 < 0 || num17 < num13) ? (-1) : (num17 - num13));
+					Buzz buzz4 = DanaPost(playerName, room.history[fight.id], (num13 < 0 || num17 < num13) ? (-1) : (num17 - num13));
 					List<Buzz> list3 = list2.Where((Buzz x) => x.anchor == fight.id).ToList();
 					foreach (Buzz item2 in list3)
 					{
@@ -622,15 +622,15 @@ public partial class EditorForm
 					int num18 = list.IndexOf(fight);
 					int num19 = Buzz.Seed(fight.id);
 					string text5 = ((num18 + 1 < list.Count) ? list[num18 + 1].id : ((num2 < 60) ? "start" : null));
-					Prediction prediction3 = ((text5 == null) ? null : Prediction.For(social.posts, text5, Convert.ToString(history07.Rows[num18].Cells[1].Value)));
+					Prediction prediction3 = ((text5 == null) ? null : Prediction.For(social.posts, text5, Convert.ToString(fightHistory.Rows[num18].Cells[1].Value)));
 					if (prediction3 != null)
 					{
 						int num20 = num2 - num18 - 1;
 						int num21 = 119868 + 28 * num20;
 						prediction3.post.call = prediction3.Label + "    /    " + prediction3.opponent;
-						Buzz[] array2 = prediction3.Resolve(player08, fighter.Caf[num21 + 8], season07.methods[num20], fighter.Caf[num21 + 5]);
+						Buzz[] array2 = prediction3.Resolve(playerName, fighter.Caf[num21 + 8], careerSeason.methods[num20], fighter.Caf[num21 + 5]);
 						timeline.AddRange(array2);
-						followers08 = Math.Max(25, followers08 + array2[0].gain);
+						followerCount = Math.Max(25, followerCount + array2[0].gain);
 					}
 					timeline.Add(fight);
 					BoutFact currentFact = room.history[fight.id];
@@ -638,37 +638,37 @@ public partial class EditorForm
 						select room.history[x.id]).FirstOrDefault((BoutFact x) => x.name == currentFact.name);
 					if (boutFact3 != null && !currentFact.name.StartsWith("Opponent "))
 					{
-						string text6 = ((currentFact.outcome == 3) ? "A draw this time. Are we doing this again?" : ((boutFact3.outcome != currentFact.outcome) ? ((boutFact3.outcome == 3) ? "We finally got a winner." : "They’ve both got a win over the other now. I want another one.") : ((currentFact.outcome == 1) ? ("Same winner twice. Who’s left for " + player08 + "?") : "That’s twice now. Time for a different matchup.")));
+						string text6 = ((currentFact.outcome == 3) ? "A draw this time. Are we doing this again?" : ((boutFact3.outcome != currentFact.outcome) ? ((boutFact3.outcome == 3) ? "We finally got a winner." : "They’ve both got a win over the other now. I want another one.") : ((currentFact.outcome == 1) ? ("Same winner twice. Who’s left for " + playerName + "?") : "That’s twice now. Time for a different matchup.")));
 						timeline.Add(new Buzz
 						{
 							id = fight.id + "series",
 							user = "@TheScorecard",
 							tag = "REMATCH",
-							body = player08 + " and " + currentFact.name + " went from " + boutFact3.how + " last time to " + currentFact.how + " tonight. " + text6,
+							body = playerName + " and " + currentFact.name + " went from " + boutFact3.how + " last time to " + currentFact.how + " tonight. " + text6,
 							likes = 30 + num19 % 131
 						});
 					}
 					string text7 = Buzz.Fans[(Array.IndexOf(Buzz.Fans, fight.user) + 5) % Buzz.Fans.Length];
-					string text8 = Convert.ToString(history07.Rows[num18].Cells[1].Value);
+					string text8 = Convert.ToString(fightHistory.Rows[num18].Cells[1].Value);
 					if (prediction3 == null)
 					{
 						string body;
-						if (num18 == 0 && booking != null && season07.wins >= 2)
+						if (num18 == 0 && booking != null && careerSeason.wins >= 2)
 						{
-							body = season07.wins + " straight. " + booking.name + " gets the next shot at ending that run. Who’s picking the upset?";
+							body = careerSeason.wins + " straight. " + booking.name + " gets the next shot at ending that run. Who’s picking the upset?";
 						}
-						else if (num18 == 0 && season07.wins >= 2)
+						else if (num18 == 0 && careerSeason.wins >= 2)
 						{
-							body = season07.wins + " wins in a row for " + player08 + ". Another step up or a rematch? I want to see the toughest matchup they can get.";
+							body = careerSeason.wins + " wins in a row for " + playerName + ". Another step up or a rematch? I want to see the toughest matchup they can get.";
 						}
-						else if (Convert.ToString(history07.Rows[num18].Cells[0].Value) == "LOSS")
+						else if (Convert.ToString(fightHistory.Rows[num18].Cells[0].Value) == "LOSS")
 						{
 							body = "Credit to " + text8 + ", but I’d watch those two run it back. Anyone else?";
 						}
 						else
 						{
 							BoutFact boutFact4 = room.history[fight.id];
-							body = ((num18 % 3 == 0) ? ("At " + boutFact4.time + " the whole section was standing up. What did your corner say after the " + text8 + " fight?") : ((num18 % 3 == 1) ? ("I’ve watched " + player08 + " against " + text8 + " twice. Anyone got the view from the other side of the cage?") : ("That " + text8 + " result put " + player08 + " at " + boutFact4.Record + ". Who else remembers this card?")));
+							body = ((num18 % 3 == 0) ? ("At " + boutFact4.time + " the whole section was standing up. What did your corner say after the " + text8 + " fight?") : ((num18 % 3 == 1) ? ("I’ve watched " + playerName + " against " + text8 + " twice. Anyone got the view from the other side of the cage?") : ("That " + text8 + " result put " + playerName + " at " + boutFact4.Record + ". Who else remembers this card?")));
 						}
 						timeline.Add(new Buzz
 						{
@@ -682,9 +682,9 @@ public partial class EditorForm
 						{
 							string[] array3 = new string[3]
 							{
-								"What’s the first meal after a fight, " + player08 + "? I’m guessing a burger.",
-								"If we could pick your next walkout song, what would be on the shortlist, " + player08 + "?",
-								"What’s a day off like for " + player08 + "? Please tell me it doesn’t start with a 5 a.m. run."
+								"What’s the first meal after a fight, " + playerName + "? I’m guessing a burger.",
+								"If we could pick your next walkout song, what would be on the shortlist, " + playerName + "?",
+								"What’s a day off like for " + playerName + "? Please tell me it doesn’t start with a 5 a.m. run."
 							};
 							timeline.Add(new Buzz
 							{
@@ -701,14 +701,14 @@ public partial class EditorForm
 				{
 					if (num13 == 0 && social.posts.IndexOf(item3) < result)
 					{
-						timeline.Add(DanaPost(player08, null, 0));
+						timeline.Add(DanaPost(playerName, null, 0));
 						num13 = -1;
 					}
 					action(item3);
 				}
 				if (num13 == 0)
 				{
-					timeline.Add(DanaPost(player08, null, 0));
+					timeline.Add(DanaPost(playerName, null, 0));
 				}
 				if (num2 == 0)
 				{
@@ -716,7 +716,7 @@ public partial class EditorForm
 					{
 						id = "intro",
 						user = "@CornerSeat",
-						body = "Just followed " + player08 + ". What should we know about you before your first fight?",
+						body = "Just followed " + playerName + ". What should we know about you before your first fight?",
 						tag = "WELCOME",
 						likes = 8
 					});
@@ -727,24 +727,24 @@ public partial class EditorForm
 		{
 			social = null;
 			timeline.Clear();
-			info08.Text = "Feed unavailable. Check saved posts.";
+			feedInfo.Text = "Feed unavailable. Check saved posts.";
 		}
-		Button obj = post08;
+		Button obj = postButton;
 		bool enabled = (composer.Enabled = social != null);
 		obj.Enabled = enabled;
-		Count08();
-		profileCard08.Invalidate();
-		feed08.SuspendLayout();
+		UpdateCounter();
+		profileCard.Invalidate();
+		feed.SuspendLayout();
 		try
 		{
-			while (feed08.Controls.Count > 0)
+			while (feed.Controls.Count > 0)
 			{
-				(feed08.Controls[0]).Dispose();
+				(feed.Controls[0]).Dispose();
 			}
-			feed08.AutoScrollPosition = Point.Empty;
+			feed.AutoScrollPosition = Point.Empty;
 			if (social == null)
 			{
-				Control.ControlCollection controls = feed08.Controls;
+				Control.ControlCollection controls = feed.Controls;
 				Label val = new Label();
 				val.AutoSize = true;
 				val.Text = ((text == "") ? "Select a created fighter to open their feed." : "Could not read this fighter’s feed.");
@@ -755,22 +755,22 @@ public partial class EditorForm
 			{
 				foreach (Buzz item4 in timeline.Take(120))
 				{
-					AddCard08(item4);
+					AddFeedCard(item4);
 				}
 			}
-			ResizeCards08();
+			ResizeFeedCards();
 		}
 		finally
 		{
-			feed08.ResumeLayout(true);
+			feed.ResumeLayout(true);
 			NotifyOverlay();
 		}
 	}
 
-	private void ResizeCards08()
+	private void ResizeFeedCards()
 	{
-		int num = Math.Max(300, feed08.Width - SystemInformation.VerticalScrollBarWidth - 3);
-		foreach (Control item in (ArrangedElementCollection)feed08.Controls)
+		int num = Math.Max(300, feed.Width - SystemInformation.VerticalScrollBarWidth - 3);
+		foreach (Control item in (ArrangedElementCollection)feed.Controls)
 		{
 			Control val = item;
 			if (val.Tag is Buzz buzz)
@@ -783,7 +783,7 @@ public partial class EditorForm
 		}
 	}
 
-	private void AddCard08(Buzz item)
+	private void AddFeedCard(Buzz item)
 	{
 		bool reply = item.replyingTo != null;
 		SmoothPanel smoothPanel = new SmoothPanel();
@@ -791,7 +791,7 @@ public partial class EditorForm
 		smoothPanel.Margin = new Padding(reply ? 42 : 0, 0, 0, (item.mine && item.count > 0) ? 2 : 9);
 		smoothPanel.BackColor = (item.mine ? Color.FromArgb(48, 33, 41) : (reply ? Color.FromArgb(31, 35, 45) : Ink.Card));
 		smoothPanel.Font = this.Font;
-		smoothPanel.AccessibleName = (item.mine ? player08 : item.user) + " " + item.ReplyCaption(player08) + " " + item.body;
+		smoothPanel.AccessibleName = (item.mine ? playerName : item.user) + " " + item.ReplyCaption(playerName) + " " + item.body;
 		SmoothPanel card = smoothPanel;
 		card.Paint += delegate (object sender, PaintEventArgs e)
 		{
@@ -799,7 +799,7 @@ public partial class EditorForm
 			int width = card.Width;
 			int height = card.Height;
 			graphics.SmoothingMode = (SmoothingMode)4;
-			string text = (item.mine ? player08 : item.user);
+			string text = (item.mine ? playerName : item.user);
 			if (item.rival || text == "@DanaWhite")
 			{
 				Ink.Fill(graphics, Ink.Gold, 0, 0, 3, height);
@@ -810,11 +810,11 @@ public partial class EditorForm
 			}
 			if (reply)
 			{
-				Ink.Fill(graphics, item.rival ? Ink.Gold : Mint07, 0, 0, 3, height);
+				Ink.Fill(graphics, item.rival ? Ink.Gold : Mint, 0, 0, 3, height);
 			}
 			if (item.HasContext)
 			{
-				Ink.Type(graphics, item.Context(player08), "Segoe UI", 12f, (item.rival || item.call != "") ? Ink.Gold : Mint07, new Rectangle(65, 31, width - 80, 20), (FontStyle)1, 0);
+				Ink.Type(graphics, item.Context(playerName), "Segoe UI", 12f, (item.rival || item.call != "") ? Ink.Gold : Mint, new Rectangle(65, 31, width - 80, 20), (FontStyle)1, 0);
 			}
 			SolidBrush val = new SolidBrush(item.mine ? Ink.Red : accents[Buzz.Seed(text) % accents.Length]);
 			try
@@ -825,7 +825,7 @@ public partial class EditorForm
 			{
 				((IDisposable)val)?.Dispose();
 			}
-			if (item.mine && face07 != null)
+			if (item.mine && facePhoto != null)
 			{
 				GraphicsPath val2 = new GraphicsPath();
 				try
@@ -834,7 +834,7 @@ public partial class EditorForm
 					GraphicsState val3 = graphics.Save();
 					graphics.SetClip(val2);
 					graphics.InterpolationMode = (InterpolationMode)7;
-					graphics.DrawImage(face07, (face07.Width == 128) ? new Rectangle(13, 13, 39, 39) : new Rectangle(-12, 13, 96, 96));
+					graphics.DrawImage(facePhoto, (facePhoto.Width == 128) ? new Rectangle(13, 13, 39, 39) : new Rectangle(-12, 13, 96, 96));
 					graphics.Restore(val3);
 				}
 				finally
@@ -885,7 +885,7 @@ public partial class EditorForm
 			{
 				Ink.Type(graphics, FanRoom.Role(text), "Segoe UI", 11f, Ink.Dim, new Rectangle(num, 10, width - num - 138, 22), 0, 0);
 			}
-			Ink.Type(graphics, (reply && item.rival) ? "OPPONENT REPLY" : item.tag, "Segoe UI", 11f, item.rival ? Ink.Gold : (reply ? Mint07 : Ink.Dim), new Rectangle(width - 134, 10, 119, 22), (FontStyle)1, (TextFormatFlags)2);
+			Ink.Type(graphics, (reply && item.rival) ? "OPPONENT REPLY" : item.tag, "Segoe UI", 11f, item.rival ? Ink.Gold : (reply ? Mint : Ink.Dim), new Rectangle(width - 134, 10, 119, 22), (FontStyle)1, (TextFormatFlags)2);
 			TextRenderer.DrawText(graphics, item.body, card.Font, new Rectangle(65, item.HasContext ? 57 : 36, width - 84, height - (item.HasContext ? 90 : 69)), Ink.Light, (TextFormatFlags)268445712);
 			bool flag2 = social != null && social.hearts.Contains(item.id);
 			Ink.Type(graphics, (flag2 ? "♥  " : "♡  ") + (item.likes + (flag2 ? 1 : 0)), "Segoe UI Symbol", 14f, flag2 ? Color.Salmon : Ink.Dim, new Rectangle(65, height - 30, 90, 23), 0, 0);
@@ -895,12 +895,12 @@ public partial class EditorForm
 			}
 			if (item.quote != null && item.gain != 0)
 			{
-				Ink.Type(graphics, ((item.gain > 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint07, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
+				Ink.Type(graphics, ((item.gain > 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
 			}
 			Ink.Type(graphics, (!item.mine) ? "↩   Reply" : ((item.count == 1) ? "1 reply" : (item.count + " replies")), "Segoe UI", 13f, Ink.Dim, new Rectangle(158, height - 30, 110, 23), (FontStyle)1, 0);
 			if (item.mine)
 			{
-				Ink.Type(graphics, ((item.gain >= 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint07, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
+				Ink.Type(graphics, ((item.gain >= 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
 			}
 		};
 		card.MouseMove += delegate (object sender, MouseEventArgs e)
@@ -941,15 +941,15 @@ public partial class EditorForm
 							throw;
 						}
 						card.Invalidate();
-						profileCard08.Invalidate();
+						profileCard.Invalidate();
 					});
 				}
 				else if (e.X >= 155 && e.X < 245 && !item.mine)
 				{
-					Draft08(item.user + " ", item);
+					DraftPost(item.user + " ", item);
 				}
 			}
 		};
-		feed08.Controls.Add(card);
+		feed.Controls.Add(card);
 	}
 }

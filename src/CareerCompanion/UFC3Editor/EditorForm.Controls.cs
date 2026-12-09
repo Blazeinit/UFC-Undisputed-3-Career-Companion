@@ -65,14 +65,14 @@ public partial class EditorForm
 
 	private Button Btn(string label, EventHandler click)
 	{
-		Action09 action = new Action09();
+		ActionButton action = new ActionButton();
 		action.Text = label;
 		action.Dock = (DockStyle)5;
 		action.Height = 34;
 		action.FlatStyle = 0;
 		action.BackColor = ((label == "Save fighter") ? Red : Ink.Line);
 		action.Margin = new Padding(4);
-		Action09 action2 = action;
+		ActionButton action2 = action;
 		action2.FlatAppearance.BorderSize = 0;
 		action2.Cursor = Cursors.Hand;
 		action2.Font = new Font("Segoe UI", 9f, (FontStyle)1);

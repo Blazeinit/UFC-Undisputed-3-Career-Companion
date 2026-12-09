@@ -95,7 +95,7 @@ internal static class Portrait
 				val5.Width = 315;
 				val5.TickStyle = 0;
 				TrackBar size = val5;
-				Action09 action = new Action09();
+				ActionButton action = new ActionButton();
 				action.Text = "Use photo";
 				action.Left = 630;
 				action.Top = 505;
@@ -104,7 +104,7 @@ internal static class Portrait
 				action.BackColor = Ink.Red;
 				action.ForeColor = Color.White;
 				action.DialogResult = (DialogResult)1;
-				Action09 action2 = action;
+				ActionButton action2 = action;
 				Control.ControlCollection controls = val3.Controls;
 				Control[] array = new Control[4]
 				{

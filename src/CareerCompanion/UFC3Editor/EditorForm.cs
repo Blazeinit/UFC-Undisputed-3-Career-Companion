@@ -28,7 +28,7 @@ public partial class EditorForm : Form
 		public override Color ToolStripDropDownBackground => Ink.Card;
 	}
 
-	private const int hot09 = 17713;
+	private const int HotkeyId = 17713;
 
 	private readonly List<CareerRecord> careers;
 
@@ -42,7 +42,7 @@ public partial class EditorForm : Form
 
 	private FlowLayoutPanel library;
 
-	private TextBox filter100;
+	private TextBox libraryFilter;
 
 	private Action refreshArenaPage;
 
@@ -155,13 +155,13 @@ public partial class EditorForm : Form
 
 	private readonly Label lengthNote;
 
-	private Button live094;
+	private Button liveRatingsButton;
 
-	private Button career094;
+	private Button unlockBodyButton;
 
-	private Button reset094;
+	private Button relockBodyButton;
 
-	private Button test094;
+	private Button originalOptionsButton;
 
 	private Label edition;
 
@@ -169,23 +169,23 @@ public partial class EditorForm : Form
 
 	private NumericUpDown startAge;
 
-	private Label record65;
+	private Label realismRecord;
 
-	private Label summary65;
+	private Label realismSummary;
 
-	private Label preview65;
+	private Label realismPreview;
 
-	private Button apply65;
+	private Button applyRealismButton;
 
-	private Button save65;
+	private Button saveRealismButton;
 
-	private bool reading65;
+	private bool readingRealism;
 
 	private string ruleFile;
 
-	private string stored65;
+	private string storedRealism;
 
-	private HashSet<string> applied65;
+	private HashSet<string> appliedRealism;
 
 	private RailButton[] nav;
 
@@ -197,29 +197,29 @@ public partial class EditorForm : Form
 
 	private SmoothPanel campBoard;
 
-	private SaveWatch watch07;
+	private SaveWatch saveWatch;
 
-	private SmoothPanel bio07;
+	private SmoothPanel bioPanel;
 
-	private SmoothPanel metrics07;
+	private SmoothPanel metricsPanel;
 
-	private SmoothPanel breakdown07;
+	private SmoothPanel breakdownPanel;
 
-	private Label tracking07;
+	private Label tracking;
 
-	private Label note07;
+	private Label trackingNote;
 
-	private DataGridView history07;
+	private DataGridView fightHistory;
 
-	private Button story07;
+	private Button storyButton;
 
-	private Button review07;
+	private Button reviewRealismButton;
 
-	private CheckBox auto07;
+	private CheckBox autoTrack;
 
-	private Bitmap face07;
+	private Bitmap facePhoto;
 
-	private Season season07;
+	private Season careerSeason;
 
 	private string storyText;
 
@@ -227,41 +227,41 @@ public partial class EditorForm : Form
 
 	private string watchText;
 
-	private int limit07;
+	private int careerFights;
 
-	private int age07;
+	private int startingAge;
 
-	private bool dan07;
+	private bool isDanLeblanc;
 
-	private static readonly Color Mint07 = Color.FromArgb(103, 222, 177);
+	private static readonly Color Mint = Color.FromArgb(103, 222, 177);
 
-	private SmoothPanel debut100;
+	private SmoothPanel debutPanel;
 
-	private Label historyTitle100;
+	private Label historyTitle;
 
-	private Button view10;
+	private Button viewCardButton;
 
-	private Button press10;
+	private Button pressButton;
 
-	private bool card10;
+	private bool showingCard;
 
-	private int row10;
+	private int cardRow;
 
-	private Bitmap guest10;
+	private Bitmap cardOpponentPhoto;
 
-	private string opponent10;
+	private string cardOpponent;
 
-	private Timer motion10;
+	private Timer cardMotion;
 
-	private float phase10;
+	private float cardPhase;
 
-	private long start10;
+	private long cardStart;
 
 	private Bitmap opponentPhoto;
 
 	private int photoId;
 
-	private Match09 booking;
+	private Matchup booking;
 
 	private Buzz answering;
 
@@ -275,23 +275,23 @@ public partial class EditorForm : Form
 
 	private Label counter;
 
-	private Label handle08;
+	private Label handleLabel;
 
-	private Label info08;
+	private Label feedInfo;
 
-	private Button post08;
+	private Button postButton;
 
-	private FlowLayoutPanel feed08;
+	private FlowLayoutPanel feed;
 
-	private SmoothPanel profileCard08;
+	private SmoothPanel profileCard;
 
-	private string anchor08;
+	private string anchorDate;
 
-	private string player08;
+	private string playerName;
 
-	private string current08;
+	private string socialFile;
 
-	private int followers08;
+	private int followerCount;
 
 	private static Color[] accents = new Color[5]
 	{
@@ -304,45 +304,45 @@ public partial class EditorForm : Form
 
 	private Button signing;
 
-	private bool registered09;
+	private bool hotkeysRegistered;
 
-	private bool hudOn09;
+	private bool overlayOn;
 
 	private RailButton hudButton;
 
-	private Overlay09 overlay09;
+	private OverlayWindow overlayForm;
 
-	private IntPtr game09;
+	private IntPtr gameWindow;
 
-	private int page09;
+	private int overlayPage;
 
-	private string selected09;
+	private string overlayFile;
 
-	private string top09;
+	private string overlayTopPost;
 
-	private Buzz reply09;
+	private Buzz overlayReplyTo;
 
-	private bool compact10;
+	private bool overlayCompact;
 
-	private bool pad10;
+	private bool gamepadOn;
 
-	private Button compactButton10;
+	private Button compactButton;
 
-	private readonly Timer fade10;
+	private readonly Timer overlayFade;
 
-	private readonly Timer notice10;
+	private readonly Timer overlayNotice;
 
-	private readonly Stopwatch fadeClock10;
+	private readonly Stopwatch overlayFadeClock;
 
-	private int prior10;
+	private int gamepadPrior;
 
 	private FanRoom room;
 
-	private string model094;
+	private string replyModel;
 
-	private Button mode094;
+	private Button replyModeButton;
 
-	private bool busy094;
+	private bool replyBusy;
 
 	public static string DefaultRoot
 	{
@@ -415,38 +415,38 @@ public partial class EditorForm : Form
 		val4.Value = 23m;
 		val4.Width = 64;
 		startAge = val4;
-		applied65 = new HashSet<string>();
+		appliedRealism = new HashSet<string>();
 		nav = new RailButton[14];
 		values = new TextBox[22];
 		SmoothPanel smoothPanel = new SmoothPanel();
 		smoothPanel.Dock = (DockStyle)5;
 		campBoard = smoothPanel;
-		watch07 = new SaveWatch();
-		history07 = Grid();
+		saveWatch = new SaveWatch();
+		fightHistory = Grid();
 		storyText = "";
 		storyFile = "";
 		watchText = "";
-		opponent10 = "";
+		cardOpponent = "";
 		Timer val5 = new Timer();
 		val5.Interval = 16;
-		motion10 = val5;
-		phase10 = 1f;
+		cardMotion = val5;
+		cardPhase = 1f;
 		photoId = -1;
 		timeline = new List<Buzz>();
 		drafts = new Dictionary<string, string>();
-		anchor08 = "";
-		player08 = "";
-		current08 = "";
-		selected09 = "";
-		top09 = "";
+		anchorDate = "";
+		playerName = "";
+		socialFile = "";
+		overlayFile = "";
+		overlayTopPost = "";
 		Timer val6 = new Timer();
 		val6.Interval = 16;
-		fade10 = val6;
+		overlayFade = val6;
 		Timer val7 = new Timer();
 		val7.Interval = 8000;
-		notice10 = val7;
-		fadeClock10 = new Stopwatch();
-		model094 = "";
+		overlayNotice = val7;
+		overlayFadeClock = new Stopwatch();
+		replyModel = "";
 		ComboBox[] array = new ComboBox[2] { donors, fighters };
 		foreach (ComboBox val8 in array)
 		{
@@ -524,7 +524,7 @@ public partial class EditorForm : Form
 
 	private bool Discard()
 	{
-		if (dirty || save65.Enabled)
+		if (dirty || saveRealismButton.Enabled)
 		{
 			return (int)MessageBox.Show(this, "Discard unapplied edits?", "Unapplied edits", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6;
 		}
@@ -543,10 +543,10 @@ public partial class EditorForm : Form
 	private void PlatformControls()
 	{
 		bool flag = !Binary.Reborn(root);
-		Button obj = live094;
-		Button obj2 = career094;
-		Button obj3 = reset094;
-		bool flag3 = (test094.Enabled = flag);
+		Button obj = liveRatingsButton;
+		Button obj2 = unlockBodyButton;
+		Button obj3 = relockBodyButton;
+		bool flag3 = (originalOptionsButton.Enabled = flag);
 		bool flag5 = (obj3.Enabled = flag3);
 		bool enabled = (obj2.Enabled = flag5);
 		obj.Enabled = enabled;

@@ -20,7 +20,7 @@ namespace UFC3Editor;
 public partial class EditorForm
 {
 
-	private struct Bounds09
+	private struct NativeRect
 	{
 		public int x;
 
@@ -31,7 +31,7 @@ public partial class EditorForm
 		public int bottom;
 	}
 
-	private class Overlay09 : Form
+	private class OverlayWindow : Form
 	{
 		internal TextBox box;
 
@@ -47,7 +47,7 @@ public partial class EditorForm
 
 		protected override bool ShowWithoutActivation => true;
 
-		internal Overlay09()
+		internal OverlayWindow()
 		{
 			this.AutoScaleMode = 0;
 			this.FormBorderStyle = 0;
@@ -63,7 +63,7 @@ public partial class EditorForm
 		}
 	}
 
-	private struct PadState10
+	private struct GamepadState
 	{
 		public uint packet;
 
@@ -95,7 +95,7 @@ public partial class EditorForm
 	private static extern bool SetForegroundWindow(IntPtr h);
 
 	[DllImport("user32.dll")]
-	private static extern bool GetClientRect(IntPtr h, out Bounds09 r);
+	private static extern bool GetClientRect(IntPtr h, out NativeRect r);
 
 	[DllImport("user32.dll")]
 	private static extern bool ClientToScreen(IntPtr h, ref Point pt);
@@ -103,7 +103,7 @@ public partial class EditorForm
 	[DllImport("user32.dll")]
 	private static extern bool IsIconic(IntPtr h);
 
-	private void Install09(RailButton hud)
+	private void InstallOverlay(RailButton hud)
 	{
 		hudButton = hud;
 		Timer val = new Timer();
@@ -111,14 +111,14 @@ public partial class EditorForm
 		Timer pad = val;
 		pad.Tick += delegate
 		{
-			PollPad10();
+			PollGamepad();
 		};
 		pad.Start();
 		this.FormClosed += delegate
 		{
 			(pad).Dispose();
-			(fade10).Dispose();
-			(notice10).Dispose();
+			(overlayFade).Dispose();
+			(overlayNotice).Dispose();
 		};
 		Timer val2 = new Timer();
 		val2.Interval = 500;
@@ -127,21 +127,21 @@ public partial class EditorForm
 		{
 			if (!Environment.GetCommandLineArgs().Contains("--preview"))
 			{
-				registered09 = RegisterHotKey(this.Handle, 17713, 16390u, 85u);
-				if (!registered09)
+				hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16390u, 85u);
+				if (!hotkeysRegistered)
 				{
-					registered09 = RegisterHotKey(this.Handle, 17713, 16390u, 121u);
-					hud.Text = (registered09 ? "Overlay  Ctrl ⇧ F10" : "Overlay");
+					hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16390u, 121u);
+					hud.Text = (hotkeysRegistered ? "Overlay  Ctrl ⇧ F10" : "Overlay");
 				}
-				if (!registered09)
+				if (!hotkeysRegistered)
 				{
-					registered09 = RegisterHotKey(this.Handle, 17713, 16389u, 120u);
-					if (registered09)
+					hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16389u, 120u);
+					if (hotkeysRegistered)
 					{
 						hud.Text = "Overlay  Shift Alt F9";
 					}
 				}
-				if (!registered09)
+				if (!hotkeysRegistered)
 				{
 					hud.Text = "Overlay   /   Click";
 				}
@@ -150,21 +150,21 @@ public partial class EditorForm
 		};
 		tick.Tick += delegate
 		{
-			if (hudOn09)
+			if (overlayOn)
 			{
-				Position09();
+				PositionOverlay();
 			}
 		};
 		this.FormClosed += delegate
 		{
 			(tick).Dispose();
-			if (registered09)
+			if (hotkeysRegistered)
 			{
 				UnregisterHotKey(this.Handle, 17713);
 			}
-			if (overlay09 != null)
+			if (overlayForm != null)
 			{
-				(overlay09).Dispose();
+				(overlayForm).Dispose();
 			}
 		};
 	}
@@ -175,7 +175,7 @@ public partial class EditorForm
 		{
 			if (this.Enabled)
 			{
-				Toggle09();
+				ToggleOverlay();
 			}
 		}
 		else
@@ -184,41 +184,41 @@ public partial class EditorForm
 		}
 	}
 
-	private void Toggle09()
+	private void ToggleOverlay()
 	{
-		if (overlay09 == null || overlay09.IsDisposed)
+		if (overlayForm == null || overlayForm.IsDisposed)
 		{
-			BuildOverlay09();
+			BuildOverlay();
 		}
-		hudOn09 = !hudOn09;
-		hudButton.Active = hudOn09;
+		overlayOn = !overlayOn;
+		hudButton.Active = overlayOn;
 		hudButton.Invalidate();
-		if (!hudOn09)
+		if (!overlayOn)
 		{
-			fade10.Stop();
-			bool containsFocus = overlay09.ContainsFocus;
-			overlay09.Hide();
-			if (containsFocus && game09 != IntPtr.Zero)
+			overlayFade.Stop();
+			bool containsFocus = overlayForm.ContainsFocus;
+			overlayForm.Hide();
+			if (containsFocus && gameWindow != IntPtr.Zero)
 			{
-				SetForegroundWindow(game09);
+				SetForegroundWindow(gameWindow);
 			}
 			return;
 		}
 		NotifyOverlay();
-		game09 = FindGame09();
-		Position09();
-		if (!overlay09.Visible && this.ContainsFocus)
+		gameWindow = FindGameWindow();
+		PositionOverlay();
+		if (!overlayForm.Visible && this.ContainsFocus)
 		{
-			overlay09.Show();
+			overlayForm.Show();
 		}
-		FadeIn10();
-		if (!registered09)
+		FadeInOverlay();
+		if (!hotkeysRegistered)
 		{
 			status.Text = "Hotkey unavailable. Use Overlay in the sidebar or the close button.";
 		}
 	}
 
-	private IntPtr FindGame09()
+	private IntPtr FindGameWindow()
 	{
 		Process[] processesByName = Process.GetProcessesByName(Binary.Reborn(root) ? "xenia_canary" : "ufc3");
 		foreach (Process process in processesByName)
@@ -240,83 +240,83 @@ public partial class EditorForm
 		return IntPtr.Zero;
 	}
 
-	private void Position09()
+	private void PositionOverlay()
 	{
-		if (overlay09 == null || !hudOn09)
+		if (overlayForm == null || !overlayOn)
 		{
 			return;
 		}
 		IntPtr foregroundWindow = GetForegroundWindow();
 		Point pt = Point.Empty;
-		if (game09 == IntPtr.Zero || !GetClientRect(game09, out var r))
+		if (gameWindow == IntPtr.Zero || !GetClientRect(gameWindow, out var r))
 		{
-			game09 = FindGame09();
+			gameWindow = FindGameWindow();
 		}
-		bool flag = game09 != IntPtr.Zero;
-		if ((foregroundWindow != game09 && foregroundWindow != this.Handle && foregroundWindow != overlay09.Handle) || (flag && IsIconic(game09) && foregroundWindow != this.Handle))
+		bool flag = gameWindow != IntPtr.Zero;
+		if ((foregroundWindow != gameWindow && foregroundWindow != this.Handle && foregroundWindow != overlayForm.Handle) || (flag && IsIconic(gameWindow) && foregroundWindow != this.Handle))
 		{
-			overlay09.Hide();
+			overlayForm.Hide();
 			return;
 		}
 		Rectangle rectangle = Screen.FromControl(this).WorkingArea;
-		if (flag && !IsIconic(game09) && GetClientRect(game09, out r) && ClientToScreen(game09, ref pt) && r.right > 380 && r.bottom > 450)
+		if (flag && !IsIconic(gameWindow) && GetClientRect(gameWindow, out r) && ClientToScreen(gameWindow, ref pt) && r.right > 380 && r.bottom > 450)
 		{
 			rectangle = new Rectangle(pt.X, pt.Y, r.right, r.bottom);
 		}
-		overlay09.Location = new Point(rectangle.Right - overlay09.Width - 16, rectangle.Top + Math.Min(60, Math.Max(8, (rectangle.Height - overlay09.Height) / 3)));
-		if (!overlay09.Visible)
+		overlayForm.Location = new Point(rectangle.Right - overlayForm.Width - 16, rectangle.Top + Math.Min(60, Math.Max(8, (rectangle.Height - overlayForm.Height) / 3)));
+		if (!overlayForm.Visible)
 		{
-			overlay09.Show();
-			FadeIn10();
+			overlayForm.Show();
+			FadeInOverlay();
 		}
 	}
 
-	private Buzz Current09()
+	private Buzz CurrentOverlayPost()
 	{
-		if (page09 < 0 || page09 >= timeline.Count)
+		if (overlayPage < 0 || overlayPage >= timeline.Count)
 		{
 			return null;
 		}
-		return timeline[page09];
+		return timeline[overlayPage];
 	}
 
 	private void NotifyOverlay()
 	{
-		if (overlay09 != null && !overlay09.IsDisposed)
+		if (overlayForm != null && !overlayForm.IsDisposed)
 		{
-			if (selected09 != current08)
+			if (overlayFile != socialFile)
 			{
-				page09 = 0;
-				notice10.Stop();
-				selected09 = current08;
-				overlay09.box.Clear();
-				reply09 = null;
-				overlay09.result.Text = "Simulated feed  /  Ctrl + Enter";
+				overlayPage = 0;
+				overlayNotice.Stop();
+				overlayFile = socialFile;
+				overlayForm.box.Clear();
+				overlayReplyTo = null;
+				overlayForm.result.Text = "Simulated feed  /  Ctrl + Enter";
 			}
 			Buzz buzz = timeline.FirstOrDefault();
-			if (((buzz == null) ? "" : buzz.id) != top09)
+			if (((buzz == null) ? "" : buzz.id) != overlayTopPost)
 			{
-				top09 = ((buzz == null) ? "" : buzz.id);
-				page09 = 0;
+				overlayTopPost = ((buzz == null) ? "" : buzz.id);
+				overlayPage = 0;
 			}
-			if (page09 >= timeline.Count)
+			if (overlayPage >= timeline.Count)
 			{
-				page09 = 0;
+				overlayPage = 0;
 			}
-			Buzz buzz2 = Current09();
-			overlay09.prev.Enabled = page09 > 0;
-			overlay09.next.Enabled = page09 + 1 < timeline.Count;
-			overlay09.respond.Enabled = buzz2 != null && !buzz2.mine;
-			TextBox box = overlay09.box;
-			bool enabled = (overlay09.send.Enabled = social != null);
+			Buzz buzz2 = CurrentOverlayPost();
+			overlayForm.prev.Enabled = overlayPage > 0;
+			overlayForm.next.Enabled = overlayPage + 1 < timeline.Count;
+			overlayForm.respond.Enabled = buzz2 != null && !buzz2.mine;
+			TextBox box = overlayForm.box;
+			bool enabled = (overlayForm.send.Enabled = social != null);
 			box.Enabled = enabled;
-			overlay09.Invalidate();
+			overlayForm.Invalidate();
 		}
 	}
 
-	private void Send09()
+	private void SendOverlayReply()
 	{
-		Overlay09 overlay = overlay09;
+		OverlayWindow overlay = overlayForm;
 		if (social == null || overlay == null)
 		{
 			return;
@@ -324,8 +324,8 @@ public partial class EditorForm
 		try
 		{
 			string body = overlay.box.Text.Trim();
-			Buzz buzz = Buzz.NewPost(body, anchor08, followers08, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
-			Capture09(buzz, reply09);
+			Buzz buzz = Buzz.NewPost(body, anchorDate, followerCount, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
+			LinkReply(buzz, overlayReplyTo);
 			social.posts.Add(buzz);
 			try
 			{
@@ -336,13 +336,13 @@ public partial class EditorForm
 				social.posts.Remove(buzz);
 				throw;
 			}
-			reply09 = null;
+			overlayReplyTo = null;
 			overlay.box.Clear();
 			RefreshSocial();
 			Enhance(buzz.id);
-			page09 = ((timeline.Count > 1 && timeline[0].mine && timeline[1].tag != "FIGHT NIGHT") ? 1 : 0);
+			overlayPage = ((timeline.Count > 1 && timeline[0].mine && timeline[1].tag != "FIGHT NIGHT") ? 1 : 0);
 			NotifyOverlay();
-			overlay.result.Text = "Posted locally    /    " + followers08.ToString("N0") + " followers";
+			overlay.result.Text = "Posted locally    /    " + followerCount.ToString("N0") + " followers";
 		}
 		catch (Exception)
 		{
@@ -350,22 +350,22 @@ public partial class EditorForm
 		}
 	}
 
-	private void FadeIn10()
+	private void FadeInOverlay()
 	{
-		if (!SystemInformation.IsMenuAnimationEnabled || !overlay09.Visible)
+		if (!SystemInformation.IsMenuAnimationEnabled || !overlayForm.Visible)
 		{
-			overlay09.Opacity = 0.98;
+			overlayForm.Opacity = 0.98;
 			return;
 		}
-		overlay09.Opacity = 0.1;
-		fadeClock10.Restart();
-		fade10.Start();
+		overlayForm.Opacity = 0.1;
+		overlayFadeClock.Restart();
+		overlayFade.Start();
 	}
 
-	private void Compact10(bool mini)
+	private void CompactOverlay(bool mini)
 	{
-		Overlay09 overlay = overlay09;
-		compact10 = mini;
+		OverlayWindow overlay = overlayForm;
+		overlayCompact = mini;
 		overlay.SuspendLayout();
 		foreach (Control item in (ArrangedElementCollection)overlay.Controls)
 		{
@@ -376,83 +376,83 @@ public partial class EditorForm
 			}
 		}
 		overlay.ClientSize = new Size(360, mini ? 143 : 420);
-		compactButton10.Text = (mini ? "Feed" : "Mini");
+		compactButton.Text = (mini ? "Feed" : "Mini");
 		overlay.ResumeLayout();
-		Position09();
+		PositionOverlay();
 		overlay.Invalidate();
 	}
 
-	private string Last10()
+	private string LastFightLine()
 	{
-		if (history07.Rows.Count == 0)
+		if (fightHistory.Rows.Count == 0)
 		{
 			return "Awaiting first matchup";
 		}
-		DataGridViewCellCollection cells = history07.Rows[0].Cells;
+		DataGridViewCellCollection cells = fightHistory.Rows[0].Cells;
 		return string.Concat(cells[0].Value, "    /    ", cells[1].Value, "    /    ", cells[2].Value, "   R", cells[3].Value);
 	}
 
-	private void Flash10()
+	private void FlashOverlay()
 	{
-		if (hudOn09 && overlay09 != null)
+		if (overlayOn && overlayForm != null)
 		{
-			notice10.Stop();
-			notice10.Start();
-			overlay09.Invalidate();
+			overlayNotice.Stop();
+			overlayNotice.Start();
+			overlayForm.Invalidate();
 		}
 	}
 
 	[DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")]
-	private static extern uint ReadPad10(uint index, out PadState10 state);
+	private static extern uint XInputGetState(uint index, out GamepadState state);
 
-	private void PollPad10()
+	private void PollGamepad()
 	{
-		if (!pad10 || !this.Enabled || !this.Visible)
+		if (!gamepadOn || !this.Enabled || !this.Visible)
 		{
 			return;
 		}
 		try
 		{
-			if (ReadPad10(0u, out var state) != 0)
+			if (XInputGetState(0u, out var state) != 0)
 			{
-				prior10 = 0;
+				gamepadPrior = 0;
 				return;
 			}
 			int keys = state.keys;
-			int num = keys & ~prior10;
-			prior10 = keys;
+			int num = keys & ~gamepadPrior;
+			gamepadPrior = keys;
 			if (num == 0 || (keys & 0x20) == 0)
 			{
 				return;
 			}
 			IntPtr foregroundWindow = GetForegroundWindow();
-			if (foregroundWindow != this.Handle && (overlay09 == null || foregroundWindow != overlay09.Handle) && foregroundWindow != FindGame09())
+			if (foregroundWindow != this.Handle && (overlayForm == null || foregroundWindow != overlayForm.Handle) && foregroundWindow != FindGameWindow())
 			{
 				return;
 			}
 			if (((uint)num & 0x10u) != 0)
 			{
-				Toggle09();
+				ToggleOverlay();
 			}
 			else
 			{
-				if (!hudOn09)
+				if (!overlayOn)
 				{
 					return;
 				}
 				if (((uint)num & 0x1000u) != 0)
 				{
-					Compact10(!compact10);
+					CompactOverlay(!overlayCompact);
 				}
-				else if (!compact10)
+				else if (!overlayCompact)
 				{
-					if (((uint)num & 8u) != 0 && page09 + 1 < timeline.Count)
+					if (((uint)num & 8u) != 0 && overlayPage + 1 < timeline.Count)
 					{
-						page09++;
+						overlayPage++;
 					}
-					if (((uint)num & 4u) != 0 && page09 > 0)
+					if (((uint)num & 4u) != 0 && overlayPage > 0)
 					{
-						page09--;
+						overlayPage--;
 					}
 					NotifyOverlay();
 				}
@@ -460,27 +460,27 @@ public partial class EditorForm
 		}
 		catch (DllNotFoundException)
 		{
-			pad10 = false;
+			gamepadOn = false;
 			status.Text = "XInput unavailable. Use the keyboard overlay shortcut.";
 		}
 	}
 
-	private void BuildOverlay09()
+	private void BuildOverlay()
 	{
-		Overlay09 h = (overlay09 = new Overlay09());
-		compact10 = false;
-		fade10.Tick += delegate
+		OverlayWindow h = (overlayForm = new OverlayWindow());
+		overlayCompact = false;
+		overlayFade.Tick += delegate
 		{
-			double num2 = Math.Min(1.0, fadeClock10.ElapsedMilliseconds / 190.0);
+			double num2 = Math.Min(1.0, overlayFadeClock.ElapsedMilliseconds / 190.0);
 			h.Opacity = 0.98 * (1.0 - Math.Pow(1.0 - num2, 3.0));
 			if (num2 >= 1.0)
 			{
-				fade10.Stop();
+				overlayFade.Stop();
 			}
 		};
-		notice10.Tick += delegate
+		overlayNotice.Tick += delegate
 		{
-			notice10.Stop();
+			overlayNotice.Stop();
 			h.Invalidate();
 		};
 		Func<string, int, int, int, Action, Button> func = delegate(string label, int x, int y, int w, Action click)
@@ -494,30 +494,30 @@ public partial class EditorForm
 			h.Controls.Add(val5);
 			return val5;
 		};
-		func("×", 312, 10, 34, Toggle09);
-		compactButton10 = func("Mini", 243, 10, 64, delegate
+		func("×", 312, 10, 34, ToggleOverlay);
+		compactButton = func("Mini", 243, 10, 64, delegate
 		{
-			Compact10(!compact10);
+			CompactOverlay(!overlayCompact);
 		});
 		h.prev = func("‹", 14, 268, 42, delegate
 		{
-			if (page09 > 0)
+			if (overlayPage > 0)
 			{
-				page09--;
+				overlayPage--;
 			}
 			NotifyOverlay();
 		});
 		h.next = func("›", 62, 268, 42, delegate
 		{
-			if (page09 + 1 < timeline.Count)
+			if (overlayPage + 1 < timeline.Count)
 			{
-				page09++;
+				overlayPage++;
 			}
 			NotifyOverlay();
 		});
 		h.respond = func("Reply", 112, 268, 101, delegate
 		{
-			Buzz buzz2 = Current09();
+			Buzz buzz2 = CurrentOverlayPost();
 			if (buzz2 != null && !buzz2.mine)
 			{
 				if (h.box.Text.Trim().Length > 0)
@@ -526,7 +526,7 @@ public partial class EditorForm
 				}
 				else
 				{
-					reply09 = buzz2;
+					overlayReplyTo = buzz2;
 					h.box.Text = buzz2.user + " ";
 					h.box.Focus();
 					h.box.SelectionStart = h.box.TextLength;
@@ -535,7 +535,7 @@ public partial class EditorForm
 		});
 		func("Open app", 221, 268, 125, delegate
 		{
-			Toggle09();
+			ToggleOverlay();
 			if ((int)this.WindowState == 1)
 			{
 				this.WindowState = 0;
@@ -543,7 +543,7 @@ public partial class EditorForm
 			this.Activate();
 			tabs.SelectedIndex = 10;
 		});
-		Overlay09 obj = h;
+		OverlayWindow obj = h;
 		TextBox val = new TextBox();
 		val.Multiline = true;
 		val.ScrollBars = (ScrollBars)2;
@@ -556,9 +556,9 @@ public partial class EditorForm
 		obj.box = val;
 		h.box.SetBounds(14, 308, 332, 61);
 		h.Controls.Add(h.box);
-		h.send = func("Post", 258, 379, 88, Send09);
+		h.send = func("Post", 258, 379, 88, SendOverlayReply);
 		h.send.BackColor = Ink.Red;
-		Overlay09 obj2 = h;
+		OverlayWindow obj2 = h;
 		Label val2 = new Label();
 		val2.Text = "Simulated feed  /  Ctrl + Enter";
 		val2.ForeColor = Ink.Dim;
@@ -572,17 +572,17 @@ public partial class EditorForm
 			if (e.Control && (int)e.KeyCode == 77)
 			{
 				e.SuppressKeyPress = true;
-				Compact10(!compact10);
+				CompactOverlay(!overlayCompact);
 			}
 			else if ((int)e.KeyCode == 27)
 			{
 				e.SuppressKeyPress = true;
-				Toggle09();
+				ToggleOverlay();
 			}
-			else if (!compact10 && e.Control && (int)e.KeyCode == 13)
+			else if (!overlayCompact && e.Control && (int)e.KeyCode == 13)
 			{
 				e.SuppressKeyPress = true;
-				Send09();
+				SendOverlayReply();
 			}
 		};
 		h.FormClosing += delegate (object o, FormClosingEventArgs e)
@@ -590,9 +590,9 @@ public partial class EditorForm
 			if ((int)e.CloseReason == 3)
 			{
 				(e).Cancel = true;
-				if (hudOn09)
+				if (overlayOn)
 				{
-					Toggle09();
+					ToggleOverlay();
 				}
 			}
 		};
@@ -602,21 +602,21 @@ public partial class EditorForm
 			Studio.Backdrop(graphics, new Rectangle(0, 0, 360, 106));
 			Studio.Fade(graphics, new Rectangle(0, 0, 360, 106), Ink.Black, Color.FromArgb(85, Ink.Black), 0f);
 			Ink.Fill(graphics, Studio.Hot, 0, 0, 360, 3);
-			Ink.Type(graphics, "CAREER COMPANION    /    " + ((game09 == IntPtr.Zero) ? "PREVIEW" : "IN GAME"), "Segoe UI", 11f, Ink.Light, new Rectangle(15, 9, 225, 23), (FontStyle)1, 0);
+			Ink.Type(graphics, "CAREER COMPANION    /    " + ((gameWindow == IntPtr.Zero) ? "PREVIEW" : "IN GAME"), "Segoe UI", 11f, Ink.Light, new Rectangle(15, 9, 225, 23), (FontStyle)1, 0);
 			int num = 15;
-			if (face07 != null)
+			if (facePhoto != null)
 			{
 				GraphicsState val3 = graphics.Save();
 				graphics.SetClip(new Rectangle(10, 29, 53, 41));
 				graphics.InterpolationMode = (InterpolationMode)7;
-				graphics.DrawImage(face07, (face07.Width == 128) ? new Rectangle(13, 28, 45, 45) : new Rectangle(-15, 27, 102, 102));
+				graphics.DrawImage(facePhoto, (facePhoto.Width == 128) ? new Rectangle(13, 28, 45, 45) : new Rectangle(-15, 27, 102, 102));
 				graphics.Restore(val3);
 				num = 67;
 			}
 			Studio.Display(graphics, (fighter == null) ? "SELECT FIGHTER" : fighter.Name.ToUpperInvariant(), new Rectangle(num, 40, 342 - num, 26), Color.White);
-			Ink.Type(graphics, (season07 == null) ? "No saved fights" : (season07.w + "–" + season07.l + "–" + season07.draw + "     /     Season " + (season07.year + 1) + "     /     " + followers08.ToString("N0") + " followers"), "Segoe UI", 13f, Ink.Light, new Rectangle(15, 72, 330, 23), (FontStyle)1, 0);
-			string text = Pick100();
-			if (!notice10.Enabled && text != "")
+			Ink.Type(graphics, (careerSeason == null) ? "No saved fights" : (careerSeason.w + "–" + careerSeason.l + "–" + careerSeason.draw + "     /     Season " + (careerSeason.year + 1) + "     /     " + followerCount.ToString("N0") + " followers"), "Segoe UI", 13f, Ink.Light, new Rectangle(15, 72, 330, 23), (FontStyle)1, 0);
+			string text = PredictionLine();
+			if (!overlayNotice.Enabled && text != "")
 			{
 				Ink.Fill(graphics, Ink.Card, 0, 106, 360, 37);
 				Ink.Type(graphics, booking.name, "Segoe UI", 14f, Ink.Light, new Rectangle(13, 107, 192, 34), (FontStyle)1, 0);
@@ -625,23 +625,23 @@ public partial class EditorForm
 			else
 			{
 				Ink.Fill(graphics, Ink.Card, 0, 106, 360, 37);
-				Ink.Type(graphics, (notice10.Enabled || booking == null) ? Last10() : ("NEXT    /    " + booking.name), "Segoe UI", 14f, Ink.Gold, new Rectangle(15, 107, 330, 34), (FontStyle)1, 0);
+				Ink.Type(graphics, (overlayNotice.Enabled || booking == null) ? LastFightLine() : ("NEXT    /    " + booking.name), "Segoe UI", 14f, Ink.Gold, new Rectangle(15, 107, 330, 34), (FontStyle)1, 0);
 			}
-			if (notice10.Enabled)
+			if (overlayNotice.Enabled)
 			{
 				Ink.Fill(graphics, Ink.Gold, 0, 106, 4, 37);
 			}
-			if (!compact10)
+			if (!overlayCompact)
 			{
-				Buzz buzz = Current09();
+				Buzz buzz = CurrentOverlayPost();
 				if (buzz != null)
 				{
-					Ink.Type(graphics, buzz.mine ? player08 : buzz.user, "Segoe UI", 14f, buzz.rival ? Ink.Gold : Mint07, new Rectangle(15, 150, 234, 24), (FontStyle)1, 0);
-					Ink.Type(graphics, page09 + 1 + " / " + timeline.Count, "Segoe UI", 12f, Ink.Dim, new Rectangle(250, 150, 92, 24), (FontStyle)1, (TextFormatFlags)2);
+					Ink.Type(graphics, buzz.mine ? playerName : buzz.user, "Segoe UI", 14f, buzz.rival ? Ink.Gold : Mint, new Rectangle(15, 150, 234, 24), (FontStyle)1, 0);
+					Ink.Type(graphics, overlayPage + 1 + " / " + timeline.Count, "Segoe UI", 12f, Ink.Dim, new Rectangle(250, 150, 92, 24), (FontStyle)1, (TextFormatFlags)2);
 					bool hasContext = buzz.HasContext;
 					if (hasContext)
 					{
-						Ink.Type(graphics, (buzz.replyingTo == null) ? buzz.Context(player08) : (buzz.ReplyCaption(player08) + "   ·   " + Regex.Replace(buzz.replyingTo.body, "^@\\w+\\s+", "").Replace("\n", " ").Replace("\r", " ")), "Segoe UI", 12f, Ink.Dim, new Rectangle(15, 174, 330, 20), (FontStyle)1, 0);
+						Ink.Type(graphics, (buzz.replyingTo == null) ? buzz.Context(playerName) : (buzz.ReplyCaption(playerName) + "   ·   " + Regex.Replace(buzz.replyingTo.body, "^@\\w+\\s+", "").Replace("\n", " ").Replace("\r", " ")), "Segoe UI", 12f, Ink.Dim, new Rectangle(15, 174, 330, 20), (FontStyle)1, 0);
 					}
 					Font val4 = new Font("Segoe UI", 10f);
 					try

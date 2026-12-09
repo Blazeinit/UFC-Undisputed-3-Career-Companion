@@ -20,7 +20,7 @@ namespace UFC3Editor;
 public partial class EditorForm
 {
 
-	private static void Brand10(Graphics g, float x, float y, float width)
+	private static void DrawBrand(Graphics g, float x, float y, float width)
 	{
 		GraphicsState val = g.Save();
 		g.TranslateTransform(x, y);
@@ -148,7 +148,7 @@ public partial class EditorForm
 		SmoothPanel smoothPanel2 = smoothPanel;
 		smoothPanel2.Paint += delegate (object s, PaintEventArgs e)
 		{
-			Brand10(e.Graphics, 26f, 4f, 154f);
+			DrawBrand(e.Graphics, 26f, 4f, 154f);
 			Ink.Fill(e.Graphics, Ink.Line, 16, 87, 180, 1);
 		};
 		add(smoothPanel2, 90);
@@ -255,10 +255,10 @@ public partial class EditorForm
 		RailButton railButton = new RailButton("Overlay    Ctrl ⇧ U", "\ue7f4");
 		railButton.Click += delegate
 		{
-			Toggle09();
+			ToggleOverlay();
 		};
 		add(railButton, 36);
-		Install09(railButton);
+		InstallOverlay(railButton);
 		RailButton railButton2 = new RailButton("Reload saves", "\ue72c");
 		railButton2.Click += delegate
 		{
@@ -573,13 +573,13 @@ public partial class EditorForm
 		return val2;
 	}
 
-	private string Pick100()
+	private string PredictionLine()
 	{
 		if (booking == null || social == null)
 		{
 			return "";
 		}
-		Prediction prediction = Prediction.For(social.posts, anchor08, booking.name);
+		Prediction prediction = Prediction.For(social.posts, anchorDate, booking.name);
 		if (prediction != null)
 		{
 			return prediction.Label;

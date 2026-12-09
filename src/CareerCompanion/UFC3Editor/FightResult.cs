@@ -1,6 +1,6 @@
 namespace UFC3Editor;
 
-internal static class Finish093
+internal static class FightResult
 {
 	internal static string Name(int m)
 	{
