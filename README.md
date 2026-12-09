@@ -13,6 +13,10 @@ What started as a simple stat editor has evolved into a full career companion fe
 • Career Dashboard: Track your fighter’s full progression, stats, and fight history in one place.
 • In-Game Overlay & Safety: Access features seamlessly via a hotkey-supported companion overlay, backed by automatic save backups.
 
+🔄 Recomp Updates
+
+The Companion no longer needs updating every time the Recomp updates. It finds the game and its memory by itself instead of checking for one exact build, and it uses the Recomp's own settings (like career length on 1.3) when they're available. Built and tested against Recomp 1.3.1.
+
 🚧 Roadmap (In Development)
 
 • Isolated Visual Mods: Individual skin and tattoo replacements that won't overwrite other fighters.
@@ -20,3 +24,7 @@ What started as a simple stat editor has evolved into a full career companion fe
 • New Organizations: Compete in Strikeforce and Bellator with authentic presentation and arenas.
 • Deeper Rivalries: Expanded social interactions, fighter rivalries, and promotional events.
 • Streamlined Setup: Standalone installer and direct launcher integration.
+
+🛠 Source
+
+The source is in `src/CareerCompanion`. See BUILDING.md to build it and TESTING.md for the Windows test checklist.

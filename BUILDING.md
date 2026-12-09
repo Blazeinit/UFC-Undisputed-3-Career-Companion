@@ -33,6 +33,57 @@ the resulting EXE runs only on Windows.
 
 The code loads each by its bare file name, so keep the names as they are.
 
+## Tests
+
+Two test modes run from the command line and need no window:
+
+```
+"UFC Undisputed 3 Career Companion.exe" --unit-test [output-folder]
+```
+
+Runs the self-contained unit tests (Recomp log parsing, `ufc3.toml`
+reading and writing, career length rules, fighter profiles). They need no game
+files. Results go to `unit-tests.txt` and the exit code is the number of
+failures. They also run under Mono on Linux.
+
+```
+"UFC Undisputed 3 Career Companion.exe" --self-test <game-folder> <output-folder> [CAFPRM.DAT]
+```
+
+The original integration test. It reads a real game folder and save, and
+expects the Dan Leblanc career it was written against.
+
+## Code map
+
+Everything is in `src/CareerCompanion/UFC3Editor`.
+
+| Area | Files |
+| --- | --- |
+| Main window | `EditorForm.cs` (fields, start-up) and one `EditorForm.<Feature>.cs` per page: `Dashboard`, `Social`, `Fighter`, `Appearance`, `Arena`, `CareerSettings`, `Backups`, `Live`, `Overlay`, `Launch`, `GameFolder`, `Library`, `Shell`, `Controls`, `Conversation` |
+| Recomp | `GameProcess.cs` (finding the game process and guest memory), `RecompConfig.cs` (`ufc3.toml`, feature detection), `Appearance.cs` (live memory edits) |
+| Save files | `Fighter.cs`, `Binary.cs` (checksums), `CareerRecord.cs`, `CareerLength.cs`, `Season.cs`, `Transactions.cs` (atomic writes, backups, restore) |
+| Career world | `League.cs`, `Matchup.cs`, `FightResult.cs`, `Prediction.cs`, `Buzz.cs`, `FanRoom.cs`, `Dialogue.cs`, `SocialStore.cs`, `FighterProfile.cs`, `Biography.cs` |
+| Moves and gear | `MoveCatalog.cs`, `Move.cs`, `Roster.cs`, `Donor.cs`, `Camps.cs`, `Shop.cs`, `Shorts.cs`, `TattooInk.cs` |
+| Packaging | `Package.cs` (installer, uninstaller), `Integration.cs` (background watcher, hotkeys), `Standalone.cs` |
+| Product name and version | `AppInfo.cs` |
+
+## Staying compatible with Recomp updates
+
+The Companion no longer pins itself to one Recomp build:
+
+* It recognises the game by path (`ufc3.exe` in the game folder, or the
+  Recomp's `CareerCompanion\Native` copy), not by file hash.
+* It finds the game's guest memory from the Recomp log when it can, in both
+  the old and the new log wording, and otherwise scans for it. The Xbox 360
+  addresses it reads stay the same from build to build.
+* It checks whether a Recomp supports a setting by looking for the setting's
+  name inside `ufc3.exe`, instead of comparing version numbers.
+
+If a Recomp update does break something, the likely places to look are the
+`GuestAddress` constants in `GameProcess.cs` and `ParseBaseLine` in the same
+file. The Dream Battle arena patches (`Resources/*.delta`) are still built
+against one arena build and need regenerating when that changes.
+
 ## Source history
 
 The source was recovered from the 1.0.5 portable EXE, after the original
