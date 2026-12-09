@@ -30,6 +30,8 @@ internal static class Biography
 
 	internal static string Read(string name)
 	{
+		// Wikipedia only accepts TLS 1.2 or newer; older .NET defaults can leave it off.
+		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 		using (WebClient webClient = new WebClient())
 		{
 			webClient.Encoding = Encoding.UTF8;
