@@ -40,5 +40,6 @@
     <EmbeddedResource Include="Resources\venues104.txt" LogicalName="venues104.txt" />
     <EmbeddedResource Include="Resources\arena.png" LogicalName="arena.png" />
     <EmbeddedResource Include="Resources\fans.png" LogicalName="fans.png" />
+    <EmbeddedResource Include="Resources\fonts\*.ttf" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

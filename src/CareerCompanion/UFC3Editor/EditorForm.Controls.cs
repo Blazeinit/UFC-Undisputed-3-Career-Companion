@@ -43,7 +43,7 @@ public partial class EditorForm
 		val2.SelectionForeColor = Ink.Light;
 		val.ColumnHeadersDefaultCellStyle = val2;
 		DataGridViewCellStyle val3 = new DataGridViewCellStyle();
-		val3.BackColor = Color.FromArgb(28, 32, 41);
+		val3.BackColor = Color.FromArgb(31, 31, 37);
 		val.AlternatingRowsDefaultCellStyle = val3;
 		DataGridView val4 = val;
 		val4.CellBorderStyle = (DataGridViewCellBorderStyle)8;
@@ -51,10 +51,11 @@ public partial class EditorForm
 		val4.DefaultCellStyle.BackColor = Ink.Card;
 		val4.DefaultCellStyle.ForeColor = Ink.Light;
 		val4.DefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
-		val4.DefaultCellStyle.SelectionBackColor = Color.FromArgb(93, 34, 48);
+		val4.DefaultCellStyle.SelectionBackColor = Color.FromArgb(96, 14, 18);
 		val4.DefaultCellStyle.SelectionForeColor = Navy;
 		val4.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
 		val4.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		val4.ColumnHeadersDefaultCellStyle.ForeColor = Ink.Dim;
 		val4.ColumnHeadersBorderStyle = (DataGridViewHeaderBorderStyle)4;
 		val4.ColumnAdded += delegate (object sender, DataGridViewColumnEventArgs e)
 		{
@@ -93,20 +94,23 @@ public partial class EditorForm
 		val3.ColumnCount = 1;
 		val3.RowCount = 3;
 		TableLayoutPanel val4 = val3;
-		val4.RowStyles.Add(new RowStyle((SizeType)1, 83f));
+		val4.RowStyles.Add(new RowStyle((SizeType)1, 98f));
 		val4.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		val4.RowStyles.Add(new RowStyle((SizeType)1, 62f));
 		val2.Controls.Add(val4);
-		Panel val5 = new Panel();
-		val5.Dock = (DockStyle)5;
-		val5.Margin = Padding.Empty;
-		Panel heading = val5;
+		SmoothPanel heading = new SmoothPanel();
+		heading.Dock = (DockStyle)5;
+		heading.Margin = Padding.Empty;
 		heading.Paint += delegate (object sender, PaintEventArgs e)
 		{
+			// Breadcrumb, then the page title in broadcast capitals.
 			Graphics graphics = e.Graphics;
-			Ink.Slant(graphics, Ink.Red, 8, 5, 24, 7);
-			Studio.Display(graphics, title.ToUpperInvariant(), new Rectangle(20, 6, heading.Width - 35, 25), Ink.Light);
+			int page = tabs.TabPages.IndexOf(val2);
+			string section = ((page >= 0 && page < PageNames.Length) ? SectionOf(page) : "");
+			Theme.Eyebrow(graphics, (section.Length > 0) ? (section + "    /    " + PageNames[page]) : "Career Companion", 0, 12, heading.Width, Ink.Dim);
+			Studio.Display(graphics, title.ToUpperInvariant(), new Rectangle(0, 32, Math.Min(heading.Width - 10, 900), 30), Color.White);
 			Ink.Fill(graphics, Ink.Line, 0, heading.Height - 4, heading.Width, 1);
+			Ink.Fill(graphics, Ink.Red, 0, heading.Height - 5, 60, 3);
 		};
 		Control.ControlCollection controls = heading.Controls;
 		Label val6 = new Label();
@@ -114,7 +118,7 @@ public partial class EditorForm
 		val6.ForeColor = Ink.Dim;
 		val6.Font = new Font("Segoe UI", 9f);
 		val6.Dock = (DockStyle)2;
-		val6.Height = 44;
+		val6.Height = 32;
 		controls.Add(val6);
 		val4.Controls.Add(heading, 0, 0);
 		return val4;

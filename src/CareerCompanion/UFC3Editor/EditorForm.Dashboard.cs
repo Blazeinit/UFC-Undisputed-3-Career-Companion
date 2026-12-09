@@ -34,19 +34,20 @@ public partial class EditorForm
 		TableLayoutPanel val4 = val3;
 		val4.ColumnStyles.Add(new ColumnStyle((SizeType)2, 43f));
 		val4.ColumnStyles.Add(new ColumnStyle((SizeType)2, 57f));
-		int[] array = new int[4] { 45, 96, 0, 54 };
+		int[] array = new int[4] { 50, 92, 0, 54 };
 		foreach (int num in array)
 		{
 			val4.RowStyles.Add(new RowStyle((SizeType)((num != 0) ? 1 : 2), (num == 0) ? 100 : num));
 		}
 		val2.Controls.Add(val4);
-		Label val5 = new Label();
-		val5.Text = "CAREER DASHBOARD";
-		val5.ForeColor = Ink.Light;
-		val5.Font = new Font("Impact", 17f);
-		val5.Dock = (DockStyle)5;
-		val5.TextAlign = (ContentAlignment)16;
-		Label val6 = val5;
+		SmoothPanel val6 = new SmoothPanel();
+		val6.Dock = (DockStyle)5;
+		val6.Margin = Padding.Empty;
+		val6.Paint += delegate (object sender, PaintEventArgs e)
+		{
+			Theme.Eyebrow(e.Graphics, "Career hub    /    Dashboard", 3, 2, val6.Width, Ink.Dim);
+			Studio.Display(e.Graphics, "CAREER HOME", new Rectangle(3, 21, 400, 22), Color.White);
+		};
 		val4.Controls.Add(val6, 0, 0);
 		Panel val7 = new Panel();
 		val7.Dock = (DockStyle)5;
@@ -161,6 +162,7 @@ public partial class EditorForm
 				}
 			}
 		};
+		fightHistory.CellPainting += PaintResultChip;
 		fightHistory.ReadOnly = true;
 		fightHistory.RowTemplate.Height = 42;
 		fightHistory.ColumnHeadersHeight = 29;
@@ -203,7 +205,7 @@ public partial class EditorForm
 			{
 				return;
 			}
-			Studio.Fade(graphics, new Rectangle(0, 0, width, height), Color.FromArgb(32, 37, 48), Ink.Black, 65f);
+			Studio.Fade(graphics, new Rectangle(0, 0, width, height), Color.FromArgb(34, 34, 40), Ink.Black, 65f);
 			Ink.Fill(graphics, Studio.Hot, 0, 0, 4, height);
 			if (height >= 93)
 			{
@@ -532,6 +534,11 @@ public partial class EditorForm
 		{
 			trackingNote.Text = "Up next    /    " + booking.name + "      •      Realism off";
 		}
+		banner.Profile = profile;
+		banner.NextOpponent = booking?.name;
+		banner.CareerFights = careerFights;
+		banner.StartingAge = startingAge;
+		banner.Invalidate();
 		storyButton.Enabled = storyFile != null;
 		reviewRealismButton.Enabled = fighter != null && fighter.Career;
 		reviewRealismButton.Text = ((careerSeason != null && careerSeason.changed) ? "Review pending effects" : "Review realism");
@@ -622,10 +629,16 @@ public partial class EditorForm
 		}
 		int num7 = ((array[3] == 0) ? 3 : 4);
 		graphics.SmoothingMode = (SmoothingMode)4;
+		Studio.Fade(graphics, new Rectangle(0, 0, width, height), Color.FromArgb(34, 34, 40), Ink.Card, 8f);
+		if (width >= 520)
+		{
+			int split = width * 60 / 100;
+			DrawRivals(graphics, new Rectangle(split + 10, 0, width - split - 24, height));
+			width = split;
+		}
 		int num8 = Math.Min(height - 24, 116);
 		int num9 = 22;
 		int num10 = (height - num8) / 2;
-		Studio.Fade(graphics, new Rectangle(0, 0, width, height), Color.FromArgb(35, 40, 51), Ink.Card, 8f);
 		int num11 = Math.Max(5, num8 / 11);
 		Pen val = new Pen(Ink.Line, num11);
 		try
@@ -671,51 +684,174 @@ public partial class EditorForm
 		}
 	}
 
+	/// <summary>Results of the last <paramref name="count"/> fights, most recent first: 1 win, 2 loss, 3 draw.</summary>
+	private int[] RecentResults(int count)
+	{
+		if (careerSeason == null || fighter == null)
+		{
+			return new int[0];
+		}
+		List<int> list = new List<int>();
+		for (int i = careerSeason.n - 1; i >= 0 && list.Count < count; i--)
+		{
+			list.Add(fighter.Caf[119868 + 28 * i + 8]);
+		}
+		return list.ToArray();
+	}
+
+	private static Color ResultColor(int result)
+	{
+		return result switch
+		{
+			1 => Mint,
+			2 => Studio.Hot,
+			_ => Ink.Gold,
+		};
+	}
+
+	private static void DrawChip(Graphics g, int result, Rectangle r)
+	{
+		Ink.Fill(g, ResultColor(result), r.X, r.Y, r.Width, r.Height);
+		Theme.Text(g, result switch
+		{
+			1 => "W",
+			2 => "L",
+			_ => "D",
+		}, Theme.Display, r.Height * 0.78f, Ink.Black, r, StringAlignment.Center);
+	}
+
+	private void PaintResultChip(object sender, DataGridViewCellPaintingEventArgs e)
+	{
+		if (e.ColumnIndex != 0 || e.RowIndex < 0)
+		{
+			return;
+		}
+		e.PaintBackground(e.ClipBounds, true);
+		string text = Convert.ToString(e.Value);
+		int result = (text == "WIN") ? 1 : ((text == "LOSS") ? 2 : 3);
+		Rectangle bounds = e.CellBounds;
+		int size = Math.Min(24, bounds.Height - 12);
+		DrawChip(e.Graphics, result, new Rectangle(bounds.X + 10, bounds.Y + (bounds.Height - size) / 2, size, size));
+		Theme.Text(e.Graphics, text, Theme.Heading, 15f, ResultColor(result), new RectangleF(bounds.X + 18 + size, bounds.Y, bounds.Width - size - 20, bounds.Height));
+		e.Handled = true;
+	}
+
 	private void DrawMetrics(object sender, PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
 		int width = metricsPanel.Width;
 		int height = metricsPanel.Height;
 		Season season = careerSeason;
-		string[] array = new string[5]
+		float[] weights = new float[4] { 1.5f, 1f, 1f, 1.7f };
+		string[] titles = new string[4]
 		{
-			(season != null && season.n == 60) ? "LAST 60   /   W–L–D" : "RECORD   /   W–L–D",
+			"LAST 5",
 			"WIN STREAK",
 			switches[1].Checked ? "KO + TKO STREAK" : "KO LOSS STREAK",
-			"SIMULATED AGE",
-			"SEASON"
+			"CAREER CLOCK"
 		};
-		string[] array2 = ((season == null) ? new string[5] { "—", "—", "—", "—", "—" } : new string[5]
+		float total = weights.Sum();
+		int x = 0;
+		for (int i = 0; i < 4; i++)
 		{
-			season.w + "–" + season.l + "–" + season.draw,
-			season.wins.ToString(),
-			season.ko.ToString(),
-			(startingAge + season.year).ToString(),
-			season.year + 1 + " / " + ((careerFights > 0) ? (careerFights / 4).ToString() : "?")
-		});
-		for (int i = 0; i < 5; i++)
+			int w = ((i == 3) ? (width - x) : ((int)((width + 8) * weights[i] / total) - 8));
+			Studio.Fade(graphics, new Rectangle(x, 0, w, height), Color.FromArgb(34, 34, 40), Ink.Card, 18f);
+			Ink.Fill(graphics, (i == 0) ? Ink.Red : ((i == 1) ? Mint : Ink.Line), x, 0, 40, 3);
+			Theme.Text(graphics, titles[i], Theme.Label, 13f, Ink.Dim, new RectangleF(x + 14, 8f, w - 20, 16f), StringAlignment.Near, 1f);
+			if (season == null)
+			{
+				Theme.Text(graphics, "—", Theme.Display, 34f, Ink.Dim, new RectangleF(x + 14, 30f, w - 20, 44f));
+			}
+			else if (i == 0)
+			{
+				int[] recent = RecentResults(5);
+				if (recent.Length == 0)
+				{
+					Theme.Text(graphics, "DEBUT", Theme.Display, 34f, Ink.Gold, new RectangleF(x + 14, 30f, w - 20, 44f));
+				}
+				int size = Math.Min(38, Math.Min(height - 46, (w - 28) / 5 - 6));
+				for (int j = 0; j < recent.Length; j++)
+				{
+					Rectangle chip = new Rectangle(x + 14 + j * (size + 6), 34, size, size);
+					DrawChip(graphics, recent[j], chip);
+					if (j == 0)
+					{
+						Ink.Fill(graphics, Color.White, chip.X, chip.Bottom + 4, size, 2);
+					}
+				}
+			}
+			else if (i == 1)
+			{
+				Theme.Text(graphics, season.wins.ToString(), Theme.Display, 40f, (season.wins > 0) ? Mint : Ink.Light, new RectangleF(x + 14, 28f, w - 20, 46f));
+			}
+			else if (i == 2)
+			{
+				Theme.Text(graphics, season.ko.ToString(), Theme.Display, 40f, (season.ko > 0) ? Ink.Gold : Ink.Light, new RectangleF(x + 14, 28f, w - 20, 46f));
+			}
+			else
+			{
+				int seasons = ((careerFights > 0) ? (careerFights / 4) : 0);
+				int left = Math.Max(0, seasons - (season.year + 1));
+				string big = ((seasons == 0) ? "—" : ((left == 0) ? "FINAL SEASON" : (left + ((left == 1) ? " SEASON LEFT" : " SEASONS LEFT"))));
+				Theme.Text(graphics, big, Theme.Display, 30f, (left <= 1 && seasons > 0) ? Ink.Gold : Ink.Light, new RectangleF(x + 14, 26f, w - 20, 36f));
+				string detail = ((seasons == 0) ? "Schedule unknown" : ("Season " + (season.year + 1) + " of " + seasons + "    ·    retires at " + (startingAge + seasons - 1)));
+				using (Font small = new Font("Segoe UI", 9f))
+				{
+					TextRenderer.DrawText(graphics, detail, small, new Rectangle(x + 14, 60, w - 20, 18), Ink.Dim, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+				}
+				if (seasons > 0)
+				{
+					Ink.Fill(graphics, Ink.Line, x, height - 5, w, 5);
+					Ink.Fill(graphics, Ink.Red, x, height - 5, (int)(cardPhase * Math.Min(w, w * (season.year + 1) / seasons)), 5);
+				}
+			}
+			x += w + 8;
+		}
+	}
+
+	/// <summary>Opponents met more than once, or who have beaten this fighter: unavenged losses first, then most bouts.</summary>
+	private List<KeyValuePair<string, int[]>> Rivals()
+	{
+		Dictionary<string, int[]> map = new Dictionary<string, int[]>();
+		List<string> order = new List<string>();
+		foreach (DataGridViewRow row in fightHistory.Rows)
 		{
-			int num = i * (width + 8) / 5;
-			int num2 = (i + 1) * (width + 8) / 5 - num - 8;
-			Studio.Fade(graphics, new Rectangle(num, 0, num2, height), Color.FromArgb(36, 41, 52), Ink.Card, 18f);
-			string[] array3 = new string[5] { "\ue7c1", "\ue945", "\ue7ba", "\ue77b", "\ue787" };
-			if (num2 > 148)
+			string name = Convert.ToString(row.Cells[1].Value);
+			string result = Convert.ToString(row.Cells[0].Value);
+			if (!map.TryGetValue(name, out var h2h))
 			{
-				Ink.Type(graphics, array3[i], "Segoe MDL2 Assets", 27f, Color.FromArgb(73, 81, 99), new Rectangle(num + num2 - 46, 31, 42, 38), 0, 0);
+				// wins, losses, draws, most recent result
+				h2h = (map[name] = new int[4] { 0, 0, 0, (result == "WIN") ? 1 : ((result == "LOSS") ? 2 : 3) });
+				order.Add(name);
 			}
-			Ink.Fill(graphics, i switch
-			{
-				1 => Mint, 
-				0 => Studio.Hot, 
-				_ => Ink.Line, 
-			}, num, 0, 34, 3);
-			Ink.Type(graphics, array[i], "Segoe UI", 11f, Ink.Dim, new Rectangle(num + 12, 7, num2 - 17, 21), (FontStyle)1, 0);
-			Ink.Type(graphics, array2[i], "Segoe UI", 30f, (i == 1) ? Mint : ((i == 2 && season != null && season.ko > 0) ? Ink.Gold : Ink.Light), new Rectangle(num + 12, 26, num2 - 41, 49), (FontStyle)1, 0);
-			if (i == 4 && season != null && careerFights > 0)
-			{
-				Ink.Fill(graphics, Ink.Line, num, height - 4, num2, 4);
-				Ink.Fill(graphics, Ink.Red, num, height - 4, (int)(cardPhase * Math.Min(num2, num2 * (season.year + 1) * 4 / careerFights)), 4);
-			}
+			h2h[(result == "WIN") ? 0 : ((result == "LOSS") ? 1 : 2)]++;
+		}
+		return (from name in order
+			let h = map[name]
+			where h[0] + h[1] + h[2] >= 2 || h[1] > 0
+			orderby (h[1] > h[0]) descending, h[0] + h[1] + h[2] descending, h[1] descending
+			select new KeyValuePair<string, int[]>(name, h)).Take(3).ToList();
+	}
+
+	private void DrawRivals(Graphics g, Rectangle r)
+	{
+		Ink.Fill(g, Ink.Line, r.X - 10, r.Y + 12, 1, r.Height - 24);
+		Theme.Text(g, "RIVALS", Theme.Label, 13f, Ink.Dim, new RectangleF(r.X, r.Y + 8, r.Width, 16f), StringAlignment.Near, 1f);
+		List<KeyValuePair<string, int[]>> rivals = Rivals();
+		if (rivals.Count == 0)
+		{
+			using Font small = new Font("Segoe UI", 9f);
+			TextRenderer.DrawText(g, "Rematches and losses build rivalries.", small, new Rectangle(r.X, r.Y + 30, r.Width, 40), Ink.Dim, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+			return;
+		}
+		int line = Math.Max(22, Math.Min(32, (r.Height - 30) / 3));
+		for (int i = 0; i < rivals.Count; i++)
+		{
+			int y = r.Y + 28 + i * line;
+			int[] h = rivals[i].Value;
+			DrawChip(g, h[3], new Rectangle(r.X, y + (line - 18) / 2, 18, 18));
+			Theme.Text(g, rivals[i].Key.ToUpperInvariant(), Theme.Heading, 15f, Ink.Light, new RectangleF(r.X + 26, y, r.Width - 90, line), StringAlignment.Near, 0.4f);
+			Theme.Text(g, h[0] + "-" + h[1] + "-" + h[2], Theme.Display, 17f, (h[1] > h[0]) ? Studio.Hot : Ink.Light, new RectangleF(r.Right - 64, y, 64f, line), StringAlignment.Far);
 		}
 	}
 
@@ -733,11 +869,16 @@ public partial class EditorForm
 			DrawPoster(graphics, width, height);
 			return;
 		}
+		if (fighter == null)
+		{
+			DrawGetStarted(graphics, width, height);
+			return;
+		}
 		int num = Math.Max(95, height - 139);
 		GraphicsState val = graphics.Save();
 		graphics.SetClip(new Rectangle(0, 0, width, num));
 		graphics.SmoothingMode = (SmoothingMode)4;
-		Studio.Fade(graphics, new Rectangle(0, 0, width, num), Color.FromArgb(39, 44, 55), Ink.Black, 70f);
+		Studio.Fade(graphics, new Rectangle(0, 0, width, num), Color.FromArgb(40, 40, 46), Ink.Black, 70f);
 		int num2 = width * 2 / 3;
 		Ink.Slant(graphics, Color.FromArgb(105, 11, 33), num2 - 17, width, num, num / 2);
 		Ink.Slant(graphics, Ink.Red, num2, width, num, num / 2);
@@ -796,6 +937,38 @@ public partial class EditorForm
 		finally
 		{
 			((IDisposable)val3)?.Dispose();
+		}
+	}
+
+	/// <summary>First-run guide shown until a fighter is selected.</summary>
+	private void DrawGetStarted(Graphics g, int width, int height)
+	{
+		Studio.Backdrop(g, new Rectangle(0, 0, width, height));
+		Studio.Fade(g, new Rectangle(0, 0, width, height), Color.FromArgb(225, Ink.Black), Color.FromArgb(250, Ink.Black), 90f);
+		Ink.Fill(g, Ink.Red, 0, 0, width, 3);
+		Theme.Eyebrow(g, "Get started", 20, 18, width - 40, Ink.Dim);
+		Studio.Display(g, "STEP INTO THE OCTAGON", new Rectangle(20, 42, width - 40, 34), Color.White);
+		string[] steps = new string[3]
+		{
+			"Create a fighter in the game's Career mode and save once.",
+			"Open My fighters (Ctrl+2) and pick the career, or use Switch fighter.",
+			"Press Launch game. The dashboard follows every saved fight."
+		};
+		using Font body = new Font("Segoe UI", 10f);
+		for (int i = 0; i < steps.Length; i++)
+		{
+			int y = 96 + i * 54;
+			if (y + 44 > height)
+			{
+				break;
+			}
+			Theme.FillStrap(g, Ink.Red, new RectangleF(20f, y, 42f, 38f), 8f);
+			Theme.Text(g, (i + 1).ToString(), Theme.Display, 26f, Color.White, new RectangleF(20f, y, 42f, 38f), StringAlignment.Center);
+			TextRenderer.DrawText(g, steps[i], body, new Rectangle(76, y, width - 96, 38), Ink.Light, TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+		}
+		if (height > 290)
+		{
+			TextRenderer.DrawText(g, "Press Ctrl+K at any time to jump to a page.", body, new Rectangle(20, height - 34, width - 40, 22), Ink.Dim, TextFormatFlags.NoPrefix);
 		}
 	}
 
@@ -978,6 +1151,8 @@ public partial class EditorForm
 					File.Move(text2, storyFile);
 				}
 				storyText = text;
+				banner.Profile = profile;
+				banner.Invalidate();
 				debutPanel.Invalidate();
 				bioPanel.Invalidate();
 				status.Text = "Profile and backstory saved for " + fighter.Name + ".";

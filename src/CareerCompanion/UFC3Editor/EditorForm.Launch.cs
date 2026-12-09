@@ -124,7 +124,7 @@ public partial class EditorForm
 			Control.ControlCollection controls2 = f.Controls;
 			Label val4 = new Label();
 			val4.Text = (flag ? "COMPANION OPTIONS" : "GAME CHECK");
-			val4.Font = new Font("Impact", 21f);
+			val4.Font = Theme.DisplayFont(21f);
 			val4.Left = 24;
 			val4.Top = 18;
 			val4.Height = 42;

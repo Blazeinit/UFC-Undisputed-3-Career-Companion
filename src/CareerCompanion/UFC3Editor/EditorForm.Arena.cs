@@ -61,7 +61,7 @@ public partial class EditorForm
 			Control.ControlCollection controls = f.Controls;
 			Label val2 = new Label();
 			val2.Text = "EXHIBITION VENUES";
-			val2.Font = new Font("Impact", 21f);
+			val2.Font = Theme.DisplayFont(21f);
 			val2.Left = 21;
 			val2.Top = 14;
 			val2.Width = 540;
@@ -215,7 +215,7 @@ public partial class EditorForm
 				f.Controls.Add(val7);
 				return val7;
 			};
-			func("ARENA LIBRARY", 22, 11, 400, 45).Font = new Font("Impact", 22f);
+			func("ARENA LIBRARY", 22, 11, 400, 45).Font = Theme.DisplayFont(22f);
 			Label active = func("", 310, 15, 366, 38);
 			active.TextAlign = (ContentAlignment)64;
 			active.ForeColor = Ink.Gold;
@@ -267,7 +267,7 @@ public partial class EditorForm
 				PictureBox art = val3;
 				list.Add(art);
 				f.Controls.Add(art);
-				func(name.ToUpperInvariant(), 174, num, 175, 34).Font = new Font("Impact", 16f);
+				func(name.ToUpperInvariant(), 174, num, 175, 34).Font = Theme.DisplayFont(16f);
 				Label state = func("", 351, num, 320, 34);
 				state.ForeColor = Ink.Dim;
 				state.TextAlign = (ContentAlignment)64;

@@ -80,27 +80,40 @@ internal class RailButton : Button
 	protected override void OnPaint(PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
-		bool flag = this.ClientRectangle.Contains(this.PointToClient(Cursor.Position));
+		bool hot = this.ClientRectangle.Contains(this.PointToClient(Cursor.Position));
 		graphics.Clear(Ink.Black);
-		graphics.SmoothingMode = (SmoothingMode)4;
-		int num = 8;
-		bool active = Active;
-		if (active || flag || level10 > 0f)
+		graphics.SmoothingMode = SmoothingMode.AntiAlias;
+		int top = 2;
+		int height = Math.Max(2, this.Height - 4);
+		if (Active)
 		{
-			Color color = (active ? Ink.Red : Color.FromArgb(18 + (int)(22f * level10), 23 + (int)(22f * level10), 31 + (int)(22f * level10)));
-			Studio.Plate(graphics, new Rectangle(num, 1, this.Width - num - 9, Math.Max(2, this.Height - 2)), color, 5);
-			if (active)
-			{
-				Ink.Fill(graphics, Color.White, 8, 4, 3, this.Height - 8);
-				for (int i = 0; i < 3; i++)
-				{
-					Ink.Slant(graphics, Color.FromArgb(54, 90, 0, 12), this.Width - 40 + i * 9, 5, this.Height - 2, 9);
-				}
-			}
+			// Selected page: a red strap with a white edge, like a broadcast name bar.
+			Theme.FillStrap(graphics, Ink.Red, new RectangleF(-12f, top, this.Width - 4, height), 12f);
+			Ink.Fill(graphics, Color.White, 0, top, 4, height);
 		}
-		int num2 = 20;
-		Ink.Type(graphics, Symbol, "Segoe MDL2 Assets", 16f, active ? Color.White : Ink.Dim, new Rectangle(num2, 0, 21, this.Height), 0, 0);
-		Ink.Type(graphics, this.Text, "Segoe UI", 14f, (Active || flag) ? Color.White : Color.FromArgb(210, 215, 225), new Rectangle(num2 + 28 + (int)(level10 * 2f), 0, this.Width - num2 - 40, this.Height), (FontStyle)(Active ? 1 : 0), 0);
+		else if (hot || level10 > 0f)
+		{
+			int shade = 20 + (int)(14f * level10);
+			Ink.Fill(graphics, Color.FromArgb(shade, shade, shade + 4), 0, top, this.Width - 10, height);
+			Ink.Fill(graphics, Ink.Red, 0, top, 3, height);
+		}
+		Color text = ((Active || hot) ? Color.White : Color.FromArgb(214, 214, 220));
+		Ink.Type(graphics, Symbol, "Segoe MDL2 Assets", 15f, Active ? Color.White : Ink.Dim, new Rectangle(18, 0, 22, this.Height), 0, 0);
+		string label = this.Text;
+		string hint = "";
+		int gap = label.IndexOf("   ", StringComparison.Ordinal);
+		if (gap > 0)
+		{
+			hint = label.Substring(gap).Trim().Trim('/').Trim();
+			label = label.Substring(0, gap);
+		}
+		float size = ((this.Height >= 30) ? 17f : 15f);
+		Theme.Text(graphics, label.ToUpperInvariant(), Theme.Heading, size, text, new RectangleF(48 + level10 * 2f, 0f, this.Width - 60, this.Height), StringAlignment.Near, 0.6f);
+		if (hint.Length > 0)
+		{
+			using Font small = new Font("Segoe UI", 8f);
+			TextRenderer.DrawText(graphics, hint, small, new Rectangle(0, 0, this.Width - 18, this.Height), Active ? Color.White : Color.FromArgb(120, 120, 130), TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+		}
 		if (this.Focused && this.ShowFocusCues)
 		{
 			ControlPaint.DrawFocusRectangle(graphics, this.ClientRectangle, Ink.Light, Ink.Black);

@@ -52,8 +52,9 @@ public partial class EditorForm
 		Control.ControlCollection controls = val6.Controls;
 		Label val7 = new Label();
 		val7.Text = "SOCIAL FEED";
+		val7.UseCompatibleTextRendering = true;
 		val7.ForeColor = Ink.Light;
-		val7.Font = new Font("Impact", 17f);
+		val7.Font = Theme.DisplayFont(17f);
 		val7.Dock = (DockStyle)3;
 		val7.Width = 180;
 		val7.TextAlign = (ContentAlignment)16;
@@ -789,7 +790,7 @@ public partial class EditorForm
 		SmoothPanel smoothPanel = new SmoothPanel();
 		smoothPanel.Tag = item;
 		smoothPanel.Margin = new Padding(reply ? 42 : 0, 0, 0, (item.mine && item.count > 0) ? 2 : 9);
-		smoothPanel.BackColor = (item.mine ? Color.FromArgb(48, 33, 41) : (reply ? Color.FromArgb(31, 35, 45) : Ink.Card));
+		smoothPanel.BackColor = (item.mine ? Color.FromArgb(48, 33, 41) : (reply ? Color.FromArgb(32, 32, 38) : Ink.Card));
 		smoothPanel.Font = this.Font;
 		smoothPanel.AccessibleName = (item.mine ? playerName : item.user) + " " + item.ReplyCaption(playerName) + " " + item.body;
 		SmoothPanel card = smoothPanel;

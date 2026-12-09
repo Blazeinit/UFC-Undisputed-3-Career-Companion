@@ -161,31 +161,17 @@ public partial class EditorForm
 			smoothPanel4.Paint += delegate (object sender, PaintEventArgs e)
 			{
 				Graphics graphics = e.Graphics;
-				Ink.Fill(graphics, Studio.Hot, 15, 11, 10, 2);
-				Ink.Type(graphics, t, "Segoe UI", 11f, Ink.Dim, new Rectangle(31, 0, 150, 24), (FontStyle)1, 0);
-				Ink.Fill(graphics, Ink.Line, 152, 12, 44, 1);
+				Theme.Eyebrow(graphics, t, 16, 5, 180, Ink.Dim);
 			};
-			add(smoothPanel4, 24);
+			add(smoothPanel4, 26);
 		};
-		string[] icons = new string[14]
-		{
-			"\ue9d9", "\ue8c8", "\ue8fd", "\ue7bf", "\ue710", "\ue7c1", "\ue77b", "\ue787", "\ue9d2", "\ue80f",
-			"\ue8f2", "\ue790", "\ue7c1", "\ue716"
-		};
-		string[] names = new string[14]
-		{
-			"Attributes", "Copy moves", "Techniques", "CRED shop", "Starting stats", "Camp training", "Body & head", "Career length", "Realism rules", "Dashboard",
-			"Social feed", "Gear & tattoos", "Arenas & events", "My fighters"
-		};
+		string[] icons = PageIcons;
+		string[] names = PageNames;
 		ToolTip val4 = new ToolTip();
 		val4.InitialDelay = 350;
 		val4.ReshowDelay = 80;
 		ToolTip hints = val4;
-		string[] help = new string[14]
-		{
-			"Training actions and individual ratings", "Preview and import a roster moveset", "Edit individual techniques", "Change training program prices", "Set attributes for new careers", "Review learned techniques by camp", "Customise your fighter in Career", "Change the shared retirement schedule", "Optional age and retirement rules", "Career record and next fight",
-			"Offline fans, opponents and predictions", "Shorts, sleeves and body artwork", "Apply, launch or restore career venues", "Select a saved career"
-		};
+		string[] help = PageHelp;
 		Action<int> action2 = delegate(int i)
 		{
 			RailButton[] array5 = nav;
@@ -200,23 +186,20 @@ public partial class EditorForm
 			add(railButton6, 32);
 			hints.SetToolTip(railButton6, help[i]);
 		};
-		action("CAREER HUB");
-		int[] array = new int[4] { 9, 13, 10, 8 };
-		foreach (int obj in array)
+		RailButton find = new RailButton("Find    Ctrl+K", "\ue721");
+		find.Click += delegate
 		{
-			action2(obj);
-		}
-		action("FIGHTER STUDIO");
-		int[] array2 = new int[6] { 0, 1, 2, 5, 11, 6 };
-		foreach (int obj2 in array2)
+			QuickJump();
+		};
+		add(find, 34);
+		hints.SetToolTip(find, "Jump to any page, action or fighter");
+		foreach (KeyValuePair<string, int[]> section in PageSections)
 		{
-			action2(obj2);
-		}
-		action("GAME SETTINGS");
-		int[] array3 = new int[4] { 12, 7, 3, 4 };
-		foreach (int obj3 in array3)
-		{
-			action2(obj3);
+			action(section.Key);
+			foreach (int page in section.Value)
+			{
+				action2(page);
+			}
 		}
 		Action layoutRail = delegate
 		{
@@ -224,7 +207,7 @@ public partial class EditorForm
 			try
 			{
 				int height = rail.ClientSize.Height;
-				int num2 = Math.Max(23, Math.Min(48, (height - 226) / 18));
+				int num2 = Math.Max(23, Math.Min(46, (height - 250) / 19));
 				foreach (Control item in (ArrangedElementCollection)rail.Controls)
 				{
 					Control val18 = item;
@@ -243,7 +226,7 @@ public partial class EditorForm
 		Panel val5 = new Panel();
 		val5.BackColor = Ink.Black;
 		action3(val5, 0);
-		action("SYSTEM");
+		action("System");
 		rail.SizeChanged += delegate
 		{
 			layoutRail();
@@ -292,7 +275,7 @@ public partial class EditorForm
 		val7.ColumnCount = 1;
 		val7.Margin = Padding.Empty;
 		TableLayoutPanel val8 = val7;
-		val8.RowStyles.Add(new RowStyle((SizeType)1, 138f));
+		val8.RowStyles.Add(new RowStyle((SizeType)1, Banner.BannerHeight));
 		val8.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		val8.RowStyles.Add(new RowStyle((SizeType)1, 36f));
 		val2.Controls.Add(val8, 1, 0);
@@ -380,19 +363,19 @@ public partial class EditorForm
 					(menu).Dispose();
 				});
 			};
-			menu.Show(banner, banner.Controls[0].Left, 128);
+			menu.Show(banner, banner.Controls[0].Left, Banner.ButtonTop + 32);
 		});
 		val9.Dock = 0;
-		val9.SetBounds(27, 92, 143, 31);
+		val9.SetBounds(27, Banner.ButtonTop, 150, 30);
 		val9.BackColor = Ink.Line;
 		banner.Controls.Add(val9);
 		Button val10 = Btn("▶   Launch game", delegate
 		{
 			Guard(LaunchArena);
 		});
-		val10.Tag = 151;
+		val10.Tag = 158;
 		val10.Dock = 0;
-		val10.SetBounds(178, 92, 136, 31);
+		val10.SetBounds(185, Banner.ButtonTop, 150, 30);
 		val10.BackColor = Ink.Red;
 		val10.ForeColor = Color.White;
 		banner.Controls.Add(val10);
@@ -403,9 +386,9 @@ public partial class EditorForm
 				LaunchPanel(null, null);
 			});
 		});
-		val11.Tag = 295;
+		val11.Tag = 316;
 		val11.Dock = 0;
-		val11.SetBounds(322, 92, 148, 31);
+		val11.SetBounds(343, Banner.ButtonTop, 170, 30);
 		banner.Controls.Add(val11);
 		hints.SetToolTip(val10, "Use the applied promotion to choose the correct game automatically");
 		tabs.Dock = (DockStyle)5;
@@ -439,6 +422,7 @@ public partial class EditorForm
 		{
 			route();
 		};
+		InstallNavigation();
 		this.KeyPreview = true;
 		this.KeyDown += delegate (object sender, KeyEventArgs e)
 		{

@@ -9,7 +9,7 @@ namespace UFC3Editor;
 
 internal static class Studio
 {
-	internal static Color Hot = Color.FromArgb(255, 53, 76);
+	internal static Color Hot = Color.FromArgb(240, 34, 40);
 
 	internal static readonly Bitmap Arena = Load("arena.png");
 
@@ -120,7 +120,7 @@ internal static class Studio
 		{
 			return;
 		}
-		FontFamily val = new FontFamily("Impact");
+		FontFamily val = (Theme.Display.Embedded ? null : new FontFamily("Impact"));
 		try
 		{
 			GraphicsPath val2 = new GraphicsPath();
@@ -132,8 +132,11 @@ internal static class Studio
 					SolidBrush val4 = new SolidBrush(c);
 					try
 					{
-						val2.AddString(text, val, 0, 60f, Point.Empty, StringFormat.GenericTypographic);
-						val3.Shear(-0.115f, 0f);
+						val2.AddString(text, val ?? Theme.Display.Family, (int)(Theme.Display.Embedded ? Theme.Display.Style : FontStyle.Regular), 60f, Point.Empty, StringFormat.GenericTypographic);
+						if (val != null)
+						{
+							val3.Shear(-0.115f, 0f);
+						}
 						val2.Transform(val3);
 						RectangleF bounds = val2.GetBounds();
 						if (!(bounds.Width <= 0f) && !(bounds.Height <= 0f))
@@ -165,7 +168,7 @@ internal static class Studio
 		}
 		finally
 		{
-			((IDisposable)val)?.Dispose();
+			val?.Dispose();
 		}
 	}
 

@@ -30,6 +30,7 @@ the resulting EXE runs only on Windows.
 | `venues104.txt` | Manifest of the 96 Dream Battle 1.3.0 arena files, with sizes and SHA-256 hashes |
 | `arena.png`, `fans.png` | Artwork |
 | `app.ico` | Application icon |
+| `fonts/BarlowCondensed-*.ttf` | Barlow Condensed, the broadcast-style display face (SIL Open Font License, see `fonts/OFL.txt`) |
 
 The code loads each by its bare file name, so keep the names as they are.
 
@@ -65,7 +66,16 @@ Everything is in `src/CareerCompanion/UFC3Editor`.
 | Career world | `League.cs`, `Matchup.cs`, `FightResult.cs`, `Prediction.cs`, `Buzz.cs`, `FanRoom.cs`, `Dialogue.cs`, `SocialStore.cs`, `FighterProfile.cs`, `Biography.cs` |
 | Moves and gear | `MoveCatalog.cs`, `Move.cs`, `Roster.cs`, `Donor.cs`, `Camps.cs`, `Shop.cs`, `Shorts.cs`, `TattooInk.cs` |
 | Packaging | `Package.cs` (installer, uninstaller), `Integration.cs` (background watcher, hotkeys), `Standalone.cs` |
+| Look and navigation | `Theme.cs` (fonts, text and strap drawing), `Ink.cs` and `Studio.cs` (palette and artwork), `Banner.cs` (fighter header), `RailButton.cs`, `ActionButton.cs`, `EditorForm.Navigation.cs` (page list, Ctrl+K, back and forward) |
 | Product name and version | `AppInfo.cs` |
+
+## Previewing the UI on Linux
+
+Mono's GDI+ can't draw fonts embedded in the EXE, so on Linux the Companion
+uses an installed copy of Barlow Condensed instead. Copy
+`src/CareerCompanion/Resources/fonts/*.ttf` to `~/.fonts` and run `fc-cache`
+before taking screenshots. Windows uses the embedded copy and needs nothing
+installed.
 
 ## Staying compatible with Recomp updates
 
