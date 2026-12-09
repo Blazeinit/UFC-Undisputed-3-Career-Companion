@@ -194,6 +194,30 @@ public partial class EditorForm
 		val.Controls.Add(val6, 0, 2);
 	}
 
+	/// <summary>True when the installed Recomp has its own career-length setting.</summary>
+	private bool RecompCareerLength()
+	{
+		return root != null && RecompConfig.Supports(root, RecompConfig.CareerFightsKey);
+	}
+
+	/// <summary>
+	/// Career length the game will actually use: the Recomp's own setting when it has one and it is
+	/// not stock, otherwise the schedule in career_param.bin.
+	/// </summary>
+	private int EffectiveCareerFights()
+	{
+		int fromFile = CareerLength.Count(paramSource);
+		if (fromFile > 0 && RecompCareerLength())
+		{
+			int fromRecomp = RecompConfig.CareerFights(RecompConfig.ReadLines(root));
+			if (fromRecomp != 48)
+			{
+				return fromRecomp;
+			}
+		}
+		return fromFile;
+	}
+
 	private void PreviewLength()
 	{
 		int num = Array.FindIndex(lengths, (RadioButton x) => x != null && x.Checked);
@@ -203,13 +227,23 @@ public partial class EditorForm
 			return;
 		}
 		int num2 = CareerLength.Presets[num];
-		lengthNote.Text = "Final season   /   Fights " + (num2 - 3) + "–" + num2 + ((fighter != null && fighter.Career) ? ("     •     Simulated age " + (startAge.Value + num2 / 4 - 1m)) : "") + "\nKeep the extension installed for any career that has passed the original limit.";
+		string how;
+		if (RecompCareerLength())
+		{
+			how = (Array.IndexOf(RecompConfig.RecompLengths, num2) >= 0) ? "Uses the Recomp's own career-length setting, with year awards and an automatic career backup." : ((num2 > RecompConfig.StockAwardFights) ? "Not a Recomp setting: year awards after year 20 won't be recorded. 96, 144 or 192 avoid this." : "Edits the shared schedule file. The Recomp's own setting stays at 48.");
+		}
+		else
+		{
+			how = (num2 > RecompConfig.StockAwardFights) ? "This Recomp has no extended-career support. Seasons past year 20 are experimental. Update the Recomp for 96, 144 or 192." : "Keep the extension installed for any career that has passed the original limit.";
+		}
+		lengthNote.Text = "Final season   /   Fights " + (num2 - 3) + "–" + num2 + ((fighter != null && fighter.Career) ? ("     •     Simulated age " + (startAge.Value + num2 / 4 - 1m)) : "") + "\n" + how;
 	}
 
 	private void RefreshLength()
 	{
-		int num = CareerLength.Count(paramSource);
-		lengthInfo.Text = ((num == 0) ? "Unsupported schedule" : ("Current limit   /   " + num + " fights" + ((fighter != null && fighter.Career) ? ("        " + fighter.Name + "   /   Year " + (fighter.Caf[119277] + 1)) : "")));
+		int num = EffectiveCareerFights();
+		bool viaRecomp = num > 0 && num != CareerLength.Count(paramSource);
+		lengthInfo.Text = ((num == 0) ? "Unsupported schedule" : ("Current limit   /   " + num + " fights" + (viaRecomp ? " (Recomp setting)" : "") + ((fighter != null && fighter.Career) ? ("        " + fighter.Name + "   /   Year " + (fighter.Caf[119277] + 1)) : "")));
 		for (int i = 0; i < lengths.Length; i++)
 		{
 			lengths[i].Enabled = num > 0;
@@ -224,14 +258,36 @@ public partial class EditorForm
 		Binary.Require(num >= 0, "Load a supported career schedule first.");
 		Transactions.GameClosed();
 		int num2 = CareerLength.Presets[num];
-		byte[] array = CareerLength.Change(paramSource, num2);
-		if (Binary.Same(array, paramSource))
+		bool recomp = RecompCareerLength();
+		bool viaRecomp = recomp && Array.IndexOf(RecompConfig.RecompLengths, num2) >= 0;
+		// Through the Recomp setting, the schedule file stays stock (48) so the setting applies;
+		// otherwise the file carries the length and the Recomp setting goes back to stock.
+		int fileFights = viaRecomp ? 48 : num2;
+		byte[] array = (CareerLength.Count(paramSource) == fileFights) ? paramSource : CareerLength.Change(paramSource, fileFights);
+		string tomlKey = RecompConfig.TomlPath(root);
+		byte[] tomlBefore = Transactions.ReadMaybe(tomlKey);
+		byte[] tomlAfter = tomlBefore;
+		if (recomp)
+		{
+			string[] lines = RecompConfig.ReadLines(root);
+			int want = viaRecomp ? num2 : 48;
+			if (RecompConfig.CareerFights(lines) != want)
+			{
+				tomlAfter = RecompConfig.Encode(RecompConfig.Set(lines, RecompConfig.CareerFightsKey, want.ToString()));
+			}
+		}
+		if (Binary.Same(array, paramSource) && Binary.Same(tomlAfter, tomlBefore))
 		{
 			status.Text = "Already set to " + num2 + " fights.";
 			return;
 		}
 		CareerLength.CheckSaves(root, num2);
-		if ((int)MessageBox.Show(this, "Set the shared schedule to " + num2 + " fights? This affects all careers. Extended seasons are experimental. Backups will be made before applying.", "Career length", (MessageBoxButtons)4) != 6)
+		string warning = "";
+		if (num2 > RecompConfig.StockAwardFights && !viaRecomp)
+		{
+			warning = recomp ? "\n\nThis length isn't a Recomp setting, so year awards after year 20 won't be recorded. Choose 96, 144 or 192 to avoid this." : "\n\nThis Recomp has no extended-career support. Seasons past year 20 are experimental.";
+		}
+		if ((int)MessageBox.Show(this, "Set the shared schedule to " + num2 + " fights? This affects all careers. Backups will be made before applying." + warning, "Career length", (MessageBoxButtons)4) != 6)
 		{
 			return;
 		}
@@ -249,14 +305,23 @@ public partial class EditorForm
 			}
 		}
 		string key = Binary.Target(root, "DAT\\careermode\\career_param.bin");
+		byte[] paramNext = Binary.Same(array, paramSource) ? paramExpected : array;
 		if (SharedFiles())
 		{
-			string path = Transactions.Apply(root, new Dictionary<string, byte[]> { { key, paramExpected } }, new Dictionary<string, byte[]> { { key, array } }, checkGame: true, "Career length to " + num2);
-			paramExpected = array;
+			string path = Transactions.Apply(root, new Dictionary<string, byte[]>
+			{
+				{ key, paramExpected },
+				{ tomlKey, tomlBefore }
+			}, new Dictionary<string, byte[]>
+			{
+				{ key, paramNext },
+				{ tomlKey, tomlAfter }
+			}, checkGame: true, "Career length to " + num2);
+			paramExpected = paramNext;
 			paramSource = array;
 			RefreshLength();
 			RefreshHome();
-			status.Text = "Career length set to " + num2 + " fights. Restart the game. Backup: " + Path.GetFileName(path);
+			status.Text = "Career length set to " + num2 + " fights" + (viaRecomp ? " with the Recomp setting" : "") + ". Restart the game. Backup: " + Path.GetFileName(path);
 		}
 	}
 

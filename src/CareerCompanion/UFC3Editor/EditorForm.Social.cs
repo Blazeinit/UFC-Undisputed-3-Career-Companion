@@ -468,7 +468,7 @@ public partial class EditorForm
 					int num4 = 119868 + 28 * num3;
 					byte[] caf = fighter.Caf;
 					string key = Binary.Hex(Binary.Slice(caf, num4, 28));
-					list.Add(Buzz.Fight(key, isDanLeblanc ? "The Dragon" : fighter.Name, Convert.ToString(fightHistory.Rows[num2 - 1 - num3].Cells[1].Value), caf[num4 + 8], careerSeason.methods[num3], caf[num4 + 5], num3, FightResult.Time(caf, num4)));
+					list.Add(Buzz.Fight(key, (profile.Nickname.Length > 0) ? profile.Nickname : fighter.Name, Convert.ToString(fightHistory.Rows[num2 - 1 - num3].Cells[1].Value), caf[num4 + 8], careerSeason.methods[num3], caf[num4 + 5], num3, FightResult.Time(caf, num4)));
 				}
 				int num5 = 0;
 				int num6 = 0;

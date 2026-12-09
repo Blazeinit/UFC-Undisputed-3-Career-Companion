@@ -131,6 +131,26 @@ internal static class GameProcess
 		return pointer == 0 || (pointer >= 0x10000 && pointer < 0xFFFFFF00u);
 	}
 
+	private static readonly Regex BaseLine = new Regex("guest memory (?:arena )?mapped(?: at|:) virtual base 0x([0-9A-Fa-f]{1,16})", RegexOptions.IgnoreCase);
+
+	/// <summary>The guest base announced on one log line, or 0. Accepts every wording the SDK has used.</summary>
+	internal static long ParseBaseLine(string line)
+	{
+		Match match = BaseLine.Match(line ?? "");
+		if (!match.Success)
+		{
+			return 0;
+		}
+		try
+		{
+			return Convert.ToInt64(match.Groups[1].Value, 16);
+		}
+		catch (OverflowException)
+		{
+			return 0;
+		}
+	}
+
 	/// <summary>
 	/// The guest base from the newest game log written since <paramref name="started"/>, or 0.
 	/// The SDK has worded this line differently over time, so match any of its forms.
@@ -161,7 +181,6 @@ internal static class GameProcess
 		}
 		logs.RemoveAll((FileInfo f) => f.LastWriteTimeUtc < started.AddSeconds(-5.0));
 		logs.Sort((FileInfo a, FileInfo b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
-		Regex pattern = new Regex("guest memory (?:arena )?mapped(?: at|:) virtual base 0x([0-9A-Fa-f]+)", RegexOptions.IgnoreCase);
 		foreach (FileInfo log in logs)
 		{
 			try
@@ -169,10 +188,10 @@ internal static class GameProcess
 				using StreamReader reader = new StreamReader(new FileStream(log.FullName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
 				for (int i = 0; i < 4096 && !reader.EndOfStream; i++)
 				{
-					Match match = pattern.Match(reader.ReadLine() ?? "");
-					if (match.Success)
+					long found = ParseBaseLine(reader.ReadLine());
+					if (found != 0)
 					{
-						return Convert.ToInt64(match.Groups[1].Value, 16);
+						return found;
 					}
 				}
 			}

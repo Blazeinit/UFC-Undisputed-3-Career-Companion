@@ -411,9 +411,10 @@ public partial class EditorForm
 		{
 			return Biography.Text(fighter.Name);
 		}
-		if (isDanLeblanc)
+		string builtIn = FighterProfile.BuiltInStory(fighter?.Name);
+		if (builtIn != null)
 		{
-			return "At a Sydney gym, Dan was always the last to leave. His coach called him The Dragon because he saved his fire for the final round. At 27, he’s taking that patience into the middleweight division.";
+			return builtIn;
 		}
 		if (fighter != null)
 		{
@@ -441,8 +442,8 @@ public partial class EditorForm
 			facePhoto.Dispose();
 		}
 		facePhoto = ((fighter == null) ? null : Portrait.For(fighter, large: true));
-		isDanLeblanc = fighter != null && fighter.Name.Equals("Dan Leblanc", StringComparison.OrdinalIgnoreCase);
-		careerFights = CareerLength.Count(paramSource);
+		profile = FighterProfile.Load(null, fighter?.Name);
+		careerFights = EffectiveCareerFights();
 		startingAge = (int)startAge.Value;
 		storyText = DefaultBackstory();
 		trackingNote.Text = ((fighter != null && fighter.Pending) ? "Finish career setup in-game, save, then choose Reload saves." : "Select a career to track saved fights.");
@@ -456,6 +457,7 @@ public partial class EditorForm
 				{
 					storyText = File.ReadAllText(storyFile);
 				}
+				profile = FighterProfile.Load(FighterProfile.PathFor(storyFile), fighter.Name);
 			}
 			catch (IOException)
 			{
@@ -761,17 +763,22 @@ public partial class EditorForm
 		Studio.Fade(graphics, new Rectangle(0, num * 2 / 3, width, num / 3 + 1), Color.Transparent, Color.FromArgb(215, Ink.Black), 90f);
 		int num4 = num / 2;
 		int x = 18;
-		if (isDanLeblanc)
+		string nickname = profile.Nickname.ToUpperInvariant();
+		if (nickname.StartsWith("THE ", StringComparison.Ordinal) && nickname.Length > 4)
 		{
 			Studio.Display(graphics, "THE", new Rectangle(x, num4 - 60, 65, 20), Studio.Hot);
-			Studio.Display(graphics, "DRAGON", new Rectangle(x, num4 - 34, width * 44 / 100, 41), Color.White);
+			Studio.Display(graphics, nickname.Substring(4).Trim(), new Rectangle(x, num4 - 34, width * 44 / 100, 41), Color.White);
+		}
+		else if (nickname.Length > 0)
+		{
+			Studio.Display(graphics, nickname, new Rectangle(x, num4 - 34, width * 44 / 100, 41), Color.White);
 		}
 		else
 		{
 			Studio.Display(graphics, "PROFILE", new Rectangle(x, num4 - 34, width * 42 / 100, 32), Ink.Light);
 		}
-		Ink.Type(graphics, isDanLeblanc ? "MIDDLEWEIGHT" : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, 0);
-		Ink.Type(graphics, isDanLeblanc ? "Sydney, Australia" : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), 0, 0);
+		Ink.Type(graphics, (profile.Division.Length > 0) ? profile.Division.ToUpperInvariant() : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, 0);
+		Ink.Type(graphics, (profile.Hometown.Length > 0) ? profile.Hometown : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), 0, 0);
 		if (booking != null && num > 211)
 		{
 			Ink.Fill(graphics, Ink.Black, 0, num - 39, width, 39);
@@ -792,12 +799,32 @@ public partial class EditorForm
 		}
 	}
 
+	private TextBox ProfileField(Form dlg, string label, string value, int x, int width)
+	{
+		Label caption = new Label();
+		caption.Text = label.ToUpperInvariant();
+		caption.AutoSize = true;
+		caption.Location = new Point(x, 44);
+		caption.ForeColor = Ink.Dim;
+		caption.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+		TextBox box = new TextBox();
+		box.BackColor = Ink.Card;
+		box.ForeColor = Ink.Light;
+		box.BorderStyle = (BorderStyle)1;
+		box.MaxLength = 40;
+		box.Text = value ?? "";
+		box.SetBounds(x, 64, width, 26);
+		dlg.Controls.Add(caption);
+		dlg.Controls.Add(box);
+		return box;
+	}
+
 	private void EditBackstory()
 	{
 		ShowFightCard(show: false);
 		Form val = new Form();
-		val.Text = fighter.Name + "  /  Backstory";
-		val.Size = new Size(560, 350);
+		val.Text = fighter.Name + "  /  Profile and backstory";
+		val.Size = new Size(560, 430);
 		val.StartPosition = (FormStartPosition)4;
 		val.BackColor = Ink.Page;
 		val.ForeColor = Ink.Light;
@@ -817,9 +844,9 @@ public partial class EditorForm
 			val2.Text = storyText;
 			val2.BorderStyle = (BorderStyle)1;
 			TextBox field = val2;
-			field.SetBounds(18, 48, 502, 190);
+			field.SetBounds(18, 104, 502, 214);
 			Label val3 = new Label();
-			val3.Text = "Personal story stored separately from the game save.";
+			val3.Text = "Profile and story are stored separately from the game save.";
 			val3.AutoSize = true;
 			val3.Location = new Point(18, 16);
 			val3.ForeColor = Ink.Dim;
@@ -830,13 +857,13 @@ public partial class EditorForm
 			});
 			ok.Dock = 0;
 			ok.BackColor = Ink.Red;
-			ok.SetBounds(380, 254, 140, 36);
+			ok.SetBounds(380, 334, 140, 36);
 			Button reset = Btn("Use original", delegate
 			{
 				field.Text = DefaultBackstory();
 			});
 			reset.Dock = 0;
-			reset.SetBounds(18, 254, 140, 36);
+			reset.SetBounds(18, 334, 140, 36);
 			dlg.Controls.AddRange(new Control[4]
 			{
 				hint,
@@ -844,12 +871,15 @@ public partial class EditorForm
 				ok,
 				reset
 			});
+			TextBox nicknameBox = ProfileField(dlg, "Nickname", profile.Nickname, 18, 160);
+			TextBox hometownBox = ProfileField(dlg, "Hometown", profile.Hometown, 188, 170);
+			TextBox divisionBox = ProfileField(dlg, "Division", profile.Division, 368, 152);
 			if (fighter.Record != null)
 			{
 				string athlete = fighter.Name;
 				Button online = Btn("Look up bio", null);
 				online.Dock = 0;
-				online.SetBounds(168, 254, 128, 36);
+				online.SetBounds(168, 334, 128, 36);
 				LinkLabel val4 = new LinkLabel();
 				val4.Text = "Source";
 				val4.LinkColor = Ink.Gold;
@@ -923,6 +953,14 @@ public partial class EditorForm
 			}
 			if ((int)dlg.ShowDialog(this) == 1)
 			{
+				FighterProfile edited = new FighterProfile
+				{
+					Nickname = FighterProfile.Clean(nicknameBox.Text),
+					Hometown = FighterProfile.Clean(hometownBox.Text),
+					Division = FighterProfile.Clean(divisionBox.Text)
+				};
+				edited.Save(FighterProfile.PathFor(storyFile));
+				profile = edited;
 				string text = field.Text.Trim();
 				if (text.Length == 0)
 				{
@@ -942,7 +980,7 @@ public partial class EditorForm
 				storyText = text;
 				debutPanel.Invalidate();
 				bioPanel.Invalidate();
-				status.Text = "Backstory saved for " + fighter.Name + ".";
+				status.Text = "Profile and backstory saved for " + fighter.Name + ".";
 			}
 		}
 		finally

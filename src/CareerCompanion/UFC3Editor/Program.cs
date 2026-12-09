@@ -12,6 +12,10 @@ internal static class Program
 	{
 		try
 		{
+			if (args.Length >= 1 && args[0] == "--unit-test")
+			{
+				return UnitTests.Run((args.Length > 1) ? args[1] : AppDomain.CurrentDomain.BaseDirectory);
+			}
 			if (args.Length >= 3 && args[0] == "--self-test")
 			{
 				Tests.Run(args[1], args[2], (args.Length > 3) ? args[3] : null);

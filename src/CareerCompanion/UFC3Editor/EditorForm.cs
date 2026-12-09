@@ -231,7 +231,7 @@ public partial class EditorForm : Form
 
 	private int startingAge;
 
-	private bool isDanLeblanc;
+	private FighterProfile profile = new FighterProfile();
 
 	private static readonly Color Mint = Color.FromArgb(103, 222, 177);
 

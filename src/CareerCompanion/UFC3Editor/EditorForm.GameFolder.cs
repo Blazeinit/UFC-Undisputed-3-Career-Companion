@@ -296,6 +296,20 @@ public partial class EditorForm
 				Label obj = status;
 				obj.Text = obj.Text + " Skipped: " + string.Join("; ", list);
 			}
+			try
+			{
+				List<string> moved = RecompConfig.MovedFolders(root, RecompConfig.ReadLines(root));
+				if (moved.Count > 0)
+				{
+					status.Text = "ufc3.toml moves game folders (" + string.Join("; ", moved) + "). The Companion only reads and edits userdata, assets and mods beside ufc3.exe, so edits may not reach the game. " + status.Text;
+				}
+			}
+			catch (IOException)
+			{
+			}
+			catch (UnauthorizedAccessException)
+			{
+			}
 		}
 		finally
 		{
