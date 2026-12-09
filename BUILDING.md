@@ -69,6 +69,23 @@ Everything is in `src/CareerCompanion/UFC3Editor`.
 | Look and navigation | `Theme.cs` (fonts, text and strap drawing), `Ink.cs` and `Studio.cs` (palette and artwork), `Banner.cs` (fighter header), `RailButton.cs`, `ActionButton.cs`, `EditorForm.Navigation.cs` (page list, Ctrl+K, back and forward) |
 | Product name and version | `AppInfo.cs` |
 
+## Design rule: fighters always show their in-game portraits
+
+Every place the UI shows a fighter (banner, fight card, tale of the tape,
+rivals, fight history, My fighters) must use the game's own portrait art,
+never a generic silhouette. Silhouettes are only a fallback when the art
+can't be read. The sources already exist in `Portrait.cs` and `Art.cs`:
+
+| Fighter | Source | Size |
+| --- | --- | --- |
+| Your created fighter | The game's rendered portrait in the save's `CAFTML.DAT` (`Portrait.Read`), or a photo the user picked (`PhotoFile`) | 512×512 (large) or 128×128 |
+| Booked opponent | `Art.Read(root, booking.id)`: `DAT\menu\Textures\facepack\fc###.dds`, or the event-screen image in `eventinterface.mpc` | square |
+| Past opponents and rivals | `DonorPhoto(donor)`, the same roster art found by name | square |
+| Roster careers | `Art.Read(GameFolder, FaceId)` | square |
+
+All of these are square, so portrait frames are square headshots. They
+should fade at the edges so art with or without a background both look right.
+
 ## Previewing the UI on Linux
 
 Mono's GDI+ can't draw fonts embedded in the EXE, so on Linux the Companion
