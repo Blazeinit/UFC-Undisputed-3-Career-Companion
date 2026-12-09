@@ -25,19 +25,10 @@ internal static class Ink
 
 	public static void Type(Graphics g, string text, string face, float size, Color color, Rectangle box, FontStyle style = 0, TextFormatFlags align = 0)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Expected O, but got Unknown
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		Font val = new Font(face, size, style, (GraphicsUnit)2);
 		try
 		{
-			TextRenderer.DrawText((IDeviceContext)(object)g, text, val, box, color, align | (TextFormatFlags)(4 | 0x10000000 | 0x20 | 0x8000 | 0x800));
+			TextRenderer.DrawText(g, text, val, box, color, align | (TextFormatFlags)(4 | 0x10000000 | 0x20 | 0x8000 | 0x800));
 		}
 		finally
 		{
@@ -47,12 +38,10 @@ internal static class Ink
 
 	public static void Fill(Graphics g, Color c, int x, int y, int w, int h)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Expected O, but got Unknown
 		SolidBrush val = new SolidBrush(c);
 		try
 		{
-			g.FillRectangle((Brush)(object)val, x, y, w, h);
+			g.FillRectangle(val, x, y, w, h);
 		}
 		finally
 		{
@@ -62,12 +51,10 @@ internal static class Ink
 
 	public static void Slant(Graphics g, Color c, int x, int w, int h, int tilt)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Expected O, but got Unknown
 		SolidBrush val = new SolidBrush(c);
 		try
 		{
-			g.FillPolygon((Brush)(object)val, new Point[4]
+			g.FillPolygon(val, new Point[4]
 			{
 				new Point(x, 0),
 				new Point(x + w, 0),
@@ -83,10 +70,6 @@ internal static class Ink
 
 	public static void Photo(Graphics g, Image img, int x, int y, int size, float saturation)
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Expected O, but got Unknown
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Expected O, but got Unknown
 		if (img == null)
 		{
 			return;

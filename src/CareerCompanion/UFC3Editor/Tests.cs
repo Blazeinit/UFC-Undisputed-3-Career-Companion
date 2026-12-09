@@ -44,7 +44,7 @@ public static class Tests
 		Check(catalog.Count == 407, "407 game move definitions parsed");
 		Check(catalog[405].Name == "PRIDE Soccer Kick", "Localized move names match known move");
 		Check(catalog[104].XP.SequenceEqual(new int[3] { 100, 200, 300 }), "Move XP thresholds parsed");
-		int[] stats = ((IEnumerable<byte>)Binary.Slice(f.Caf, 172, 22)).Select((Func<byte, int>)((byte x) => x)).ToArray();
+		int[] stats = Binary.Slice(f.Caf, 172, 22).Select((Func<byte, int>)((byte x) => x)).ToArray();
 		Dictionary<string, byte[]> dictionary = f.Edit(stats, f.Caf[119273], new Dictionary<int, int>(), catalog);
 		Check(Binary.Same(dictionary[f.PathName], f.Caf) && Binary.Same(dictionary[f.ListPath], f.List), "Unchanged edit is byte-identical, including both CAF checksums and list checksum");
 		Roster roster = Roster.Load(game, catalog);
@@ -67,14 +67,14 @@ public static class Tests
 		Check(value: true, "All donors merge without losing donor techniques or retaining conflicting original inputs");
 		Camps campData = new Camps(game);
 		Fighter liveFighter = Fighter.Open(Directory.GetFiles(Path.Combine(game, "userdata"), "CAFPRM.DAT", SearchOption.AllDirectories).First((string x) => x.IndexOf("save-backup", StringComparison.OrdinalIgnoreCase) < 0));
-		Dictionary<int, int> dictionary2 = catalog.Keys.Where((int i) => liveFighter.Caf[1368 + i] >= 1 && liveFighter.Caf[1368 + i] <= 3).ToDictionary((Func<int, int>)((int i) => i), (Func<int, int>)((int i) => liveFighter.Caf[1368 + i]));
+		Dictionary<int, int> dictionary2 = catalog.Keys.Where((int i) => liveFighter.Caf[1368 + i] >= 1 && liveFighter.Caf[1368 + i] <= 3).ToDictionary((int i) => i, (Func<int, int>)((int i) => liveFighter.Caf[1368 + i]));
 		Dictionary<int, int> dictionary3 = campData.Assign(liveFighter.Caf, dictionary2.Keys);
 		byte[] repaired = (byte[])liveFighter.Caf.Clone();
 		campData.Apply(repaired, dictionary3);
 		Binary.VerifyCaf(repaired);
 		Check(dictionary3.All((KeyValuePair<int, int> x) => campData.Options[x.Key].Contains(repaired[1880 + x.Key])) && Binary.Same(Binary.Slice(repaired, 296, 1584), Binary.Slice(liveFighter.Caf, 296, 1584)), dictionary3.Count + " valid camp records, levels and XP preserved");
 		int num = campData.Train(dictionary2, dictionary3);
-		byte[] training = liveFighter.Edit(((IEnumerable<byte>)Binary.Slice(repaired, 172, 22)).Select((Func<byte, int>)((byte x) => x)).ToArray(), repaired[119273], dictionary2, catalog)[liveFighter.PathName];
+		byte[] training = liveFighter.Edit(Binary.Slice(repaired, 172, 22).Select((Func<byte, int>)((byte x) => x)).ToArray(), repaired[119273], dictionary2, catalog)[liveFighter.PathName];
 		campData.Apply(training, dictionary3);
 		Binary.VerifyCaf(training);
 		Check((from x in dictionary3

@@ -162,7 +162,7 @@ internal class Shorts
 		int num = 0;
 		for (int i = 0; i <= 16; i += 8)
 		{
-			num |= (int)Math.Round((double)((a >> i) & 0xFF) * (1.0 - weight) + (double)((b >> i) & 0xFF) * weight) << i;
+			num |= (int)Math.Round(((a >> i) & 0xFF) * (1.0 - weight) + ((b >> i) & 0xFF) * weight) << i;
 		}
 		return num;
 	}
@@ -212,9 +212,9 @@ internal class Shorts
 							int num8 = array2[num4 & 3];
 							num3 >>= 2;
 							num4 >>= 2;
-							double num9 = ((double)(j + k / 4) + 0.5) * (double)(1 << i);
-							double num10 = ((double)(num2 + k % 4) + 0.5) * (double)(1 << i);
-							double num11 = Math.Min(num10, (double)W[part] - num10);
+							double num9 = (j + k / 4 + 0.5) * (1 << i);
+							double num10 = (num2 + k % 4 + 0.5) * (1 << i);
+							double num11 = Math.Min(num10, W[part] - num10);
 							double num12;
 							if (part < 2)
 							{
@@ -228,13 +228,13 @@ internal class Shorts
 							}
 							else
 							{
-								num12 = Smooth((num9 - 32.0) / 54.0) * Smooth(((double)H[part] - num9 - 22.0) / 52.0) * Smooth((num11 - 18.0) / 42.0);
+								num12 = Smooth((num9 - 32.0) / 54.0) * Smooth((H[part] - num9 - 22.0) / 52.0) * Smooth((num11 - 18.0) / 42.0);
 							}
 							if (part >= 2)
 							{
-								num12 *= Smooth((double)(Shade(num7) - 60) / 46.0) * Smooth((double)(Shade(num8) - 9) / 15.0);
+								num12 *= Smooth((Shade(num7) - 60) / 46.0) * Smooth((Shade(num8) - 9) / 15.0);
 							}
-							double weight = num12 * Smooth((double)(126 - Shade(num8)) / 55.0) * Smooth((double)(30 - ((num8 >> 16) - (num8 & 0xFF))) / 21.0);
+							double weight = num12 * Smooth((126 - Shade(num8)) / 55.0) * Smooth((30 - ((num8 >> 16) - (num8 & 0xFF))) / 21.0);
 							int num15 = (array3[k] = MixSkin(num7, num8, weight));
 							flag = flag || num7 != num15;
 							if (Shade(num15) < Shade(num5))

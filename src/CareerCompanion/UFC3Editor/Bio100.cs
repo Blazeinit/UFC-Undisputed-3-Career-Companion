@@ -30,7 +30,6 @@ internal static class Bio100
 
 	internal static string Read(string name)
 	{
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		using (WebClient webClient = new WebClient())
 		{
 			webClient.Encoding = Encoding.UTF8;

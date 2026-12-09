@@ -17,10 +17,6 @@ internal static class Studio
 
 	private static Bitmap Load(string name)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Expected O, but got Unknown
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Expected O, but got Unknown
 		using Stream stream = typeof(Studio).Assembly.GetManifestResourceStream(name);
 		if (stream == null)
 		{
@@ -29,7 +25,7 @@ internal static class Studio
 		Bitmap val = new Bitmap(stream);
 		try
 		{
-			return new Bitmap((Image)(object)val);
+			return new Bitmap(val);
 		}
 		finally
 		{
@@ -42,12 +38,12 @@ internal static class Studio
 
 	internal static void Dark(Form form)
 	{
-		((Control)form).HandleCreated += delegate
+		form.HandleCreated += delegate
 		{
 			try
 			{
 				int value = 1;
-				DwmSetWindowAttribute(((Control)form).Handle, 20, ref value, 4);
+				DwmSetWindowAttribute(form.Handle, 20, ref value, 4);
 			}
 			catch (DllNotFoundException)
 			{
@@ -62,17 +58,15 @@ internal static class Studio
 	{
 		if (Arena != null && r.Width > 0 && r.Height > 0)
 		{
-			float num = Math.Max((float)r.Width / (float)((Image)Arena).Width, (float)r.Height / (float)((Image)Arena).Height);
-			float num2 = (float)r.Width / num;
-			float num3 = (float)r.Height / num;
-			g.DrawImage((Image)(object)Arena, r, ((float)((Image)Arena).Width - num2) / 2f, ((float)((Image)Arena).Height - num3) * 0.46f, num2, num3, (GraphicsUnit)2);
+			float num = Math.Max(r.Width / (float)Arena.Width, r.Height / (float)Arena.Height);
+			float num2 = r.Width / num;
+			float num3 = r.Height / num;
+			g.DrawImage(Arena, r, (Arena.Width - num2) / 2f, (Arena.Height - num3) * 0.46f, num2, num3, (GraphicsUnit)2);
 		}
 	}
 
 	internal static void Fade(Graphics g, Rectangle r, Color a, Color b, float angle)
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Expected O, but got Unknown
 		if (r.Width <= 0 || r.Height <= 0)
 		{
 			return;
@@ -81,7 +75,7 @@ internal static class Studio
 		try
 		{
 			val.WrapMode = (WrapMode)3;
-			g.FillRectangle((Brush)(object)val, r);
+			g.FillRectangle(val, r);
 		}
 		finally
 		{
@@ -91,10 +85,6 @@ internal static class Studio
 
 	internal static void Plate(Graphics g, Rectangle r, Color color, int radius)
 	{
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Expected O, but got Unknown
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Expected O, but got Unknown
 		if (r.Width < 2 || r.Height < 2)
 		{
 			return;
@@ -111,7 +101,7 @@ internal static class Studio
 				val.AddArc(r.Right - num, r.Bottom - num, num, num, 0f, 90f);
 				val.AddArc(r.X, r.Bottom - num, num, num, 90f, 90f);
 				val.CloseFigure();
-				g.FillPath((Brush)(object)val2, val);
+				g.FillPath(val2, val);
 			}
 			finally
 			{
@@ -126,14 +116,6 @@ internal static class Studio
 
 	internal static void Display(Graphics g, string text, Rectangle r, Color c)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Expected O, but got Unknown
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Expected O, but got Unknown
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Expected O, but got Unknown
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Expected O, but got Unknown
 		if (string.IsNullOrWhiteSpace(text) || r.Width < 5 || r.Height < 5)
 		{
 			return;
@@ -156,14 +138,14 @@ internal static class Studio
 						RectangleF bounds = val2.GetBounds();
 						if (!(bounds.Width <= 0f) && !(bounds.Height <= 0f))
 						{
-							float num = Math.Min((float)r.Width / bounds.Width, (float)r.Height / bounds.Height);
+							float num = Math.Min(r.Width / bounds.Width, r.Height / bounds.Height);
 							val3.Reset();
-							val3.Translate((float)r.X, (float)r.Y + ((float)r.Height - bounds.Height * num) / 2f);
+							val3.Translate(r.X, r.Y + (r.Height - bounds.Height * num) / 2f);
 							val3.Scale(num, num);
 							val3.Translate(0f - bounds.X, 0f - bounds.Y);
 							val2.Transform(val3);
 							g.SmoothingMode = (SmoothingMode)4;
-							g.FillPath((Brush)(object)val4, val2);
+							g.FillPath(val4, val2);
 						}
 					}
 					finally
@@ -189,8 +171,6 @@ internal static class Studio
 
 	internal static void Fan(Graphics g, int index, Rectangle r)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Expected O, but got Unknown
 		if (Fans != null && index >= 0)
 		{
 			GraphicsState val = g.Save();
@@ -199,10 +179,10 @@ internal static class Studio
 			{
 				val2.AddEllipse(r);
 				g.SetClip(val2, (CombineMode)1);
-				int num = ((Image)Fans).Width / 4;
-				int num2 = ((Image)Fans).Height / 3;
+				int num = Fans.Width / 4;
+				int num2 = Fans.Height / 3;
 				g.InterpolationMode = (InterpolationMode)7;
-				g.DrawImage((Image)(object)Fans, r, new Rectangle(index % 4 * num + 2, index / 4 * num2 + 2, num - 4, num2 - 4), (GraphicsUnit)2);
+				g.DrawImage(Fans, r, new Rectangle(index % 4 * num + 2, index / 4 * num2 + 2, num - 4, num2 - 4), (GraphicsUnit)2);
 			}
 			finally
 			{

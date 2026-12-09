@@ -68,7 +68,6 @@ internal static class LocalVoice
 
 	internal static string[] Installed()
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		Tags tags = new JavaScriptSerializer().Deserialize<Tags>(Request("tags", null));
 		return (from m in tags.models
 			where m.size > 0 && !string.IsNullOrEmpty(m.name) && string.IsNullOrEmpty(m.remote_model) && string.IsNullOrEmpty(m.remote_host) && !m.name.ToLowerInvariant().Contains("cloud")
@@ -77,14 +76,12 @@ internal static class LocalVoice
 
 	internal static string Generate(string model, string prompt)
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Expected O, but got Unknown
 		if (!Installed().Contains(model))
 		{
 			throw new IOException("Model unavailable.");
 		}
 		JavaScriptSerializer val = new JavaScriptSerializer();
-		string data = val.Serialize((object)new
+		string data = val.Serialize(new
 		{
 			model = model,
 			stream = false,

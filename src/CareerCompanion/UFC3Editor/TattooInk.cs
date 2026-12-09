@@ -41,22 +41,20 @@ internal static class TattooInk
 
 	internal static byte[] Transfer(byte[] save, Bitmap donor, Rectangle src, Rectangle dst, int cutoff, int strength, int mode = 0)
 	{
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Expected O, but got Unknown
 		Shorts.Verify(save);
 		Rectangle rectangle = new Rectangle(0, 0, 2048, 2048);
-		Binary.Require(Shorts.SkinOK(save, 64) && ((Image)donor).Width == 2048 && ((Image)donor).Height == 2048 && rectangle.Contains(src) && rectangle.Contains(dst) && src.Width >= 12 && src.Height >= 12 && dst.Width >= 12 && dst.Height >= 12 && cutoff >= 20 && cutoff <= 160 && strength >= 1 && strength <= 100, "Draw a rectangle on each image first.");
+		Binary.Require(Shorts.SkinOK(save, 64) && donor.Width == 2048 && donor.Height == 2048 && rectangle.Contains(src) && rectangle.Contains(dst) && src.Width >= 12 && src.Height >= 12 && dst.Width >= 12 && dst.Height >= 12 && cutoff >= 20 && cutoff <= 160 && strength >= 1 && strength <= 100, "Draw a rectangle on each image first.");
 		int width = dst.Width;
 		int height = dst.Height;
 		byte[] array = new byte[width * height];
 		Bitmap val = new Bitmap(width, height);
 		try
 		{
-			Graphics val2 = Graphics.FromImage((Image)(object)val);
+			Graphics val2 = Graphics.FromImage(val);
 			try
 			{
 				val2.InterpolationMode = (InterpolationMode)7;
-				val2.DrawImage((Image)(object)donor, new Rectangle(0, 0, width, height), src, (GraphicsUnit)2);
+				val2.DrawImage(donor, new Rectangle(0, 0, width, height), src, (GraphicsUnit)2);
 			}
 			finally
 			{

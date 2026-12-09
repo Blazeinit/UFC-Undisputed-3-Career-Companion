@@ -130,9 +130,6 @@ internal static class Package
 
 	internal static int Uninstall(string root)
 	{
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Invalid comparison between Unknown and I4
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		if (root == null)
 		{
 			string text = Path.Combine(Path.GetTempPath(), "U3CC-" + Guid.NewGuid().ToString("N") + ".exe");

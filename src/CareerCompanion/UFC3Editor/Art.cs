@@ -99,9 +99,6 @@ internal static class Art
 
 	internal static Bitmap Decode(byte[] b, bool skin = false, bool graphic = false)
 	{
-		//IL_0493: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049a: Expected O, but got Unknown
-		//IL_04a8: Unknown result type (might be due to invalid IL or missing references)
 		if (b.Length < 52)
 		{
 			return null;
@@ -144,7 +141,7 @@ internal static class Art
 			int num3 = (int)Binary.U32(b, 36);
 			num = (num3 & 0x1FFF) + 1;
 			num2 = ((num3 >> 13) & 0x1FFF) + 1;
-			if ((!graphic && (num != 512 || num2 != 512)) || num > 2048 || num2 > 2048 || b.Length < 52 + (long)((num + 127) / 128) * (long)((num2 + 127) / 128) * 16384)
+			if ((!graphic && (num != 512 || num2 != 512)) || num > 2048 || num2 > 2048 || b.Length < 52 + (num + 127) / 128 * (long)((num2 + 127) / 128) * 16384)
 			{
 				return null;
 			}
@@ -213,7 +210,7 @@ internal static class Art
 			return null;
 		}
 		Bitmap val = new Bitmap(num, num2, (PixelFormat)2498570);
-		BitmapData val2 = val.LockBits(new Rectangle(0, 0, num, num2), (ImageLockMode)2, ((Image)val).PixelFormat);
+		BitmapData val2 = val.LockBits(new Rectangle(0, 0, num, num2), (ImageLockMode)2, val.PixelFormat);
 		Marshal.Copy(array, 0, val2.Scan0, array.Length);
 		val.UnlockBits(val2);
 		return val;

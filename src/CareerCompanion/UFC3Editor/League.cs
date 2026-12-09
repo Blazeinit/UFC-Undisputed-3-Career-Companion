@@ -32,8 +32,6 @@ internal static class League
 
 		internal void Stamp(byte[] b, Bitmap brand)
 		{
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Expected O, but got Unknown
 			Binary.Require(Offset + Size <= b.Length && Binary.Hex(Binary.Slice(b, Offset, Size)) == Hash, "Different artwork in " + File + ". Restore WFA or remove the conflict first.");
 			bool flag = Binary.Name(b, Offset, 4) == "DDS ";
 			int num = (int)Binary.U32(b, Offset + 36);
@@ -44,7 +42,7 @@ internal static class League
 			Bitmap val = new Bitmap(num4, num5);
 			try
 			{
-				Graphics val2 = Graphics.FromImage((Image)(object)val);
+				Graphics val2 = Graphics.FromImage(val);
 				try
 				{
 					Mark(val2, brand, num2, num3);
@@ -297,13 +295,13 @@ internal static class League
 		Binary.Require(Binary.Hex(b) == (flag ? "FED70F3EDF91DDC66557CAEA25FDB7B41046742046D142685C2A84BC1D67E156" : "4158FE78287657EFF79E4481CCA844A0B0585D3D0300F887975F742FAFCBF88F"), "Unknown logo source for " + name);
 		Bitmap val = Art.Decode(b, skin: false, graphic: true);
 		Binary.Require(val != null, "Unreadable artwork.");
-		int num2 = ((Image)val).Width;
+		int num2 = val.Width;
 		int num3 = 0;
-		int num4 = ((Image)val).Height;
+		int num4 = val.Height;
 		int num5 = 0;
-		for (int i = 0; i < ((Image)val).Height; i++)
+		for (int i = 0; i < val.Height; i++)
 		{
-			for (int j = 0; j < ((Image)val).Width; j++)
+			for (int j = 0; j < val.Width; j++)
 			{
 				if (val.GetPixel(j, i).A > 20)
 				{
@@ -330,18 +328,16 @@ internal static class League
 	{
 		if (img != null)
 		{
-			float num = Math.Min((float)w / (float)((Image)img).Width, (float)h / (float)((Image)img).Height);
-			int num2 = Math.Max(1, (int)((float)((Image)img).Width * num));
-			int num3 = Math.Max(1, (int)((float)((Image)img).Height * num));
+			float num = Math.Min(w / (float)img.Width, h / (float)img.Height);
+			int num2 = Math.Max(1, (int)(img.Width * num));
+			int num3 = Math.Max(1, (int)(img.Height * num));
 			g.InterpolationMode = (InterpolationMode)7;
-			g.DrawImage((Image)(object)img, (w - num2) / 2, (h - num3) / 2, num2, num3);
+			g.DrawImage(img, (w - num2) / 2, (h - num3) / 2, num2, num3);
 		}
 	}
 
 	internal static byte[] Logo(byte[] b, Bitmap name)
 	{
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Expected O, but got Unknown
 		Binary.Require(b.Length == 482656 && Binary.Name(b, 16, 16) == "SLOT_00" && Binary.U32(b, 36) == 344192 && Binary.U32(b, 40) == 864 && Binary.Name(b, 864, 4) == "DDS " && BitConverter.ToInt32(b, 876) == 512 && BitConverter.ToInt32(b, 880) == 512 && BitConverter.ToInt32(b, 892) == 3 && Binary.Name(b, 948, 4) == "DXT5", "Unrecognized WFA arena logo.");
 		byte[] result = (byte[])b.Clone();
 		int p = 992;
@@ -350,7 +346,7 @@ internal static class League
 			Bitmap val = new Bitmap(num, num);
 			try
 			{
-				Graphics val2 = Graphics.FromImage((Image)(object)val);
+				Graphics val2 = Graphics.FromImage(val);
 				try
 				{
 					Mark(val2, name, num, num);
@@ -373,9 +369,9 @@ internal static class League
 	private static void Encode(Bitmap img, byte[] result, ref int p)
 	{
 		Color[] array = new Color[16];
-		for (int i = 0; i < ((Image)img).Height; i += 4)
+		for (int i = 0; i < img.Height; i += 4)
 		{
-			for (int j = 0; j < ((Image)img).Width; j += 4)
+			for (int j = 0; j < img.Width; j += 4)
 			{
 				ulong num = 0uL;
 				uint num2 = 0u;

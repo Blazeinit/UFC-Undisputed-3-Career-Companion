@@ -42,7 +42,7 @@ internal static class Extra07
 		{
 			return num;
 		}
-		long num2 = 8 + 418L * (long)Binary.U32(extra, 4);
+		long num2 = 8 + 418L * Binary.U32(extra, 4);
 		if (num2 > extra.Length - 8 || Binary.Name(extra, (int)num2, 4) != "IDX1")
 		{
 			return num;

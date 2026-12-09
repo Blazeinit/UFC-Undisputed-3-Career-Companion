@@ -74,7 +74,7 @@ internal class Season
 		year = c[119277];
 		actions = c[119273];
 		Binary.Require(n <= 60 && (n == 0 || Binary.U16(c, 121548) == 1000) && actions <= 100, "Unrecognized career data. No effects available.");
-		ratings = ((IEnumerable<byte>)Binary.Slice(c, 172, 22)).Select((Func<byte, int>)((byte x) => x)).ToArray();
+		ratings = Binary.Slice(c, 172, 22).Select((Func<byte, int>)((byte x) => x)).ToArray();
 		key = Binary.Hex(Binary.Slice(c, 119868, n * 28));
 		List<string> list = new List<string>();
 		for (int i = 0; i < n; i++)

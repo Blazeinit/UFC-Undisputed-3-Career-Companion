@@ -57,17 +57,17 @@ public class EditorForm : Form
 
 		internal Overlay09()
 		{
-			((ContainerControl)this).AutoScaleMode = (AutoScaleMode)0;
-			((Form)this).FormBorderStyle = (FormBorderStyle)0;
-			((Form)this).ShowInTaskbar = false;
-			((Form)this).TopMost = true;
-			((Form)this).StartPosition = (FormStartPosition)0;
-			((Control)this).BackColor = Ink.Black;
-			((Form)this).ClientSize = new Size(360, 420);
+			this.AutoScaleMode = 0;
+			this.FormBorderStyle = 0;
+			this.ShowInTaskbar = false;
+			this.TopMost = true;
+			this.StartPosition = 0;
+			this.BackColor = Ink.Black;
+			this.ClientSize = new Size(360, 420);
 			this.DoubleBuffered = true;
-			((Form)this).KeyPreview = true;
-			((Control)this).Text = "Career Companion overlay";
-			((Form)this).Opacity = 0.98;
+			this.KeyPreview = true;
+			this.Text = "Career Companion overlay";
+			this.Opacity = 0.98;
 		}
 	}
 
@@ -438,34 +438,22 @@ public class EditorForm : Form
 
 	private void CheckHelp()
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		MessageBox.Show((IWin32Window)(object)this, "Game: Original Recomp runs WFA. Arena-enabled Recomp loads the career venue patch.\n\nMod pack: Current mods uses the normal mods folder. Standalone skips those files but shares your saves. Only use base-compatible careers there.\n\nPromotion: The organisation used for regular WFA events. The original launcher ignores the venue patch.\n\n3D arena patch: Not needed for WFA. For a replacement, open Arenas & events and choose Install 3D arenas.\n\nVenue files: Optional venues can be missing. Import the Dream 1.3.0 ZIP in Arena library to add a private copy. File checks cannot confirm what appears on screen.\n\nExhibition venues: Open More venues for a separate list. These do not change career events.", "What do these checks mean?", (MessageBoxButtons)0, (MessageBoxIcon)64);
+		MessageBox.Show(this, "Game: Original Recomp runs WFA. Arena-enabled Recomp loads the career venue patch.\n\nMod pack: Current mods uses the normal mods folder. Standalone skips those files but shares your saves. Only use base-compatible careers there.\n\nPromotion: The organisation used for regular WFA events. The original launcher ignores the venue patch.\n\n3D arena patch: Not needed for WFA. For a replacement, open Arenas & events and choose Install 3D arenas.\n\nVenue files: Optional venues can be missing. Import the Dream 1.3.0 ZIP in Arena library to add a private copy. File checks cannot confirm what appears on screen.\n\nExhibition venues: Open More venues for a separate list. These do not change career events.", "What do these checks mean?", 0, (MessageBoxIcon)64);
 	}
 
 	private void MoreVenues(string preview = null)
 	{
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Expected O, but got Unknown
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Expected O, but got Unknown
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Expected O, but got Unknown
-		//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02da: Expected O, but got Unknown
-		//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0559: Expected O, but got Unknown
-		//IL_0521: Unknown result type (might be due to invalid IL or missing references)
 		string dir = Path.Combine(root, "mods", "DAT", "stage");
 		string path = Path.Combine(dir, "venues.txt");
 		string[] source = (File.Exists(path) ? (from x in File.ReadAllLines(path)
 			select Regex.Replace(x.Split(new char[1] { '#' })[0].Trim(), "\\s+", " ")).ToArray() : new string[0]);
 		Form val = new Form();
-		((Control)val).Text = "More venues";
+		val.Text = "More venues";
 		val.ClientSize = new Size(708, 488);
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
-		val.Icon = ((Form)this).Icon;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
+		val.Icon = this.Icon;
 		val.FormBorderStyle = (FormBorderStyle)3;
 		val.StartPosition = (FormStartPosition)4;
 		val.MaximizeBox = false;
@@ -475,28 +463,26 @@ public class EditorForm : Form
 		{
 			Action<string, int, int, int, Color> action = delegate(string s, int x, int y, int w, Color c)
 			{
-				//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0011: Expected O, but got Unknown
-				Control.ControlCollection controls2 = ((Control)f).Controls;
+				Control.ControlCollection controls2 = f.Controls;
 				Label val6 = new Label();
-				((Control)val6).Left = x;
-				((Control)val6).Top = y;
-				((Control)val6).Width = w;
-				((Control)val6).Height = 28;
-				((Control)val6).Text = s;
-				((Control)val6).ForeColor = c;
+				val6.Left = x;
+				val6.Top = y;
+				val6.Width = w;
+				val6.Height = 28;
+				val6.Text = s;
+				val6.ForeColor = c;
 				val6.TextAlign = (ContentAlignment)16;
-				controls2.Add((Control)(object)val6);
+				controls2.Add(val6);
 			};
-			Control.ControlCollection controls = ((Control)f).Controls;
+			Control.ControlCollection controls = f.Controls;
 			Label val2 = new Label();
-			((Control)val2).Text = "EXHIBITION VENUES";
-			((Control)val2).Font = new Font("Impact", 21f);
-			((Control)val2).Left = 21;
-			((Control)val2).Top = 14;
-			((Control)val2).Width = 540;
-			((Control)val2).Height = 40;
-			controls.Add((Control)(object)val2);
+			val2.Text = "EXHIBITION VENUES";
+			val2.Font = new Font("Impact", 21f);
+			val2.Left = 21;
+			val2.Top = 14;
+			val2.Width = 540;
+			val2.Height = 40;
+			controls.Add(val2);
 			action("These venues use your normal mods folder. Career events stay unchanged.", 23, 55, 670, Ink.Dim);
 			string[] array = new string[4] { "67 ufc 3 1 67 AFFLICTION", "58 pride 20 1 58 PRIDE FC", "66 pride 20 1 66 PRIDE BUSHIDO", "75 pride 20 1 75 PANCRASE 1995" };
 			bool flag = false;
@@ -521,27 +507,27 @@ public class EditorForm : Form
 				}));
 				int num = 91 + i * 72;
 				PictureBox val3 = new PictureBox();
-				((Control)val3).Left = 23;
-				((Control)val3).Top = num;
-				((Control)val3).Width = 111;
-				((Control)val3).Height = 65;
-				((Control)val3).BackColor = Ink.Card;
+				val3.Left = 23;
+				val3.Top = num;
+				val3.Width = 111;
+				val3.Height = 65;
+				val3.BackColor = Ink.Card;
 				val3.SizeMode = (PictureBoxSizeMode)4;
 				PictureBox pic = val3;
-				((Control)f).Controls.Add((Control)(object)pic);
+				f.Controls.Add(pic);
 				string path2 = Path.Combine(dir, "venue_" + text + "_picture.dds");
 				if (File.Exists(path2))
 				{
 					try
 					{
-						pic.Image = (Image)(object)Art.Decode(File.ReadAllBytes(path2), skin: false, graphic: true);
+						pic.Image = Art.Decode(File.ReadAllBytes(path2), skin: false, graphic: true);
 					}
 					catch (Exception)
 					{
 						pic.Image = null;
 					}
 				}
-				((Component)(object)pic).Disposed += delegate
+				(pic).Disposed += delegate
 				{
 					if (pic.Image != null)
 					{
@@ -556,20 +542,18 @@ public class EditorForm : Form
 			action("Choose Exhibition in the game, then select the venue by name on the venue screen.", 23, 385, 670, Ink.Light);
 			action(flag ? "Uses regular mods for this launch only." : "Enable Dream 1.3.0 in the original launcher first.", 23, 432, 430, Ink.Dim);
 			Button val4 = Btn("Launch regular game", null);
-			((Control)val4).Dock = (DockStyle)0;
-			((Control)val4).SetBounds(476, 428, 209, 38);
-			((Control)val4).Enabled = flag;
-			((Control)val4).BackColor = Ink.Red;
-			((Control)val4).ForeColor = Color.White;
-			((Control)f).Controls.Add((Control)(object)val4);
-			((Control)val4).Click += delegate
+			val4.Dock = 0;
+			val4.SetBounds(476, 428, 209, 38);
+			val4.Enabled = flag;
+			val4.BackColor = Ink.Red;
+			val4.ForeColor = Color.White;
+			f.Controls.Add(val4);
+			val4.Click += delegate
 			{
 				Guard(delegate
 				{
-					//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-					//IL_001c: Invalid comparison between Unknown and I4
 					Transactions.GameClosed();
-					if ((int)MessageBox.Show((IWin32Window)(object)f, "Start original Recomp with regular mods for Exhibition? Your saved career launch profile stays unchanged. Select the venue in-game.", "Launch exhibition", (MessageBoxButtons)1) == 1)
+					if ((int)MessageBox.Show(f, "Start original Recomp with regular mods for Exhibition? Your saved career launch profile stays unchanged. Select the venue in-game.", "Launch exhibition", (MessageBoxButtons)1) == 1)
 					{
 						Process.Start(new ProcessStartInfo(Path.Combine(root, "ufc3.exe"), "--mods_enabled=true --ufc3_extra_venues=true")
 						{
@@ -582,16 +566,16 @@ public class EditorForm : Form
 			};
 			if (preview == null)
 			{
-				f.ShowDialog((IWin32Window)(object)this);
+				f.ShowDialog(this);
 				return;
 			}
-			((Control)f).Show();
+			f.Show();
 			Application.DoEvents();
-			Bitmap val5 = new Bitmap(((Control)f).Width, ((Control)f).Height);
+			Bitmap val5 = new Bitmap(f.Width, f.Height);
 			try
 			{
-				((Control)f).DrawToBitmap(val5, new Rectangle(0, 0, ((Image)val5).Width, ((Image)val5).Height));
-				((Image)val5).Save(preview);
+				f.DrawToBitmap(val5, new Rectangle(0, 0, val5.Width, val5.Height));
+				val5.Save(preview);
 			}
 			finally
 			{
@@ -610,27 +594,14 @@ public class EditorForm : Form
 
 	private void ArenaLibrary(string preview = null)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Expected O, but got Unknown
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Expected O, but got Unknown
-		//IL_0230: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023a: Expected O, but got Unknown
-		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d0: Expected O, but got Unknown
-		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036b: Expected O, but got Unknown
-		//IL_053c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0543: Expected O, but got Unknown
-		//IL_050b: Unknown result type (might be due to invalid IL or missing references)
 		string game = root;
 		Form val = new Form();
-		((Control)val).Text = "Arena library";
+		val.Text = "Arena library";
 		val.ClientSize = new Size(700, 486);
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
-		val.Icon = ((Form)this).Icon;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
+		val.Icon = this.Icon;
 		val.FormBorderStyle = (FormBorderStyle)3;
 		val.StartPosition = (FormStartPosition)4;
 		val.MaximizeBox = false;
@@ -640,64 +611,62 @@ public class EditorForm : Form
 		{
 			Func<string, int, int, int, int, Label> func = delegate(string text, int x, int y, int w, int h)
 			{
-				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0006: Expected O, but got Unknown
 				Label val8 = new Label();
-				((Control)val8).Text = text;
-				((Control)val8).Left = x;
-				((Control)val8).Top = y;
-				((Control)val8).Width = w;
-				((Control)val8).Height = h;
-				((Control)val8).ForeColor = Ink.Light;
+				val8.Text = text;
+				val8.Left = x;
+				val8.Top = y;
+				val8.Width = w;
+				val8.Height = h;
+				val8.ForeColor = Ink.Light;
 				val8.TextAlign = (ContentAlignment)16;
 				Label val9 = val8;
-				((Control)f).Controls.Add((Control)(object)val9);
+				f.Controls.Add(val9);
 				return val9;
 			};
 			Func<string, int, int, int, Button> func2 = delegate(string text, int x, int y, int w)
 			{
 				Button val7 = Btn(text, null);
-				((Control)val7).Dock = (DockStyle)0;
-				((Control)val7).SetBounds(x, y, w, 34);
-				((Control)f).Controls.Add((Control)(object)val7);
+				val7.Dock = 0;
+				val7.SetBounds(x, y, w, 34);
+				f.Controls.Add(val7);
 				return val7;
 			};
-			((Control)func("ARENA LIBRARY", 22, 11, 400, 45)).Font = new Font("Impact", 22f);
+			func("ARENA LIBRARY", 22, 11, 400, 45).Font = new Font("Impact", 22f);
 			Label active = func("", 310, 15, 366, 38);
 			active.TextAlign = (ContentAlignment)64;
-			((Control)active).ForeColor = Ink.Gold;
-			((Control)func("Choose one venue to play without Dream. Standalone uses your original saves and skips all other mod overrides. Back up userdata before switching rosters.", 24, 58, 650, 50)).ForeColor = Ink.Dim;
+			active.ForeColor = Ink.Gold;
+			func("Choose one venue to play without Dream. Standalone uses your original saves and skips all other mod overrides. Back up userdata before switching rosters.", 24, 58, 650, 50).ForeColor = Ink.Dim;
 			Button normal = func2("Use current mods", 478, 113, 196);
 			func("Use your usual mod folder and applied promotion.", 24, 111, 439, 38);
 			Label progress = func("", 24, 393, 491, 72);
-			((Control)progress).ForeColor = Ink.Gold;
+			progress.ForeColor = Ink.Gold;
 			Button val2 = func2("Done", 536, 412, 138);
 			val2.DialogResult = (DialogResult)1;
-			f.CancelButton = (IButtonControl)(object)val2;
+			f.CancelButton = val2;
 			bool busy = false;
-			f.FormClosing += (FormClosingEventHandler)delegate(object sender, FormClosingEventArgs e)
+			f.FormClosing += delegate (object sender, FormClosingEventArgs e)
 			{
-				((CancelEventArgs)(object)e).Cancel = busy;
+				(e).Cancel = busy;
 			};
 			List<PictureBox> list = new List<PictureBox>();
 			List<Action> updates = new List<Action>();
 			Action refresh = delegate
 			{
 				string text3 = Standalone.Active(game);
-				((Control)active).Text = "LAUNCH   /   " + text3.ToUpperInvariant();
-				((Control)normal).Enabled = text3 != "Current mods";
+				active.Text = "LAUNCH   /   " + text3.ToUpperInvariant();
+				normal.Enabled = text3 != "Current mods";
 				foreach (Action item in updates)
 				{
 					item();
 				}
 			};
-			((Control)normal).Click += delegate
+			normal.Click += delegate
 			{
 				Guard(delegate
 				{
 					Standalone.Select(game, "Current mods");
 					refresh();
-					((Control)progress).Text = "Launch game now uses your normal mod folder.";
+					progress.Text = "Launch game now uses your normal mod folder.";
 				});
 			};
 			for (int i = 0; i < 2; i++)
@@ -705,33 +674,33 @@ public class EditorForm : Form
 				string name = ((i == 0) ? "Strikeforce" : "WEC");
 				int num = 164 + i * 114;
 				PictureBox val3 = new PictureBox();
-				((Control)val3).Left = 24;
-				((Control)val3).Top = num;
-				((Control)val3).Width = 136;
-				((Control)val3).Height = 96;
+				val3.Left = 24;
+				val3.Top = num;
+				val3.Width = 136;
+				val3.Height = 96;
 				val3.SizeMode = (PictureBoxSizeMode)4;
-				((Control)val3).BackColor = Ink.Card;
+				val3.BackColor = Ink.Card;
 				PictureBox art = val3;
 				list.Add(art);
-				((Control)f).Controls.Add((Control)(object)art);
-				((Control)func(name.ToUpperInvariant(), 174, num, 175, 34)).Font = new Font("Impact", 16f);
+				f.Controls.Add(art);
+				func(name.ToUpperInvariant(), 174, num, 175, 34).Font = new Font("Impact", 16f);
 				Label state = func("", 351, num, 320, 34);
-				((Control)state).ForeColor = Ink.Dim;
+				state.ForeColor = Ink.Dim;
 				state.TextAlign = (ContentAlignment)64;
 				Button import = func2("Import files", 174, num + 44, 126);
 				Button zip = func2("Import ZIP", 306, num + 44, 114);
 				Button use = func2("Use arena", 426, num + 44, 126);
-				((Control)use).BackColor = Ink.Red;
-				((Control)use).ForeColor = Color.White;
+				use.BackColor = Ink.Red;
+				use.ForeColor = Color.White;
 				Button remove = func2("Remove", 558, num + 44, 116);
 				updates.Add(delegate
 				{
 					bool flag = Standalone.Exists(game, name);
-					((Control)state).Text = (flag ? ("LOCAL COPY    /    " + ((Standalone.Active(game) == name) ? "SELECTED" : "INSTALLED")) : "NO LOCAL COPY");
-					((Control)import).Text = (flag ? "Repair files" : "Import files");
-					((Control)zip).Text = (flag ? "Repair ZIP" : "Import ZIP");
-					((Control)remove).Enabled = flag;
-					((Control)use).Enabled = flag;
+					state.Text = (flag ? ("LOCAL COPY    /    " + ((Standalone.Active(game) == name) ? "SELECTED" : "INSTALLED")) : "NO LOCAL COPY");
+					import.Text = (flag ? "Repair files" : "Import files");
+					zip.Text = (flag ? "Repair ZIP" : "Import ZIP");
+					remove.Enabled = flag;
+					use.Enabled = flag;
 					if (art.Image != null)
 					{
 						art.Image.Dispose();
@@ -739,7 +708,7 @@ public class EditorForm : Form
 					}
 					try
 					{
-						art.Image = (Image)(object)League.Badge(flag ? Standalone.Folder(game, name) : game, name);
+						art.Image = League.Badge(flag ? Standalone.Folder(game, name) : game, name);
 					}
 					catch (IOException)
 					{
@@ -753,14 +722,12 @@ public class EditorForm : Form
 				});
 				Action<string> run = delegate(string archive)
 				{
-					//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-					//IL_00a1: Invalid comparison between Unknown and I4
-					if ((int)MessageBox.Show((IWin32Window)(object)f, "Copy " + name + " from " + (archive ?? Path.Combine(game, "mods")) + "?\n\nThis builds a private arena profile. The source pack and original game files stay unchanged.", "Arena library", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6)
+					if ((int)MessageBox.Show(f, "Copy " + name + " from " + (archive ?? Path.Combine(game, "mods")) + "?\n\nThis builds a private arena profile. The source pack and original game files stay unchanged.", "Arena library", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6)
 					{
 						busy = true;
-						foreach (Button item2 in ((IEnumerable)((Control)f).Controls).OfType<Button>())
+						foreach (Button item2 in f.Controls.OfType<Button>())
 						{
-							((Control)item2).Enabled = false;
+							item2.Enabled = false;
 						}
 						BackgroundWorker worker = new BackgroundWorker
 						{
@@ -775,14 +742,14 @@ public class EditorForm : Form
 						};
 						worker.ProgressChanged += delegate(object o, ProgressChangedEventArgs args)
 						{
-							((Control)progress).Text = (string)args.UserState;
+							progress.Text = (string)args.UserState;
 						};
 						worker.RunWorkerCompleted += delegate(object o, RunWorkerCompletedEventArgs args)
 						{
 							busy = false;
-							foreach (Button item3 in ((IEnumerable)((Control)f).Controls).OfType<Button>())
+							foreach (Button item3 in f.Controls.OfType<Button>())
 							{
-								((Control)item3).Enabled = true;
+								item3.Enabled = true;
 							}
 							worker.Dispose();
 							Guard(delegate
@@ -790,40 +757,36 @@ public class EditorForm : Form
 								refresh();
 								if (args.Error != null)
 								{
-									((Control)progress).Text = "Import stopped. Check the source pack.";
+									progress.Text = "Import stopped. Check the source pack.";
 									throw args.Error;
 								}
-								((Control)progress).Text = ((args.Result == null) ? (name + " verified. Choose Use arena to set the launch profile.") : ("Changed files preserved in " + args.Result));
+								progress.Text = ((args.Result == null) ? (name + " verified. Choose Use arena to set the launch profile.") : ("Changed files preserved in " + args.Result));
 							});
 						};
 						worker.RunWorkerAsync();
 					}
 				};
-				((Control)import).Click += delegate
+				import.Click += delegate
 				{
 					Guard(delegate
 					{
 						run(null);
 					});
 				};
-				((Control)zip).Click += delegate
+				zip.Click += delegate
 				{
 					Guard(delegate
 					{
-						//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0006: Expected O, but got Unknown
-						//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-						//IL_004b: Invalid comparison between Unknown and I4
 						OpenFileDialog val5 = new OpenFileDialog();
-						((FileDialog)val5).Filter = "Dream 1.3.0 archive|*.zip";
-						((FileDialog)val5).Title = "Choose UltimateDreamBattle-ModPack-1.3.0.zip";
-						((FileDialog)val5).InitialDirectory = Path.Combine(game, "mods");
+						val5.Filter = "Dream 1.3.0 archive|*.zip";
+						val5.Title = "Choose UltimateDreamBattle-ModPack-1.3.0.zip";
+						val5.InitialDirectory = Path.Combine(game, "mods");
 						OpenFileDialog val6 = val5;
 						try
 						{
-							if ((int)((CommonDialog)val6).ShowDialog((IWin32Window)(object)f) == 1)
+							if ((int)val6.ShowDialog(f) == 1)
 							{
-								run(((FileDialog)val6).FileName);
+								run(val6.FileName);
 							}
 						}
 						finally
@@ -832,12 +795,10 @@ public class EditorForm : Form
 						}
 					});
 				};
-				((Control)use).Click += delegate
+				use.Click += delegate
 				{
 					Guard(delegate
 					{
-						//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00a6: Invalid comparison between Unknown and I4
 						Transactions.GameClosed();
 						if (!File.Exists(Path.Combine(game, "CareerCompanion", "Native", "ufc3.exe")))
 						{
@@ -848,45 +809,43 @@ public class EditorForm : Form
 							}
 						}
 						ArenaGame();
-						if ((int)MessageBox.Show((IWin32Window)(object)f, "Launch " + name + " without Dream or other mods? Your original userdata is shared. Only load saves compatible with the base roster. Back up userdata first.", "Change launch profile", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+						if ((int)MessageBox.Show(f, "Launch " + name + " without Dream or other mods? Your original userdata is shared. Only load saves compatible with the base roster. Back up userdata first.", "Change launch profile", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 						{
 							Standalone.Select(game, name);
 							refresh();
-							((Control)progress).Text = "Launch game will use standalone " + name + " until you switch back.";
+							progress.Text = "Launch game will use standalone " + name + " until you switch back.";
 						}
 					});
 				};
-				((Control)remove).Click += delegate
+				remove.Click += delegate
 				{
 					Guard(delegate
 					{
-						//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-						//IL_002e: Invalid comparison between Unknown and I4
-						if ((int)MessageBox.Show((IWin32Window)(object)f, "Remove the private " + name + " profile? An active profile switches back to current mods. Original pack files stay intact.", "Remove venue", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6)
+						if ((int)MessageBox.Show(f, "Remove the private " + name + " profile? An active profile switches back to current mods. Original pack files stay intact.", "Remove venue", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6)
 						{
 							string text2 = Standalone.Remove(game, name);
 							refresh();
-							((Control)progress).Text = ((text2 == null) ? ("Removed " + name + " from the library.") : ("Changed files preserved in " + text2));
+							progress.Text = ((text2 == null) ? ("Removed " + name + " from the library.") : ("Changed files preserved in " + text2));
 						}
 					});
 				};
 			}
-			((Control)progress).Text = "Import files reads enabled Dream assets. Import ZIP also works with Dream disabled.";
+			progress.Text = "Import files reads enabled Dream assets. Import ZIP also works with Dream disabled.";
 			try
 			{
 				refresh();
 				if (preview == null)
 				{
-					f.ShowDialog((IWin32Window)(object)this);
+					f.ShowDialog(this);
 					return;
 				}
-				((Control)f).Show();
+				f.Show();
 				Application.DoEvents();
-				Bitmap val4 = new Bitmap(((Control)f).Width, ((Control)f).Height);
+				Bitmap val4 = new Bitmap(f.Width, f.Height);
 				try
 				{
-					((Control)f).DrawToBitmap(val4, new Rectangle(0, 0, ((Image)val4).Width, ((Image)val4).Height));
-					((Image)val4).Save(preview);
+					f.DrawToBitmap(val4, new Rectangle(0, 0, val4.Width, val4.Height));
+					val4.Save(preview);
 				}
 				finally
 				{
@@ -1019,18 +978,6 @@ public class EditorForm : Form
 
 	private void InstallArenaDialog()
 	{
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Invalid comparison between Unknown and I4
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Expected O, but got Unknown
-		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0205: Expected O, but got Unknown
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0283: Expected O, but got Unknown
-		//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0335: Expected O, but got Unknown
-		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
 		Transactions.GameClosed();
 		string game = root;
 		List<string> list = new List<string>();
@@ -1063,15 +1010,15 @@ public class EditorForm : Form
 			}
 		}
 		Binary.Require(list.Count > 0, string.Join("\n", list2) + "\n\nImport a Dream 1.3.0 ZIP in Arena library, enable a compatible pack, or keep WFA.");
-		if ((int)MessageBox.Show((IWin32Window)(object)this, "Install 3D arena support for " + string.Join(" and ", list) + "?\n\n" + game + "\n\nThis creates a separate game in CareerCompanion\\Native. Your original game and promotion selection stay unchanged.\n" + string.Join("\n", list2), "Install 3D arenas", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+		if ((int)MessageBox.Show(this, "Install 3D arena support for " + string.Join(" and ", list) + "?\n\n" + game + "\n\nThis creates a separate game in CareerCompanion\\Native. Your original game and promotion selection stay unchanged.\n" + string.Join("\n", list2), "Install 3D arenas", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 		{
 			return;
 		}
 		Form val2 = new Form();
-		((Control)val2).Text = "Arena Builder";
+		val2.Text = "Arena Builder";
 		val2.StartPosition = (FormStartPosition)4;
 		val2.ClientSize = new Size(440, 110);
-		((Control)val2).BackColor = Ink.Page;
+		val2.BackColor = Ink.Page;
 		val2.ControlBox = false;
 		val2.FormBorderStyle = (FormBorderStyle)3;
 		val2.ShowInTaskbar = false;
@@ -1085,23 +1032,23 @@ public class EditorForm : Form
 			try
 			{
 				Label val3 = new Label();
-				((Control)val3).Left = 20;
-				((Control)val3).Top = 22;
-				((Control)val3).Width = 402;
-				((Control)val3).Height = 34;
-				((Control)val3).Font = ((Control)this).Font;
-				((Control)val3).ForeColor = Ink.Light;
-				((Control)val3).Text = "Preparing arena support...";
+				val3.Left = 20;
+				val3.Top = 22;
+				val3.Width = 402;
+				val3.Height = 34;
+				val3.Font = this.Font;
+				val3.ForeColor = Ink.Light;
+				val3.Text = "Preparing arena support...";
 				Label label = val3;
-				((Control)dialog).Controls.Add((Control)(object)label);
-				Control.ControlCollection controls = ((Control)dialog).Controls;
+				dialog.Controls.Add(label);
+				Control.ControlCollection controls = dialog.Controls;
 				ProgressBar val4 = new ProgressBar();
-				((Control)val4).Left = 20;
-				((Control)val4).Top = 65;
-				((Control)val4).Width = 400;
-				((Control)val4).Height = 12;
+				val4.Left = 20;
+				val4.Top = 65;
+				val4.Width = 400;
+				val4.Height = 12;
 				val4.Style = (ProgressBarStyle)2;
-				controls.Add((Control)(object)val4);
+				controls.Add(val4);
 				Exception failure = null;
 				bool done = false;
 				worker.DoWork += delegate
@@ -1113,7 +1060,7 @@ public class EditorForm : Form
 				};
 				worker.ProgressChanged += delegate(object sender, ProgressChangedEventArgs e)
 				{
-					((Control)label).Text = (string)e.UserState;
+					label.Text = (string)e.UserState;
 				};
 				worker.RunWorkerCompleted += delegate(object sender, RunWorkerCompletedEventArgs e)
 				{
@@ -1121,15 +1068,15 @@ public class EditorForm : Form
 					done = true;
 					dialog.Close();
 				};
-				dialog.FormClosing += (FormClosingEventHandler)delegate(object sender, FormClosingEventArgs e)
+				dialog.FormClosing += delegate (object sender, FormClosingEventArgs e)
 				{
-					((CancelEventArgs)(object)e).Cancel = !done;
+					(e).Cancel = !done;
 				};
 				dialog.Shown += delegate
 				{
 					worker.RunWorkerAsync();
 				};
-				dialog.ShowDialog((IWin32Window)(object)this);
+				dialog.ShowDialog(this);
 				if (failure != null)
 				{
 					throw failure;
@@ -1150,8 +1097,8 @@ public class EditorForm : Form
 				((IDisposable)dialog).Dispose();
 			}
 		}
-		((Control)status).Text = "3D arenas installed. Select a promotion, apply it and use Launch game.";
-		MessageBox.Show((IWin32Window)(object)this, ((Control)status).Text, "Arena Builder", (MessageBoxButtons)0, (MessageBoxIcon)64);
+		status.Text = "3D arenas installed. Select a promotion, apply it and use Launch game.";
+		MessageBox.Show(this, status.Text, "Arena Builder", 0, (MessageBoxIcon)64);
 	}
 
 	private static IEnumerable<string> Files100(string game)
@@ -1228,7 +1175,7 @@ public class EditorForm : Form
 				{
 					f.FaceId = (array3.Contains(careerRecord.Id) ? careerRecord.Id : array3[0]);
 				}
-				fighters.Items.Add((object)f);
+				fighters.Items.Add(f);
 			}
 			catch (Exception ex2)
 			{
@@ -1245,69 +1192,54 @@ public class EditorForm : Form
 
 	private void BuildLibrary()
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Expected O, but got Unknown
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Expected O, but got Unknown
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Expected O, but got Unknown
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Expected O, but got Unknown
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Expected O, but got Unknown
-		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Expected O, but got Unknown
 		TableLayoutPanel val = Tab("Fighter library", "Select a career to open its dashboard, move list, social feed and ratings.\nSearch by fighter name or slot. New saves appear after two checks, four seconds apart.");
 		Panel val2 = new Panel();
-		((Control)val2).Dock = (DockStyle)5;
+		val2.Dock = (DockStyle)5;
 		Panel val3 = val2;
 		TextBox val4 = new TextBox();
-		((Control)val4).Dock = (DockStyle)1;
-		((Control)val4).BackColor = Ink.Line;
-		((Control)val4).ForeColor = Ink.Light;
-		((TextBoxBase)val4).BorderStyle = (BorderStyle)1;
-		((Control)val4).Font = new Font("Segoe UI", 12f);
-		((Control)val4).AccessibleName = "Search by fighter name or slot";
+		val4.Dock = (DockStyle)1;
+		val4.BackColor = Ink.Line;
+		val4.ForeColor = Ink.Light;
+		val4.BorderStyle = (BorderStyle)1;
+		val4.Font = new Font("Segoe UI", 12f);
+		val4.AccessibleName = "Search by fighter name or slot";
 		filter100 = val4;
-		((Control)filter100).TextChanged += delegate
+		filter100.TextChanged += delegate
 		{
 			Draw100();
 		};
 		FlowLayoutPanel val5 = new FlowLayoutPanel();
-		((Control)val5).Dock = (DockStyle)5;
-		((ScrollableControl)val5).AutoScroll = true;
+		val5.Dock = (DockStyle)5;
+		val5.AutoScroll = true;
 		val5.WrapContents = false;
 		val5.FlowDirection = (FlowDirection)1;
-		((Control)val5).Padding = new Padding(0, 10, 0, 0);
+		val5.Padding = new Padding(0, 10, 0, 0);
 		library = val5;
-		((Control)val3).Controls.Add((Control)(object)library);
-		((Control)val3).Controls.Add((Control)(object)filter100);
-		val.Controls.Add((Control)(object)val3, 0, 1);
+		val3.Controls.Add(library);
+		val3.Controls.Add(filter100);
+		val.Controls.Add(val3, 0, 1);
 		Label val6 = new Label();
-		((Control)val6).Dock = (DockStyle)5;
+		val6.Dock = (DockStyle)5;
 		val6.TextAlign = (ContentAlignment)16;
-		((Control)val6).ForeColor = Ink.Dim;
+		val6.ForeColor = Ink.Dim;
 		val6.AutoEllipsis = true;
 		Label foot = val6;
-		val.Controls.Add((Control)(object)foot, 0, 2);
-		((Control)library).SizeChanged += delegate
+		val.Controls.Add(foot, 0, 2);
+		library.SizeChanged += delegate
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Expected O, but got Unknown
-			foreach (Control item in (ArrangedElementCollection)((Control)library).Controls)
+			foreach (Control item in (ArrangedElementCollection)library.Controls)
 			{
 				Control val7 = item;
-				val7.Width = Math.Max(200, ((Control)library).ClientSize.Width - 30);
+				val7.Width = Math.Max(200, library.ClientSize.Width - 30);
 			}
 		};
-		((Control)library).Layout += (LayoutEventHandler)delegate
+		library.Layout += delegate
 		{
-			((Control)foot).Text = ((scanWarning.Length > 0) ? scanWarning : (fighters.Items.Count - careers.Count + " created    /    " + careers.Count + ((careers.Count == 1) ? " roster career" : " roster careers") + "      •      Search by name or slot above"));
+			foot.Text = ((scanWarning.Length > 0) ? scanWarning : (fighters.Items.Count - careers.Count + " created    /    " + careers.Count + ((careers.Count == 1) ? " roster career" : " roster careers") + "      •      Search by name or slot above"));
 		};
 		scanTimer.Tick += delegate
 		{
-			if (loading || string.IsNullOrEmpty(root) || !((Control)this).Enabled || ((IEnumerable)Application.OpenForms).Cast<Form>().Any((Form w) => w.Modal))
+			if (loading || string.IsNullOrEmpty(root) || !this.Enabled || Application.OpenForms.Cast<Form>().Any((Form w) => w.Modal))
 			{
 				return;
 			}
@@ -1318,9 +1250,9 @@ public class EditorForm : Form
 				{
 					pendingScan = "";
 				}
-				else if (dirty || ((Control)save65).Enabled)
+				else if (dirty || save65.Enabled)
 				{
-					((Control)status).Text = "Saves changed. Finish edits before reloading.";
+					status.Text = "Saves changed. Finish edits before reloading.";
 				}
 				else if (text != pendingScan)
 				{
@@ -1333,36 +1265,31 @@ public class EditorForm : Form
 			}
 			catch (Exception ex)
 			{
-				((Control)status).Text = "Save scan paused until next check. " + ex.Message;
+				status.Text = "Save scan paused until next check. " + ex.Message;
 			}
 		};
-		((Component)this).Disposed += delegate
+		this.Disposed += delegate
 		{
-			((Component)(object)scanTimer).Dispose();
+			(scanTimer).Dispose();
 		};
 	}
 
 	private void Draw100()
 	{
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Expected O, but got Unknown
 		if (library == null)
 		{
 			return;
 		}
-		((Control)library).SuspendLayout();
+		library.SuspendLayout();
 		try
 		{
-			while (((ArrangedElementCollection)((Control)library).Controls).Count > 0)
+			while (library.Controls.Count > 0)
 			{
-				((Component)(object)((Control)library).Controls[0]).Dispose();
+				(library.Controls[0]).Dispose();
 			}
 			Action<string, string, string, Image, Action> action = delegate(string name, string kind, string detail, Image photo, Action open)
 			{
-				//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-				//IL_013e: Expected O, but got Unknown
-				if ((name + " " + detail).IndexOf(((Control)filter100).Text.Trim(), StringComparison.OrdinalIgnoreCase) < 0)
+				if ((name + " " + detail).IndexOf(filter100.Text.Trim(), StringComparison.OrdinalIgnoreCase) < 0)
 				{
 					if (photo != null)
 					{
@@ -1372,32 +1299,32 @@ public class EditorForm : Form
 				else
 				{
 					SmoothPanel smoothPanel = new SmoothPanel();
-					((Control)smoothPanel).Height = 99;
-					((Control)smoothPanel).Width = Math.Max(200, ((Control)library).ClientSize.Width - 30);
-					((Control)smoothPanel).BackColor = Ink.Black;
-					((Control)smoothPanel).Margin = new Padding(0, 0, 0, 9);
-					((Control)smoothPanel).Cursor = Cursors.Hand;
-					((Control)smoothPanel).AccessibleName = name;
+					smoothPanel.Height = 99;
+					smoothPanel.Width = Math.Max(200, library.ClientSize.Width - 30);
+					smoothPanel.BackColor = Ink.Black;
+					smoothPanel.Margin = new Padding(0, 0, 0, 9);
+					smoothPanel.Cursor = Cursors.Hand;
+					smoothPanel.AccessibleName = name;
 					SmoothPanel row = smoothPanel;
-					((Component)(object)row).Disposed += delegate
+					(row).Disposed += delegate
 					{
 						if (photo != null)
 						{
 							photo.Dispose();
 						}
 					};
-					((Control)row).MouseEnter += delegate
+					row.MouseEnter += delegate
 					{
-						((Control)row).BackColor = Ink.Line;
+						row.BackColor = Ink.Line;
 					};
-					((Control)row).MouseLeave += delegate
+					row.MouseLeave += delegate
 					{
-						((Control)row).BackColor = Ink.Black;
+						row.BackColor = Ink.Black;
 					};
-					((Control)row).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+					row.Paint += delegate (object sender, PaintEventArgs e)
 					{
 						Graphics graphics = e.Graphics;
-						int width = ((Control)row).Width;
+						int width = row.Width;
 						Color c = ((kind == "ROSTER CAREER") ? Ink.Gold : Ink.Red);
 						Ink.Fill(graphics, c, 0, 0, 4, 99);
 						if (photo != null)
@@ -1408,22 +1335,22 @@ public class EditorForm : Form
 						{
 							Studio.Display(graphics, name.Substring(0, 1).ToUpperInvariant(), new Rectangle(43, 24, 46, 46), Ink.Dim);
 						}
-						Ink.Type(graphics, kind, "Segoe UI", 12f, Ink.Gold, new Rectangle(115, 8, width - 305, 20), (FontStyle)1, (TextFormatFlags)0);
+						Ink.Type(graphics, kind, "Segoe UI", 12f, Ink.Gold, new Rectangle(115, 8, width - 305, 20), (FontStyle)1, 0);
 						Studio.Display(graphics, name.ToUpperInvariant(), new Rectangle(114, 30, width - 305, 32), Ink.Light);
-						Ink.Type(graphics, detail, "Segoe UI", 13f, Ink.Dim, new Rectangle(115, 66, width - 305, 24), (FontStyle)0, (TextFormatFlags)0);
-						Ink.Type(graphics, (kind == "ROSTER CAREER") ? "View ratings   ›" : "Open fighter   ›", "Segoe UI", 15f, Ink.Light, new Rectangle(width - 157, 33, 155, 34), (FontStyle)1, (TextFormatFlags)0);
+						Ink.Type(graphics, detail, "Segoe UI", 13f, Ink.Dim, new Rectangle(115, 66, width - 305, 24), 0, 0);
+						Ink.Type(graphics, (kind == "ROSTER CAREER") ? "View ratings   ›" : "Open fighter   ›", "Segoe UI", 15f, Ink.Light, new Rectangle(width - 157, 33, 155, 34), (FontStyle)1, 0);
 					};
-					((Control)row).Click += delegate
+					row.Click += delegate
 					{
 						Guard(open);
 					};
-					((Control)library).Controls.Add((Control)(object)row);
+					library.Controls.Add(row);
 				}
 			};
 			foreach (Fighter item in fighters.Items)
 			{
 				Fighter f = item;
-				action(f.Name, (f.Record != null) ? "ROSTER CAREER" : (f.Pending ? "SETUP PENDING" : (f.Career ? "CREATED CAREER" : "CREATED FIGHTER")), f.ProfileLabel + "    /    " + Account100(f.PathName), (Image)(object)Portrait.For(f), delegate
+				action(f.Name, (f.Record != null) ? "ROSTER CAREER" : (f.Pending ? "SETUP PENDING" : (f.Career ? "CREATED CAREER" : "CREATED FIGHTER")), f.ProfileLabel + "    /    " + Account100(f.PathName), Portrait.For(f), delegate
 				{
 					fighters.SelectedItem = f;
 					if (fighter == f)
@@ -1432,20 +1359,20 @@ public class EditorForm : Form
 					}
 				});
 			}
-			if (((ArrangedElementCollection)((Control)library).Controls).Count == 0)
+			if (library.Controls.Count == 0)
 			{
-				Control.ControlCollection controls = ((Control)library).Controls;
+				Control.ControlCollection controls = library.Controls;
 				Label val = new Label();
-				((Control)val).Text = ((((Control)filter100).Text.Length > 0) ? "No matching fighters." : "No profiles found. Save in Recomp or check Game folder.");
-				((Control)val).ForeColor = Ink.Light;
-				((Control)val).Width = 520;
-				((Control)val).Height = 60;
-				controls.Add((Control)(object)val);
+				val.Text = ((filter100.Text.Length > 0) ? "No matching fighters." : "No profiles found. Save in Recomp or check Game folder.");
+				val.ForeColor = Ink.Light;
+				val.Width = 520;
+				val.Height = 60;
+				controls.Add(val);
 			}
 		}
 		finally
 		{
-			((Control)library).ResumeLayout(true);
+			library.ResumeLayout(true);
 		}
 	}
 
@@ -1461,26 +1388,13 @@ public class EditorForm : Form
 
 	private void BuildPromotion()
 	{
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Expected O, but got Unknown
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020d: Expected O, but got Unknown
-		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0297: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a1: Expected O, but got Unknown
-		//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d6: Expected O, but got Unknown
-		//IL_042c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0436: Expected O, but got Unknown
 		TableLayoutPanel val = Tab("Arenas & events", "Arena library manages career venues. More venues shows Affliction, PRIDE and Pancrase for Exhibition.\nUse Launch game in Companion for 3D venues. Your regular launcher ignores the arena patch.");
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).BackColor = Ink.Page;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.BackColor = Ink.Page;
 		SmoothPanel area = smoothPanel;
 		Label val2 = new Label();
-		((Control)val2).ForeColor = Ink.Dim;
+		val2.ForeColor = Ink.Dim;
 		val2.TextAlign = (ContentAlignment)16;
 		Label note = val2;
 		string profile = "Current mods";
@@ -1489,23 +1403,23 @@ public class EditorForm : Form
 		string observed = "";
 		string logos = "";
 		Button install = Btn("Apply promotion", null);
-		((Control)install).BackColor = Ink.Line;
+		install.BackColor = Ink.Line;
 		Button restore = Btn("Restore WFA", null);
 		Button build = Btn("Install 3D arenas", null);
-		((Control)build).BackColor = Ink.Red;
+		build.BackColor = Ink.Red;
 		Button removePatch = Btn("Remove patch", null);
 		Button obj = build;
 		Button obj2 = removePatch;
-		DockStyle dock = (DockStyle)0;
-		((Control)obj2).Dock = (DockStyle)0;
-		((Control)obj).Dock = dock;
-		((Control)area).Controls.Add((Control)(object)build);
-		((Control)area).Controls.Add((Control)(object)removePatch);
+		DockStyle dock = 0;
+		obj2.Dock = 0;
+		obj.Dock = dock;
+		area.Controls.Add(build);
+		area.Controls.Add(removePatch);
 		Button view = Btn("Launch game", delegate
 		{
 			Guard(LaunchArena);
 		});
-		((Control)view).BackColor = Ink.Red;
+		view.BackColor = Ink.Red;
 		Button extra = Btn("More venues", delegate
 		{
 			Guard(delegate
@@ -1513,29 +1427,29 @@ public class EditorForm : Form
 				MoreVenues();
 			});
 		});
-		((Control)extra).Dock = (DockStyle)0;
-		((Control)area).Controls.Add((Control)(object)extra);
+		extra.Dock = 0;
+		area.Controls.Add(extra);
 		Button val3 = Btn("Arena library", null);
 		Button verify = Btn("Verify files", null);
 		Button preview = Btn("Fight card", null);
 		TableLayoutPanel val4 = new TableLayoutPanel();
-		((Control)val4).Dock = (DockStyle)5;
+		val4.Dock = (DockStyle)5;
 		val4.ColumnCount = 6;
 		val4.RowCount = 1;
-		((Control)val4).Padding = new Padding(0, 5, 0, 5);
+		val4.Padding = new Padding(0, 5, 0, 5);
 		TableLayoutPanel val5 = val4;
-		Button[] array = (Button[])(object)new Button[6] { val3, preview, install, verify, view, restore };
+		Button[] array = new Button[6] { val3, preview, install, verify, view, restore };
 		foreach (Button val6 in array)
 		{
 			val5.ColumnStyles.Add(new ColumnStyle((SizeType)2, 16.666666f));
-			((Control.ControlCollection)val5.Controls).Add((Control)(object)val6);
+			val5.Controls.Add(val6);
 		}
-		val.Controls.Add((Control)(object)val5, 0, 2);
-		val.Controls.Add((Control)(object)area, 0, 1);
-		((Control)area).Controls.Add((Control)(object)note);
+		val.Controls.Add(val5, 0, 2);
+		val.Controls.Add(area, 0, 1);
+		area.Controls.Add(note);
 		List<Button> cards = new List<Button>();
-		Bitmap[] badges = (Bitmap[])(object)new Bitmap[3];
-		Bitmap[] photos = (Bitmap[])(object)new Bitmap[3];
+		Bitmap[] badges = new Bitmap[3];
+		Bitmap[] photos = new Bitmap[3];
 		string[] errors = new string[3];
 		string[] names = new string[3] { "WFA", "Strikeforce", "WEC" };
 		Action clear = delegate
@@ -1544,102 +1458,102 @@ public class EditorForm : Form
 			{
 				if (badges[num4] != null)
 				{
-					((Image)badges[num4]).Dispose();
+					badges[num4].Dispose();
 				}
 				if (photos[num4] != null)
 				{
-					((Image)photos[num4]).Dispose();
+					photos[num4].Dispose();
 				}
 				badges[num4] = (photos[num4] = null);
 			}
 		};
-		((Component)(object)area).Disposed += delegate
+		(area).Disposed += delegate
 		{
 			clear();
 		};
 		Action selection = delegate
 		{
 			bool flag = File.Exists(Path.Combine(root ?? "", "CareerCompanion", "Native", "ufc3.exe"));
-			((Control)build).Enabled = !flag;
-			((Control)removePatch).Enabled = flag;
-			((Control)view).Enabled = (flag || current == "WFA") && current == pick;
+			build.Enabled = !flag;
+			removePatch.Enabled = flag;
+			view.Enabled = (flag || current == "WFA") && current == pick;
 			int num3 = Array.IndexOf(names, pick);
-			((Control)preview).Enabled = badges[num3] != null;
-			((Control)install).Enabled = profile == "Current mods" && flag && num3 > 0 && badges[num3] != null && current != "Legacy" && current != "Unknown";
-			((Control)restore).Enabled = profile != "Current mods" || (current != "WFA" && current != "Unknown");
-			((Control)verify).Enabled = current != "Legacy" && current != "Unknown";
-			((Control)restore).Text = ((profile == "Current mods") ? "Restore WFA" : "Current mods");
-			((Control)install).Text = ((profile != "Current mods") ? "Standalone" : ((current == pick && num3 > 0) ? "Repair graphics" : "Apply promotion"));
+			preview.Enabled = badges[num3] != null;
+			install.Enabled = profile == "Current mods" && flag && num3 > 0 && badges[num3] != null && current != "Legacy" && current != "Unknown";
+			restore.Enabled = profile != "Current mods" || (current != "WFA" && current != "Unknown");
+			verify.Enabled = current != "Legacy" && current != "Unknown";
+			restore.Text = ((profile == "Current mods") ? "Restore WFA" : "Current mods");
+			install.Text = ((profile != "Current mods") ? "Standalone" : ((current == pick && num3 > 0) ? "Repair graphics" : "Apply promotion"));
 			foreach (Button item in cards)
 			{
-				((Control)item).Invalidate();
+				item.Invalidate();
 			}
-			((Control)note).Text = ((profile != "Current mods") ? ("STANDALONE    /    " + profile + "\nShared saves. Other mods are skipped.\n" + observed) : (((fighter == null) ? "No fighter" : fighter.Name) + "    /    Text   " + current + "    •    Graphics   " + logos + "\n" + ((current == "Legacy") ? "Legacy files detected. Restore WFA first." : (errors[num3] ?? (pick + "   /   " + ((num3 == 0) ? "Original presentation" : ("Venue " + League.ID(pick) + " files found"))))) + "\n" + (flag ? ("Arena build found    /    " + observed) : "Standard Recomp    /    Select Install 3D arenas to enable venue changes")));
+			note.Text = ((profile != "Current mods") ? ("STANDALONE    /    " + profile + "\nShared saves. Other mods are skipped.\n" + observed) : (((fighter == null) ? "No fighter" : fighter.Name) + "    /    Text   " + current + "    •    Graphics   " + logos + "\n" + ((current == "Legacy") ? "Legacy files detected. Restore WFA first." : (errors[num3] ?? (pick + "   /   " + ((num3 == 0) ? "Original presentation" : ("Venue " + League.ID(pick) + " files found"))))) + "\n" + (flag ? ("Arena build found    /    " + observed) : "Standard Recomp    /    Select Install 3D arenas to enable venue changes")));
 		};
 		for (int l = 0; l < 3; l++)
 		{
 			int i = l;
 			string j = names[i];
 			Button val7 = new Button();
-			((ButtonBase)val7).FlatStyle = (FlatStyle)0;
-			((Control)val7).BackColor = Ink.Card;
-			((Control)val7).AccessibleName = j;
-			((Control)val7).Cursor = Cursors.Hand;
+			val7.FlatStyle = 0;
+			val7.BackColor = Ink.Card;
+			val7.AccessibleName = j;
+			val7.Cursor = Cursors.Hand;
 			Button btn = val7;
-			((ButtonBase)btn).FlatAppearance.BorderSize = 0;
-			((Control)btn).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+			btn.FlatAppearance.BorderSize = 0;
+			btn.Paint += delegate (object sender, PaintEventArgs e)
 			{
 				Graphics graphics2 = e.Graphics;
-				int width2 = ((Control)btn).Width;
-				int height2 = ((Control)btn).Height;
+				int width2 = btn.Width;
+				int height2 = btn.Height;
 				if (width2 >= 20 && height2 >= 20)
 				{
 					if (photos[i] != null)
 					{
-						graphics2.DrawImage((Image)(object)photos[i], ((Control)btn).ClientRectangle);
+						graphics2.DrawImage(photos[i], btn.ClientRectangle);
 					}
 					else
 					{
-						Studio.Backdrop(graphics2, ((Control)btn).ClientRectangle);
+						Studio.Backdrop(graphics2, btn.ClientRectangle);
 					}
-					Studio.Fade(graphics2, ((Control)btn).ClientRectangle, Color.FromArgb(100, Ink.Black), Color.FromArgb(250, Ink.Black), 90f);
+					Studio.Fade(graphics2, btn.ClientRectangle, Color.FromArgb(100, Ink.Black), Color.FromArgb(250, Ink.Black), 90f);
 					if (badges[i] != null)
 					{
-						graphics2.TranslateTransform(16f, 7f + (float)(height2 - 60) * 0.14f);
-						League.Mark(graphics2, badges[i], width2 - 32, (int)((double)(height2 - 60) * 0.72));
+						graphics2.TranslateTransform(16f, 7f + (height2 - 60) * 0.14f);
+						League.Mark(graphics2, badges[i], width2 - 32, (int)((height2 - 60) * 0.72));
 						graphics2.ResetTransform();
 					}
 					Ink.Fill(graphics2, (pick == j) ? Ink.Red : Ink.Line, 0, height2 - 4, width2, 4);
-					Ink.Type(graphics2, j.ToUpperInvariant() + ((pick == j) ? "     /    SELECTED" : ""), "Segoe UI", 13f, (pick == j) ? Ink.Gold : Ink.Light, new Rectangle(12, height2 - 43, width2 - 22, 34), (FontStyle)1, (TextFormatFlags)0);
-					if (((Control)btn).Focused)
+					Ink.Type(graphics2, j.ToUpperInvariant() + ((pick == j) ? "     /    SELECTED" : ""), "Segoe UI", 13f, (pick == j) ? Ink.Gold : Ink.Light, new Rectangle(12, height2 - 43, width2 - 22, 34), (FontStyle)1, 0);
+					if (btn.Focused)
 					{
 						ControlPaint.DrawFocusRectangle(graphics2, new Rectangle(3, 3, width2 - 6, height2 - 6), Color.White, Ink.Black);
 					}
 				}
 			};
-			((Control)btn).Click += delegate
+			btn.Click += delegate
 			{
 				pick = j;
 				selection();
 			};
 			cards.Add(btn);
-			((Control)area).Controls.Add((Control)(object)btn);
+			area.Controls.Add(btn);
 		}
 		Action layout = delegate
 		{
-			int width = ((Control)area).Width;
-			int height = ((Control)area).Height;
+			int width = area.Width;
+			int height = area.Height;
 			int num = Math.Max(90, height - 103);
 			for (int num2 = 0; num2 < 3; num2++)
 			{
-				((Control)cards[num2]).SetBounds(num2 * (width + 12) / 3, 8, Math.Max(1, (width - 24) / 3), num);
+				cards[num2].SetBounds(num2 * (width + 12) / 3, 8, Math.Max(1, (width - 24) / 3), num);
 			}
-			((Control)note).SetBounds(0, num + 10, Math.Max(1, width - 327), 91);
-			((Control)extra).SetBounds(width - 315, num + 16, 130, 36);
-			((Control)build).SetBounds(width - 176, num + 16, 176, 36);
-			((Control)removePatch).SetBounds(width - 176, num + 58, 176, 36);
+			note.SetBounds(0, num + 10, Math.Max(1, width - 327), 91);
+			extra.SetBounds(width - 315, num + 16, 130, 36);
+			build.SetBounds(width - 176, num + 16, 176, 36);
+			removePatch.SetBounds(width - 176, num + 58, 176, 36);
 		};
-		((Control)area).Resize += delegate
+		area.Resize += delegate
 		{
 			layout();
 		};
@@ -1698,29 +1612,24 @@ public class EditorForm : Form
 			catch (Exception ex2)
 			{
 				selection();
-				((Control)note).Text = ex2.Message;
+				note.Text = ex2.Message;
 			}
 		};
 		refreshArenaPage = refresh;
-		((Control)area).VisibleChanged += delegate
+		area.VisibleChanged += delegate
 		{
-			if (((Control)area).Visible)
+			if (area.Visible)
 			{
 				refresh();
 			}
 		};
-		((Control)preview).Click += delegate
+		preview.Click += delegate
 		{
 			Guard(delegate
 			{
-				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-				//IL_000d: Expected O, but got Unknown
-				//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00e3: Expected O, but got Unknown
-				//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
 				Form val8 = new Form();
-				((Control)val8).Text = pick + "   /   WFA event preview";
-				((Control)val8).BackColor = Ink.Black;
+				val8.Text = pick + "   /   WFA event preview";
+				val8.BackColor = Ink.Black;
 				val8.ClientSize = new Size(700, 386);
 				val8.FormBorderStyle = (FormBorderStyle)3;
 				val8.MaximizeBox = false;
@@ -1732,46 +1641,41 @@ public class EditorForm : Form
 					try
 					{
 						int m = Array.IndexOf(names, pick);
-						((Control)f).Paint += (PaintEventHandler)delegate(object o, PaintEventArgs e)
+						f.Paint += delegate (object o, PaintEventArgs e)
 						{
-							//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-							//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-							//IL_025f: Unknown result type (might be due to invalid IL or missing references)
-							//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-							//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
 							Graphics graphics = e.Graphics;
-							Studio.Backdrop(graphics, ((Control)f).ClientRectangle);
-							Studio.Fade(graphics, ((Control)f).ClientRectangle, Color.FromArgb(140, 105, 3, 24), Color.FromArgb(165, 11, 31, 69), 0f);
+							Studio.Backdrop(graphics, f.ClientRectangle);
+							Studio.Fade(graphics, f.ClientRectangle, Color.FromArgb(140, 105, 3, 24), Color.FromArgb(165, 11, 31, 69), 0f);
 							if (face07 != null)
 							{
-								Ink.Photo(graphics, (Image)(object)face07, 4, 41, 275, 0.95f);
+								Ink.Photo(graphics, face07, 4, 41, 275, 0.95f);
 							}
 							if (guest != null)
 							{
-								Ink.Photo(graphics, (Image)(object)guest, 421, 41, 275, 0.95f);
+								Ink.Photo(graphics, guest, 421, 41, 275, 0.95f);
 							}
 							Studio.Fade(graphics, new Rectangle(0, 180, 700, 158), Color.Transparent, Ink.Black, 90f);
 							Ink.Fill(graphics, Ink.Black, 0, 0, 700, 36);
 							Ink.Fill(graphics, Ink.Red, 0, 0, 700, 3);
-							Ink.Type(graphics, "PROMOTION PREVIEW     /     " + pick.ToUpperInvariant(), "Segoe UI", 13f, Ink.Light, new Rectangle(18, 4, 680, 30), (FontStyle)1, (TextFormatFlags)0);
+							Ink.Type(graphics, "PROMOTION PREVIEW     /     " + pick.ToUpperInvariant(), "Segoe UI", 13f, Ink.Light, new Rectangle(18, 4, 680, 30), (FontStyle)1, 0);
 							GraphicsState val9 = graphics.Save();
 							graphics.TranslateTransform(246f, 61f);
 							League.Mark(graphics, badges[m], 208, 141);
 							graphics.Restore(val9);
 							Ink.Fill(graphics, Ink.Red, 0, 288, 700, 3);
 							TextFormatFlags align = (TextFormatFlags)32769;
-							Ink.Type(graphics, (fighter == null) ? "UNSELECTED" : fighter.Name.ToUpperInvariant(), "Impact", 24f, Color.White, new Rectangle(5, 293, 312, 48), (FontStyle)0, align);
-							Ink.Type(graphics, (booking == null) ? "TBA" : booking.name.ToUpperInvariant(), "Impact", 24f, Color.White, new Rectangle(383, 293, 312, 48), (FontStyle)0, align);
-							Ink.Type(graphics, "VS", "Impact", 27f, Ink.Gold, new Rectangle(318, 293, 64, 48), (FontStyle)0, align);
+							Ink.Type(graphics, (fighter == null) ? "UNSELECTED" : fighter.Name.ToUpperInvariant(), "Impact", 24f, Color.White, new Rectangle(5, 293, 312, 48), 0, align);
+							Ink.Type(graphics, (booking == null) ? "TBA" : booking.name.ToUpperInvariant(), "Impact", 24f, Color.White, new Rectangle(383, 293, 312, 48), 0, align);
+							Ink.Type(graphics, "VS", "Impact", 27f, Ink.Gold, new Rectangle(318, 293, 64, 48), 0, align);
 							Ink.Type(graphics, (booking == null) ? "NO CONFIRMED OPPONENT" : "PREVIEW ONLY    /    EVENT ORGANISATION UNCONFIRMED", "Segoe UI", 12f, Ink.Dim, new Rectangle(10, 345, 680, 30), (FontStyle)1, align);
 						};
-						f.ShowDialog((IWin32Window)(object)this);
+						f.ShowDialog(this);
 					}
 					finally
 					{
 						if (guest != null)
 						{
-							((IDisposable)guest).Dispose();
+							guest.Dispose();
 						}
 					}
 				}
@@ -1784,7 +1688,7 @@ public class EditorForm : Form
 				}
 			});
 		};
-		((Control)val3).Click += delegate
+		val3.Click += delegate
 		{
 			Guard(delegate
 			{
@@ -1792,7 +1696,7 @@ public class EditorForm : Form
 				refresh();
 			});
 		};
-		((Control)verify).Click += delegate
+		verify.Click += delegate
 		{
 			Guard(delegate
 			{
@@ -1801,14 +1705,14 @@ public class EditorForm : Form
 				{
 					Standalone.Verify(root, profile);
 					ArenaGame();
-					((Control)status).Text = profile + " standalone files verified.";
+					status.Text = profile + " standalone files verified.";
 				}
 				else
 				{
 					League.Install(root, current, check: true, verify: true);
 					logos = ((current == "WFA") ? "Original selection" : "25 regions verified");
 					selection();
-					((Control)status).Text = "Offline check complete. Arena rendering needs an in-game check.";
+					status.Text = "Offline check complete. Arena rendering needs an in-game check.";
 				}
 			});
 		};
@@ -1816,13 +1720,11 @@ public class EditorForm : Form
 		{
 			Guard(delegate
 			{
-				//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00e2: Invalid comparison between Unknown and I4
 				if (profile != "Current mods")
 				{
 					Standalone.Select(root, "Current mods");
 					refresh();
-					((Control)status).Text = "Using current mods.";
+					status.Text = "Using current mods.";
 				}
 				else
 				{
@@ -1831,18 +1733,18 @@ public class EditorForm : Form
 					{
 						ArenaGame();
 					}
-					if ((int)MessageBox.Show((IWin32Window)(object)this, (text == "WFA") ? "Restore the matching original WFA files and remove the venue request?" : ("Apply " + text + " to all WFA careers and shared screens? This edits six English tables, 25 graphics and the mat. The original game ignores the arena request. Close Recomp first."), "Shared promotion changes", (MessageBoxButtons)4, (MessageBoxIcon)32, (MessageBoxDefaultButton)256) == 6)
+					if ((int)MessageBox.Show(this, (text == "WFA") ? "Restore the matching original WFA files and remove the venue request?" : ("Apply " + text + " to all WFA careers and shared screens? This edits six English tables, 25 graphics and the mat. The original game ignores the arena request. Close Recomp first."), "Shared promotion changes", (MessageBoxButtons)4, (MessageBoxIcon)32, (MessageBoxDefaultButton)256) == 6)
 					{
 						string text2 = League.Install(root, text);
 						refresh();
 						logos = ((text == "WFA") ? "Restored" : "Written");
 						selection();
-						((Control)status).Text = ((text2 == null) ? "Already up to date." : (text + " applied. Use Launch game. Backup   /   " + Path.GetFileName(text2)));
+						status.Text = ((text2 == null) ? "Already up to date." : (text + " applied. Use Launch game. Backup   /   " + Path.GetFileName(text2)));
 					}
 				}
 			});
 		};
-		((Control)build).Click += delegate
+		build.Click += delegate
 		{
 			Guard(delegate
 			{
@@ -1850,9 +1752,9 @@ public class EditorForm : Form
 				refresh();
 			});
 		};
-		((Control)install).Click += eventHandler;
-		((Control)restore).Click += eventHandler;
-		((Control)removePatch).Click += delegate
+		install.Click += eventHandler;
+		restore.Click += eventHandler;
+		removePatch.Click += delegate
 		{
 			Guard(delegate
 			{
@@ -1909,28 +1811,6 @@ public class EditorForm : Form
 
 	private void SkinStudio()
 	{
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Expected O, but got Unknown
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Expected O, but got Unknown
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Expected O, but got Unknown
-		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Expected O, but got Unknown
-		//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02be: Expected O, but got Unknown
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ee: Expected O, but got Unknown
-		//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Expected O, but got Unknown
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033e: Expected O, but got Unknown
-		//IL_035c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0363: Expected O, but got Unknown
-		//IL_0538: Unknown result type (might be due to invalid IL or missing references)
-		//IL_053f: Expected O, but got Unknown
-		//IL_0580: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0586: Invalid comparison between Unknown and I4
 		Fighter target = fighter;
 		string game = root;
 		string path = Path.Combine(Path.GetDirectoryName(target.PathName), "CAFTEX.DAT");
@@ -1941,13 +1821,13 @@ public class EditorForm : Form
 		Binary.Require(list2.Count > 0, "No compatible roster skins found.");
 		PaintEventHandler val = null;
 		Form val2 = new Form();
-		((Control)val2).Text = "Gear   /   Replace skin   /   Experimental";
-		val2.Icon = ((Form)this).Icon;
-		((Control)val2).Font = ((Control)this).Font;
-		((Control)val2).BackColor = Ink.Page;
-		((Control)val2).ForeColor = Ink.Light;
+		val2.Text = "Gear   /   Replace skin   /   Experimental";
+		val2.Icon = this.Icon;
+		val2.Font = this.Font;
+		val2.BackColor = Ink.Page;
+		val2.ForeColor = Ink.Light;
 		val2.StartPosition = (FormStartPosition)4;
-		((Control)val2).MinimumSize = new Size(925, 640);
+		val2.MinimumSize = new Size(925, 640);
 		val2.Size = new Size(1080, 755);
 		Form dlg = val2;
 		try
@@ -1958,74 +1838,74 @@ public class EditorForm : Form
 				Studio.Dark(dlg);
 				PictureBox val4 = new PictureBox();
 				val4.SizeMode = (PictureBoxSizeMode)4;
-				val4.Image = (Image)(object)val3;
-				((Control)val4).BackColor = Ink.Black;
+				val4.Image = val3;
+				val4.BackColor = Ink.Black;
 				PictureBox first = val4;
 				PictureBox val5 = new PictureBox();
 				val5.SizeMode = (PictureBoxSizeMode)4;
-				((Control)val5).BackColor = Ink.Black;
+				val5.BackColor = Ink.Black;
 				PictureBox after = val5;
 				ComboBox val6 = new ComboBox();
 				val6.DropDownStyle = (ComboBoxStyle)2;
-				val6.FlatStyle = (FlatStyle)0;
-				((Control)val6).BackColor = Ink.Line;
-				((Control)val6).ForeColor = Ink.Light;
-				((Control)val6).AccessibleName = "Roster skin";
+				val6.FlatStyle = 0;
+				val6.BackColor = Ink.Line;
+				val6.ForeColor = Ink.Light;
+				val6.AccessibleName = "Roster skin";
 				val6.MaxDropDownItems = 18;
 				ComboBox list = val6;
 				byte[] prior = SkinHistory(game, path, save);
-				list.Items.Add((object)"Current saved artwork");
+				list.Items.Add("Current saved artwork");
 				if (prior != null)
 				{
-					list.Items.Add((object)"Before roster skin edits   /   Backup");
+					list.Items.Add("Before roster skin edits   /   Backup");
 				}
-				list.Items.AddRange((object[])list2.ToArray());
+				list.Items.AddRange(list2.ToArray());
 				Button disk = Btn("Save to fighter", null);
-				((Control)disk).BackColor = Ink.Red;
-				((Control)disk).Dock = (DockStyle)0;
+				disk.BackColor = Ink.Red;
+				disk.Dock = 0;
 				RadioButton val7 = new RadioButton();
-				((Control)val7).Text = "Sleeve ink";
+				val7.Text = "Sleeve ink";
 				val7.Checked = true;
-				((Control)val7).ForeColor = Ink.Gold;
+				val7.ForeColor = Ink.Gold;
 				RadioButton sleeves = val7;
 				RadioButton val8 = new RadioButton();
-				((Control)val8).Text = "Body ink";
-				((Control)val8).ForeColor = Ink.Gold;
+				val8.Text = "Body ink";
+				val8.ForeColor = Ink.Gold;
 				RadioButton full = val8;
 				RadioButton val9 = new RadioButton();
-				((Control)val9).Text = "Full texture";
-				((Control)val9).ForeColor = Ink.Gold;
+				val9.Text = "Full texture";
+				val9.ForeColor = Ink.Gold;
 				RadioButton raw = val9;
 				Label val10 = new Label();
-				((Control)val10).ForeColor = Ink.Dim;
+				val10.ForeColor = Ink.Dim;
 				val10.TextAlign = (ContentAlignment)16;
 				Label info = val10;
 				Label val11 = new Label();
-				((Control)val11).ForeColor = Ink.Gold;
+				val11.ForeColor = Ink.Gold;
 				val11.TextAlign = (ContentAlignment)16;
 				Label note = val11;
 				Button previewBtn = Btn("Preview on fighter", null);
-				((Control)previewBtn).Dock = (DockStyle)0;
-				((Control)dlg).Controls.AddRange((Control[])(object)new Control[10]
+				previewBtn.Dock = 0;
+				dlg.Controls.AddRange(new Control[10]
 				{
-					(Control)first,
-					(Control)after,
-					(Control)list,
-					(Control)sleeves,
-					(Control)full,
-					(Control)raw,
-					(Control)info,
-					(Control)note,
-					(Control)previewBtn,
-					(Control)disk
+					first,
+					after,
+					list,
+					sleeves,
+					full,
+					raw,
+					info,
+					note,
+					previewBtn,
+					disk
 				});
 				byte[] staged = null;
 				Action invalidate = delegate
 				{
 					staged = null;
-					((Control)disk).Enabled = false;
-					((Control)info).Text = "Offline   /   Only " + target.Name + ". " + (raw.Checked ? "Replaces the entire face and body texture. Layouts may differ." : "Transfers dark artwork with soft edges. Preserves the face. Inspect shadows and seams.") + " Customize can regenerate saved textures.";
-					((Control)note).Text = "Select a source and preview before saving.";
+					disk.Enabled = false;
+					info.Text = "Offline   /   Only " + target.Name + ". " + (raw.Checked ? "Replaces the entire face and body texture. Layouts may differ." : "Transfers dark artwork with soft edges. Preserves the face. Inspect shadows and seams.") + " Customize can regenerate saved textures.";
+					note.Text = "Select a source and preview before saving.";
 					if (after.Image != null)
 					{
 						after.Image.Dispose();
@@ -2033,21 +1913,21 @@ public class EditorForm : Form
 					}
 					try
 					{
-						if (((ListControl)list).SelectedIndex >= 0)
+						if (list.SelectedIndex >= 0)
 						{
-							after.Image = (Image)(object)Art.Decode((((ListControl)list).SelectedIndex == 0) ? Binary.Slice(save, 64, 5570688) : ((list.SelectedItem is Shorts) ? ((Shorts)list.SelectedItem).Skin() : prior), skin: true);
+							after.Image = Art.Decode((list.SelectedIndex == 0) ? Binary.Slice(save, 64, 5570688) : ((list.SelectedItem is Shorts) ? ((Shorts)list.SelectedItem).Skin() : prior), skin: true);
 						}
 					}
 					catch (Exception ex3)
 					{
-						((Control)note).Text = ex3.Message;
+						note.Text = ex3.Message;
 					}
 				};
 				list.SelectedIndexChanged += delegate
 				{
 					invalidate();
 				};
-				RadioButton[] array = (RadioButton[])(object)new RadioButton[3] { sleeves, full, raw };
+				RadioButton[] array = new RadioButton[3] { sleeves, full, raw };
 				foreach (RadioButton r in array)
 				{
 					r.CheckedChanged += delegate
@@ -2058,50 +1938,45 @@ public class EditorForm : Form
 						}
 					};
 				}
-				((Control)previewBtn).Click += delegate
+				previewBtn.Click += delegate
 				{
-					//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-					//IL_007d: Expected O, but got Unknown
 					try
 					{
 						invalidate();
-						Binary.Require(after.Image != null && ((ListControl)list).SelectedIndex > 0, "Choose a different source first.");
-						((Control)dlg).UseWaitCursor = true;
+						Binary.Require(after.Image != null && list.SelectedIndex > 0, "Choose a different source first.");
+						dlg.UseWaitCursor = true;
 						staged = (raw.Checked ? Shorts.ReplaceSkin(save, (list.SelectedItem is Shorts) ? ((Shorts)list.SelectedItem).Skin() : prior) : TattooInk.Body(save, (Bitmap)after.Image, sleeves.Checked));
 						Bitmap val12 = Art.Decode(Binary.Slice(staged, 64, 5570688), skin: true);
 						after.Image.Dispose();
-						after.Image = (Image)(object)val12;
-						((Control)disk).Enabled = val12 != null && !Binary.Same(save, staged);
-						((Control)note).Text = (((Control)disk).Enabled ? "Preview ready. Check the artwork on the right." : "No changes detected.");
+						after.Image = val12;
+						disk.Enabled = val12 != null && !Binary.Same(save, staged);
+						note.Text = (disk.Enabled ? "Preview ready. Check the artwork on the right." : "No changes detected.");
 					}
 					catch (Exception ex2)
 					{
-						((Control)note).Text = ex2.Message;
+						note.Text = ex2.Message;
 					}
 					finally
 					{
-						((Control)dlg).UseWaitCursor = false;
+						dlg.UseWaitCursor = false;
 					}
 				};
-				((Control)disk).Click += delegate
+				disk.Click += delegate
 				{
-					//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-					//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-					//IL_00c0: Invalid comparison between Unknown and I4
 					try
 					{
 						Transactions.GameClosed();
 						Binary.Require(staged != null && fighter == target && root == game && Binary.Same(File.ReadAllBytes(target.PathName), target.Caf), "Fighter changed. Reload saves.");
-						if ((int)MessageBox.Show((IWin32Window)(object)dlg, "Save the preview to " + target.Name + " only? This replaces the saved artwork. A backup is created first.", "Save offline", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+						if ((int)MessageBox.Show(dlg, "Save the preview to " + target.Name + " only? This replaces the saved artwork. A backup is created first.", "Save offline", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 						{
 							string text = Transactions.Apply(game, new Dictionary<string, byte[]> { { path, save } }, new Dictionary<string, byte[]> { { path, staged } }, checkGame: true, "Skin from " + list.SelectedItem, target.Name);
-							((Control)status).Text = ((text == null) ? "No changes." : ("Saved to " + target.Name + ". In-game appearance remains unverified."));
+							status.Text = ((text == null) ? "No changes." : ("Saved to " + target.Name + ". In-game appearance remains unverified."));
 							dlg.DialogResult = (DialogResult)1;
 						}
 					}
 					catch (Exception ex)
 					{
-						MessageBox.Show((IWin32Window)(object)dlg, ex.Message, "Save skin");
+						MessageBox.Show(dlg, ex.Message, "Save skin");
 					}
 				};
 				Action layout = delegate
@@ -2109,38 +1984,38 @@ public class EditorForm : Form
 					int width = dlg.ClientSize.Width;
 					int height = dlg.ClientSize.Height;
 					int num2 = width / 2;
-					((Control)sleeves).SetBounds(20, 49, 115, 35);
-					((Control)full).SetBounds(142, 49, 130, 35);
-					((Control)list).SetBounds(num2 + 10, 53, num2 - 30, 30);
-					((Control)first).SetBounds(20, 92, num2 - 30, height - 218);
-					((Control)after).SetBounds(num2 + 10, 92, num2 - 30, height - 218);
-					((Control)info).SetBounds(20, height - 122, width - 40, 54);
-					((Control)note).SetBounds(20, height - 63, width - 380, 54);
-					((Control)raw).SetBounds(274, 49, 140, 35);
-					((Control)previewBtn).SetBounds(width - 350, height - 56, 178, 38);
-					((Control)disk).SetBounds(width - 164, height - 56, 144, 38);
-					((Control)dlg).Invalidate();
+					sleeves.SetBounds(20, 49, 115, 35);
+					full.SetBounds(142, 49, 130, 35);
+					list.SetBounds(num2 + 10, 53, num2 - 30, 30);
+					first.SetBounds(20, 92, num2 - 30, height - 218);
+					after.SetBounds(num2 + 10, 92, num2 - 30, height - 218);
+					info.SetBounds(20, height - 122, width - 40, 54);
+					note.SetBounds(20, height - 63, width - 380, 54);
+					raw.SetBounds(274, 49, 140, 35);
+					previewBtn.SetBounds(width - 350, height - 56, 178, 38);
+					disk.SetBounds(width - 164, height - 56, 144, 38);
+					dlg.Invalidate();
 				};
 				Form obj = dlg;
 				if (val == null)
 				{
-					val = (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+					val = delegate (object sender, PaintEventArgs e)
 					{
 						int num = dlg.ClientSize.Width / 2;
 						Studio.Display(e.Graphics, "SAVED SKIN   /   " + target.Name.ToUpperInvariant(), new Rectangle(20, 14, num - 32, 26), Ink.Light);
 						Studio.Display(e.Graphics, "SOURCE   /   PREVIEW", new Rectangle(num + 10, 14, num - 32, 26), Ink.Light);
 					};
 				}
-				((Control)obj).Paint += val;
-				((Control)dlg).Resize += delegate
+				obj.Paint += val;
+				dlg.Resize += delegate
 				{
 					layout();
 				};
 				layout();
 				try
 				{
-					((ListControl)list).SelectedIndex = 0;
-					if ((int)dlg.ShowDialog((IWin32Window)(object)this) == 1)
+					list.SelectedIndex = 0;
+					if ((int)dlg.ShowDialog(this) == 1)
 					{
 						ResetGear();
 					}
@@ -2169,20 +2044,6 @@ public class EditorForm : Form
 
 	private void TattooStudio()
 	{
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Expected O, but got Unknown
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c2: Expected O, but got Unknown
-		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021f: Expected O, but got Unknown
-		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0280: Expected O, but got Unknown
-		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Expected O, but got Unknown
-		//IL_0521: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0528: Expected O, but got Unknown
-		//IL_0596: Unknown result type (might be due to invalid IL or missing references)
-		//IL_059c: Invalid comparison between Unknown and I4
 		Fighter target = fighter;
 		string game = root;
 		string path = Path.Combine(Path.GetDirectoryName(target.PathName), "CAFTEX.DAT");
@@ -2193,13 +2054,13 @@ public class EditorForm : Form
 		Binary.Require(list.Count > 0, "No compatible uncompressed roster skins in this installation.");
 		PaintEventHandler val = null;
 		Form val2 = new Form();
-		((Control)val2).Text = "Gear   /   Tattoo transfer   /   Experimental";
-		val2.Icon = ((Form)this).Icon;
-		((Control)val2).Font = ((Control)this).Font;
-		((Control)val2).BackColor = Ink.Page;
-		((Control)val2).ForeColor = Ink.Light;
+		val2.Text = "Gear   /   Tattoo transfer   /   Experimental";
+		val2.Icon = this.Icon;
+		val2.Font = this.Font;
+		val2.BackColor = Ink.Page;
+		val2.ForeColor = Ink.Light;
 		val2.StartPosition = (FormStartPosition)4;
-		((Control)val2).MinimumSize = new Size(930, 635);
+		val2.MinimumSize = new Size(930, 635);
 		val2.Size = new Size(1110, 765);
 		Form dlg = val2;
 		try
@@ -2215,85 +2076,85 @@ public class EditorForm : Form
 				};
 				ComboBox val3 = new ComboBox();
 				val3.DropDownStyle = (ComboBoxStyle)2;
-				val3.FlatStyle = (FlatStyle)0;
-				((Control)val3).BackColor = Ink.Line;
-				((Control)val3).ForeColor = Ink.Light;
-				((Control)val3).AccessibleName = "Roster skin";
+				val3.FlatStyle = 0;
+				val3.BackColor = Ink.Line;
+				val3.ForeColor = Ink.Light;
+				val3.AccessibleName = "Roster skin";
 				val3.MaxDropDownItems = 18;
 				ComboBox choice = val3;
-				choice.Items.AddRange((object[])list.ToArray());
+				choice.Items.AddRange(list.ToArray());
 				NumericUpDown val4 = new NumericUpDown();
 				val4.Minimum = 20m;
 				val4.Maximum = 160m;
 				val4.Value = 85m;
-				((Control)val4).BackColor = Ink.Line;
-				((Control)val4).ForeColor = Ink.Light;
-				((Control)val4).AccessibleName = "Darkness threshold";
+				val4.BackColor = Ink.Line;
+				val4.ForeColor = Ink.Light;
+				val4.AccessibleName = "Darkness threshold";
 				NumericUpDown threshold = val4;
 				NumericUpDown val5 = new NumericUpDown();
 				val5.Minimum = 1m;
 				val5.Maximum = 100m;
 				val5.Value = 88m;
-				((Control)val5).BackColor = Ink.Line;
-				((Control)val5).ForeColor = Ink.Light;
-				((Control)val5).AccessibleName = "Ink strength";
+				val5.BackColor = Ink.Line;
+				val5.ForeColor = Ink.Light;
+				val5.AccessibleName = "Ink strength";
 				NumericUpDown strength = val5;
 				Button preview = Btn("Preview tattoo", null);
 				Button commit = Btn("Save with backup", null);
 				Button clear = Btn("Clear selection", null);
-				Button[] array = (Button[])(object)new Button[3] { preview, commit, clear };
+				Button[] array = new Button[3] { preview, commit, clear };
 				foreach (Button val6 in array)
 				{
-					((Control)val6).Dock = (DockStyle)0;
+					val6.Dock = 0;
 				}
-				((Control)commit).BackColor = Ink.Red;
-				((Control)commit).Enabled = false;
+				commit.BackColor = Ink.Red;
+				commit.Enabled = false;
 				Label val7 = new Label();
-				((Control)val7).ForeColor = Ink.Gold;
+				val7.ForeColor = Ink.Gold;
 				val7.TextAlign = (ContentAlignment)16;
 				Label text = val7;
-				((Control)dlg).Controls.AddRange((Control[])(object)new Control[9]
+				dlg.Controls.AddRange(new Control[9]
 				{
 					left,
 					right,
-					(Control)choice,
-					(Control)threshold,
-					(Control)strength,
-					(Control)preview,
-					(Control)commit,
-					(Control)clear,
-					(Control)text
+					choice,
+					threshold,
+					strength,
+					preview,
+					commit,
+					clear,
+					text
 				});
 				byte[] staged = null;
 				Bitmap result = null;
 				Action invalidate = delegate
 				{
 					staged = null;
-					((Control)commit).Enabled = false;
+					commit.Enabled = false;
 					right.Skin = baseline;
 					if (result != null)
 					{
-						((Image)result).Dispose();
+						result.Dispose();
 						result = null;
 					}
-					((Control)right).Invalidate();
-					((Control)preview).Enabled = left.Skin != null && left.Area.Width >= 12 && left.Area.Height >= 12 && right.Area.Width >= 12 && right.Area.Height >= 12;
-					((Control)text).Text = (((Control)preview).Enabled ? "Raise the threshold to pick up lighter ink. Check for shadows and body hair before saving." : "Drag a box around the tattoo on the left, then draw its placement on the right.");
+					right.Invalidate();
+					preview.Enabled = left.Skin != null && left.Area.Width >= 12 && left.Area.Height >= 12 && right.Area.Width >= 12 && right.Area.Height >= 12;
+					text.Text = (preview.Enabled ? "Raise the threshold to pick up lighter ink. Check for shadows and body hair before saving." : "Drag a box around the tattoo on the left, then draw its placement on the right.");
 				};
 				left.Changed = (right.Changed = invalidate);
-				((Control)clear).Click += delegate
+				clear.Click += delegate
 				{
 					InkCanvas inkCanvas = left;
 					Rectangle area = (right.Area = Rectangle.Empty);
 					inkCanvas.Area = area;
-					((Control)left).Invalidate();
+					left.Invalidate();
 					invalidate();
 				};
 				choice.SelectedIndexChanged += delegate
 				{
 					if (left.Skin != null)
 					{
-						((Image)left.Skin).Dispose();
+						left.Skin.Dispose();
 					}
 					left.Skin = null;
 					left.Area = Rectangle.Empty;
@@ -2305,9 +2166,9 @@ public class EditorForm : Form
 					catch (Exception ex3)
 					{
 						invalidate();
-						((Control)text).Text = ex3.Message;
+						text.Text = ex3.Message;
 					}
-					((Control)left).Invalidate();
+					left.Invalidate();
 				};
 				threshold.ValueChanged += delegate
 				{
@@ -2317,47 +2178,44 @@ public class EditorForm : Form
 				{
 					invalidate();
 				};
-				((Control)preview).Click += delegate
+				preview.Click += delegate
 				{
 					try
 					{
 						invalidate();
-						((Control)dlg).UseWaitCursor = true;
+						dlg.UseWaitCursor = true;
 						staged = TattooInk.Transfer(save, left.Skin, left.Area, right.Area, (int)threshold.Value, (int)strength.Value);
 						result = Art.Decode(Binary.Slice(staged, 64, 5570688), skin: true);
 						right.Skin = result;
-						((Control)right).Invalidate();
-						((Control)commit).Enabled = result != null;
-						((Control)text).Text = "Preview on " + target.Name + ". Close the game to save. The game may rebuild this skin after customization.";
+						right.Invalidate();
+						commit.Enabled = result != null;
+						text.Text = "Preview on " + target.Name + ". Close the game to save. The game may rebuild this skin after customization.";
 					}
 					catch (Exception ex2)
 					{
-						((Control)text).Text = ex2.Message;
+						text.Text = ex2.Message;
 					}
 					finally
 					{
-						((Control)dlg).UseWaitCursor = false;
+						dlg.UseWaitCursor = false;
 					}
 				};
-				((Control)commit).Click += delegate
+				commit.Click += delegate
 				{
-					//IL_0199: Unknown result type (might be due to invalid IL or missing references)
-					//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-					//IL_00c0: Invalid comparison between Unknown and I4
 					try
 					{
 						Transactions.GameClosed();
 						Binary.Require(staged != null && fighter == target && game == root && Binary.Same(File.ReadAllBytes(target.PathName), target.Caf), "The fighter changed. Reload saves and try again.");
-						if ((int)MessageBox.Show((IWin32Window)(object)dlg, "Save the preview to " + target.Name + " only? This experimental edit changes the saved skin texture. The game may ignore or regenerate it. It does not add an editable tattoo slot. A backup will be created first.", "Confirm tattoo", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+						if ((int)MessageBox.Show(dlg, "Save the preview to " + target.Name + " only? This experimental edit changes the saved skin texture. The game may ignore or regenerate it. It does not add an editable tattoo slot. A backup will be created first.", "Confirm tattoo", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 						{
 							string text2 = Transactions.Apply(game, new Dictionary<string, byte[]> { { path, save } }, new Dictionary<string, byte[]> { { path, staged } }, checkGame: true, "Tattoo from " + choice.SelectedItem, target.Name);
-							((Control)status).Text = ((text2 == null) ? "No changes." : ("Tattoo texture saved. Backup  /  " + Path.GetFileName(text2)));
+							status.Text = ((text2 == null) ? "No changes." : ("Tattoo texture saved. Backup  /  " + Path.GetFileName(text2)));
 							dlg.DialogResult = (DialogResult)1;
 						}
 					}
 					catch (Exception ex)
 					{
-						MessageBox.Show((IWin32Window)(object)dlg, ex.Message, "Tattoo transfer");
+						MessageBox.Show(dlg, ex.Message, "Tattoo transfer");
 					}
 				};
 				Action layout = delegate
@@ -2365,33 +2223,33 @@ public class EditorForm : Form
 					int width2 = dlg.ClientSize.Width;
 					int height2 = dlg.ClientSize.Height;
 					int num = width2 / 2;
-					((Control)choice).SetBounds(20, 55, num - 31, 28);
-					((Control)left).SetBounds(20, 94, num - 30, height2 - 215);
-					((Control)right).SetBounds(num + 10, 94, num - 30, height2 - 215);
-					((Control)threshold).SetBounds(112, height2 - 101, 72, 28);
-					((Control)strength).SetBounds(299, height2 - 101, 72, 28);
-					((Control)clear).SetBounds(width2 - 492, height2 - 106, 143, 36);
-					((Control)preview).SetBounds(width2 - 341, height2 - 106, 145, 36);
-					((Control)commit).SetBounds(width2 - 188, height2 - 106, 168, 36);
-					((Control)text).SetBounds(20, height2 - 64, width2 - 40, 48);
-					((Control)dlg).Invalidate();
+					choice.SetBounds(20, 55, num - 31, 28);
+					left.SetBounds(20, 94, num - 30, height2 - 215);
+					right.SetBounds(num + 10, 94, num - 30, height2 - 215);
+					threshold.SetBounds(112, height2 - 101, 72, 28);
+					strength.SetBounds(299, height2 - 101, 72, 28);
+					clear.SetBounds(width2 - 492, height2 - 106, 143, 36);
+					preview.SetBounds(width2 - 341, height2 - 106, 145, 36);
+					commit.SetBounds(width2 - 188, height2 - 106, 168, 36);
+					text.SetBounds(20, height2 - 64, width2 - 40, 48);
+					dlg.Invalidate();
 				};
 				Form obj = dlg;
 				if (val == null)
 				{
-					val = (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+					val = delegate (object sender, PaintEventArgs e)
 					{
 						int width = dlg.ClientSize.Width;
 						int height = dlg.ClientSize.Height;
 						Studio.Display(e.Graphics, "01   SELECT INK", new Rectangle(20, 14, width / 2 - 35, 26), Ink.Light);
 						Studio.Display(e.Graphics, "02   PLACE ON " + target.Name.ToUpperInvariant(), new Rectangle(width / 2 + 10, 14, width / 2 - 35, 26), Ink.Light);
-						Ink.Type(e.Graphics, "Flat skin preview   /   Dark ink only   /   Offline save", "Segoe UI", 14f, Ink.Dim, new Rectangle(width / 2 + 10, 52, width / 2 - 30, 29), (FontStyle)0, (TextFormatFlags)0);
-						Ink.Type(e.Graphics, "Threshold", "Segoe UI", 14f, Ink.Light, new Rectangle(20, height - 101, 90, 28), (FontStyle)0, (TextFormatFlags)0);
-						Ink.Type(e.Graphics, "Strength %", "Segoe UI", 14f, Ink.Light, new Rectangle(205, height - 101, 94, 28), (FontStyle)0, (TextFormatFlags)0);
+						Ink.Type(e.Graphics, "Flat skin preview   /   Dark ink only   /   Offline save", "Segoe UI", 14f, Ink.Dim, new Rectangle(width / 2 + 10, 52, width / 2 - 30, 29), 0, 0);
+						Ink.Type(e.Graphics, "Threshold", "Segoe UI", 14f, Ink.Light, new Rectangle(20, height - 101, 90, 28), 0, 0);
+						Ink.Type(e.Graphics, "Strength %", "Segoe UI", 14f, Ink.Light, new Rectangle(205, height - 101, 94, 28), 0, 0);
 					};
 				}
-				((Control)obj).Paint += val;
-				((Control)dlg).Resize += delegate
+				obj.Paint += val;
+				dlg.Resize += delegate
 				{
 					layout();
 				};
@@ -2399,7 +2257,7 @@ public class EditorForm : Form
 				try
 				{
 					choice.SelectedItem = list.FirstOrDefault((Shorts x) => x.id == 58) ?? list[0];
-					if ((int)dlg.ShowDialog((IWin32Window)(object)this) == 1)
+					if ((int)dlg.ShowDialog(this) == 1)
 					{
 						ResetGear();
 					}
@@ -2408,11 +2266,11 @@ public class EditorForm : Form
 				{
 					if (left.Skin != null)
 					{
-						((Image)left.Skin).Dispose();
+						left.Skin.Dispose();
 					}
 					if (result != null)
 					{
-						((Image)result).Dispose();
+						result.Dispose();
 					}
 				}
 			}
@@ -2420,7 +2278,7 @@ public class EditorForm : Form
 			{
 				if (baseline != null)
 				{
-					((IDisposable)baseline).Dispose();
+					baseline.Dispose();
 				}
 			}
 		}
@@ -2435,19 +2293,16 @@ public class EditorForm : Form
 
 	private void BuildGear()
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Expected O, but got Unknown
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		TabPage val = new TabPage("Gear");
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).Padding = new Padding(23, 0, 23, 0);
+		val.BackColor = Ink.Page;
+		val.Padding = new Padding(23, 0, 23, 0);
 		TabPage page = val;
 		tabs.TabPages.Add(page);
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).BackColor = Ink.Page;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.BackColor = Ink.Page;
 		gearHost = smoothPanel;
-		((Control)page).Controls.Add((Control)(object)gearHost);
+		page.Controls.Add(gearHost);
 		tabs.SelectedIndexChanged += delegate
 		{
 			if (tabs.SelectedTab == page)
@@ -2461,9 +2316,9 @@ public class EditorForm : Form
 	{
 		if (gearHost != null)
 		{
-			while (((ArrangedElementCollection)((Control)gearHost).Controls).Count > 0)
+			while (gearHost.Controls.Count > 0)
 			{
-				((Component)(object)((Control)gearHost).Controls[0]).Dispose();
+				(gearHost.Controls[0]).Dispose();
 			}
 			if (tabs.SelectedIndex == 11)
 			{
@@ -2474,9 +2329,7 @@ public class EditorForm : Form
 
 	private void OpenGear()
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Expected O, but got Unknown
-		if (((ArrangedElementCollection)((Control)gearHost).Controls).Count != 0)
+		if (gearHost.Controls.Count != 0)
 		{
 			return;
 		}
@@ -2487,53 +2340,27 @@ public class EditorForm : Form
 		}
 		catch (Exception ex)
 		{
-			while (((ArrangedElementCollection)((Control)gearHost).Controls).Count > 0)
+			while (gearHost.Controls.Count > 0)
 			{
-				((Component)(object)((Control)gearHost).Controls[0]).Dispose();
+				(gearHost.Controls[0]).Dispose();
 			}
-			Control.ControlCollection controls = ((Control)gearHost).Controls;
+			Control.ControlCollection controls = gearHost.Controls;
 			Label val = new Label();
-			((Control)val).Text = "GEAR" + Environment.NewLine + Environment.NewLine + ex.Message;
-			((Control)val).Dock = (DockStyle)5;
+			val.Text = "GEAR" + Environment.NewLine + Environment.NewLine + ex.Message;
+			val.Dock = (DockStyle)5;
 			val.TextAlign = (ContentAlignment)32;
-			((Control)val).ForeColor = Ink.Dim;
-			controls.Add((Control)(object)val);
+			val.ForeColor = Ink.Dim;
+			controls.Add(val);
 		}
 	}
 
 	private void Shorts10()
 	{
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Expected O, but got Unknown
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Expected O, but got Unknown
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0189: Expected O, but got Unknown
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Expected O, but got Unknown
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f5: Expected O, but got Unknown
-		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Expected O, but got Unknown
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02db: Expected O, but got Unknown
-		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0364: Expected O, but got Unknown
-		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0387: Expected O, but got Unknown
-		//IL_0481: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0488: Expected O, but got Unknown
-		//IL_059f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05a9: Expected O, but got Unknown
-		//IL_064f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0659: Expected O, but got Unknown
-		//IL_0681: Unknown result type (might be due to invalid IL or missing references)
-		//IL_068b: Expected O, but got Unknown
 		Binary.Require(fighter != null && !fighter.Pending && roster != null, "Choose a saved fighter with completed setup.");
 		string path = Path.Combine(Path.GetDirectoryName(fighter.PathName), "CAFTEX.DAT");
 		byte[] original = File.ReadAllBytes(path);
 		Shorts.Verify(original);
-		((Control)this).UseWaitCursor = true;
+		this.UseWaitCursor = true;
 		List<Shorts> all;
 		try
 		{
@@ -2541,68 +2368,68 @@ public class EditorForm : Form
 		}
 		finally
 		{
-			((Control)this).UseWaitCursor = false;
+			this.UseWaitCursor = false;
 		}
 		Binary.Require(all.Count > 0, "No compatible 1024 × 512 shorts found in this installation.");
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).BackColor = Ink.Page;
-		((Control)smoothPanel).ForeColor = Ink.Light;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.BackColor = Ink.Page;
+		smoothPanel.ForeColor = Ink.Light;
 		SmoothPanel form = smoothPanel;
-		((Control)gearHost).Controls.Add((Control)(object)form);
+		gearHost.Controls.Add(form);
 		Bitmap before = Shorts.Preview(original);
 		TextBox val = new TextBox();
-		((Control)val).BackColor = Ink.Line;
-		((Control)val).ForeColor = Ink.Light;
-		((TextBoxBase)val).BorderStyle = (BorderStyle)1;
-		((Control)val).AccessibleName = "Search gear by fighter or number";
+		val.BackColor = Ink.Line;
+		val.ForeColor = Ink.Light;
+		val.BorderStyle = (BorderStyle)1;
+		val.AccessibleName = "Search gear by fighter or number";
 		TextBox query = val;
 		ListBox val2 = new ListBox();
-		((Control)val2).BackColor = Ink.Card;
-		((Control)val2).ForeColor = Ink.Light;
-		val2.BorderStyle = (BorderStyle)0;
-		((Control)val2).Font = new Font("Segoe UI", 10f);
+		val2.BackColor = Ink.Card;
+		val2.ForeColor = Ink.Light;
+		val2.BorderStyle = 0;
+		val2.Font = new Font("Segoe UI", 10f);
 		val2.IntegralHeight = false;
-		((Control)val2).AccessibleName = "Roster shorts";
+		val2.AccessibleName = "Roster shorts";
 		ListBox list = val2;
 		PictureBox val3 = new PictureBox();
-		((Control)val3).BackColor = Ink.Black;
+		val3.BackColor = Ink.Black;
 		val3.SizeMode = (PictureBoxSizeMode)4;
 		PictureBox preview = val3;
 		Button apply = Btn("Save shorts offline", null);
-		((Control)apply).BackColor = Ink.Red;
+		apply.BackColor = Ink.Red;
 		NumericUpDown val4 = new NumericUpDown();
 		val4.Minimum = 55m;
 		val4.Maximum = 100m;
 		val4.Value = 100m;
-		((Control)val4).BackColor = Ink.Line;
-		((Control)val4).ForeColor = Ink.Light;
-		((Control)val4).AccessibleName = "Hem position percent";
+		val4.BackColor = Ink.Line;
+		val4.ForeColor = Ink.Light;
+		val4.AccessibleName = "Hem position percent";
 		NumericUpDown hem = val4;
 		Button fit = Btn("Fit long shorts 76%", null);
 		Button reset = Btn("100%", null);
 		Button compare = Btn("Show fighter file", null);
 		bool savedView = false;
 		SmoothPanel smoothPanel2 = new SmoothPanel();
-		((Control)smoothPanel2).BackColor = Ink.Black;
+		smoothPanel2.BackColor = Ink.Black;
 		SmoothPanel stage = smoothPanel2;
 		Label val5 = new Label();
-		((Control)val5).ForeColor = Ink.Dim;
+		val5.ForeColor = Ink.Dim;
 		val5.TextAlign = (ContentAlignment)16;
-		((Control)val5).Font = new Font("Segoe UI", 9f);
-		((Control)val5).Text = "Only " + fighter.Name + "   /   Close Recomp to save. Customize may rebuild this texture.";
+		val5.Font = new Font("Segoe UI", 9f);
+		val5.Text = "Only " + fighter.Name + "   /   Close Recomp to save. Customize may rebuild this texture.";
 		Label note = val5;
-		Button[] array = (Button[])(object)new Button[4] { apply, fit, reset, compare };
+		Button[] array = new Button[4] { apply, fit, reset, compare };
 		foreach (Button val6 in array)
 		{
-			((Control)val6).Dock = (DockStyle)0;
+			val6.Dock = 0;
 		}
 		Label val7 = new Label();
-		((Control)val7).ForeColor = Ink.Gold;
-		((Control)val7).Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		val7.ForeColor = Ink.Gold;
+		val7.Font = new Font("Segoe UI", 9f, (FontStyle)1);
 		val7.TextAlign = (ContentAlignment)64;
 		Label hands = val7;
-		((Control)form).Controls.Add((Control)(object)hands);
+		form.Controls.Add(hands);
 		Action readHands = delegate
 		{
 			try
@@ -2627,22 +2454,22 @@ public class EditorForm : Form
 						text4 = "BARE KNUCKLE   /   R3 on Select Fighter";
 						break;
 					}
-					((Control)obj2).Text = (string)text4;
+					obj2.Text = (string)text4;
 				}
 			}
 			catch (IOException)
 			{
-				((Control)hands).Text = "";
+				hands.Text = "";
 			}
 			catch (UnauthorizedAccessException)
 			{
-				((Control)hands).Text = "";
+				hands.Text = "";
 			}
 		};
 		readHands();
-		((Control)form).VisibleChanged += delegate
+		form.VisibleChanged += delegate
 		{
-			if (((Control)form).Visible)
+			if (form.Visible)
 			{
 				readHands();
 			}
@@ -2654,9 +2481,9 @@ public class EditorForm : Form
 				SkinStudio();
 			});
 		});
-		((Control)skins).Dock = (DockStyle)0;
-		((Control)skins).BackColor = Ink.Red;
-		((Control)form).Controls.Add((Control)(object)skins);
+		skins.Dock = 0;
+		skins.BackColor = Ink.Red;
+		form.Controls.Add(skins);
 		Button tattoos = Btn("Copy tattoos…", delegate
 		{
 			Guard(delegate
@@ -2664,35 +2491,35 @@ public class EditorForm : Form
 				TattooStudio();
 			});
 		});
-		((Control)tattoos).Dock = (DockStyle)0;
-		((Control)form).Controls.Add((Control)(object)tattoos);
+		tattoos.Dock = 0;
+		form.Controls.Add(tattoos);
 		ToolTip val8 = new ToolTip();
 		val8.InitialDelay = 250;
 		val8.AutoPopDelay = 15000;
 		ToolTip hints = val8;
-		((Component)(object)form).Disposed += delegate
+		(form).Disposed += delegate
 		{
-			((Component)(object)hints).Dispose();
+			(hints).Dispose();
 		};
-		hints.SetToolTip((Control)(object)apply, "Game closed. Writes only this fighter’s saved artwork at the selected hem. The game may display the shared design instead.");
-		hints.SetToolTip((Control)(object)hem, "55% to 100%. A lower value moves the bottom trim up without changing the 3D model.");
-		hints.SetToolTip((Control)(object)compare, "Compare against the image stored in this fighter’s save. Shared game artwork can differ.");
-		hints.SetToolTip((Control)(object)reset, "Return to the original 100% height. This does not undo a saved change.");
-		hints.SetToolTip((Control)(object)skins, "Preview sleeve ink, body ink or a full texture for this fighter only.");
-		hints.SetToolTip((Control)(object)tattoos, "Select a tattoo from a compatible roster skin and preview it on this fighter. Offline only.");
+		hints.SetToolTip(apply, "Game closed. Writes only this fighter’s saved artwork at the selected hem. The game may display the shared design instead.");
+		hints.SetToolTip(hem, "55% to 100%. A lower value moves the bottom trim up without changing the 3D model.");
+		hints.SetToolTip(compare, "Compare against the image stored in this fighter’s save. Shared game artwork can differ.");
+		hints.SetToolTip(reset, "Return to the original 100% height. This does not undo a saved change.");
+		hints.SetToolTip(skins, "Preview sleeve ink, body ink or a full texture for this fighter only.");
+		hints.SetToolTip(tattoos, "Select a tattoo from a compatible roster skin and preview it on this fighter. Offline only.");
 		Dictionary<int, Bitmap> faces = new Dictionary<int, Bitmap>();
-		((Component)(object)form).Disposed += delegate
+		(form).Disposed += delegate
 		{
 			foreach (Bitmap value2 in faces.Values)
 			{
 				if (value2 != null)
 				{
-					((Image)value2).Dispose();
+					value2.Dispose();
 				}
 			}
 			if (before != null)
 			{
-				((Image)before).Dispose();
+				before.Dispose();
 			}
 			if (preview.Image != null)
 			{
@@ -2701,11 +2528,8 @@ public class EditorForm : Form
 		};
 		list.DrawMode = (DrawMode)1;
 		list.ItemHeight = 49;
-		list.DrawItem += (DrawItemEventHandler)delegate(object sender, DrawItemEventArgs e)
+		list.DrawItem += delegate (object sender, DrawItemEventArgs e)
 		{
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Invalid comparison between Unknown and I4
 			if (e.Index >= 0 && e.Index < list.Items.Count)
 			{
 				Shorts shorts5 = (Shorts)list.Items[e.Index];
@@ -2733,34 +2557,34 @@ public class EditorForm : Form
 				}
 				if (value != null)
 				{
-					Ink.Photo(graphics3, (Image)(object)value, 9, top + 3, 45, flag ? 1f : 0.7f);
+					Ink.Photo(graphics3, value, 9, top + 3, 45, flag ? 1f : 0.7f);
 				}
 				else
 				{
-					Ink.Type(graphics3, "#" + shorts5.id, "Segoe UI", 12f, Ink.Dim, new Rectangle(8, top, 48, 48), (FontStyle)1, (TextFormatFlags)0);
+					Ink.Type(graphics3, "#" + shorts5.id, "Segoe UI", 12f, Ink.Dim, new Rectangle(8, top, 48, 48), (FontStyle)1, 0);
 				}
-				Ink.Type(graphics3, shorts5.name.Split(new char[1] { '/' })[0].Trim(), "Segoe UI", 14f, Ink.Light, new Rectangle(62, top + 3, width4 - 75, 23), (FontStyle)1, (TextFormatFlags)0);
-				Ink.Type(graphics3, (shorts5.name.EndsWith("Home") ? "HOME" : "ALTERNATE") + "     /     " + shorts5.id.ToString("D3"), "Segoe UI", 11f, flag ? Ink.Gold : Ink.Dim, new Rectangle(62, top + 24, width4 - 75, 19), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics3, shorts5.name.Split(new char[1] { '/' })[0].Trim(), "Segoe UI", 14f, Ink.Light, new Rectangle(62, top + 3, width4 - 75, 23), (FontStyle)1, 0);
+				Ink.Type(graphics3, (shorts5.name.EndsWith("Home") ? "HOME" : "ALTERNATE") + "     /     " + shorts5.id.ToString("D3"), "Segoe UI", 11f, flag ? Ink.Gold : Ink.Dim, new Rectangle(62, top + 24, width4 - 75, 19), (FontStyle)1, 0);
 			}
 		};
-		((Control)form).Controls.AddRange((Control[])(object)new Control[9]
+		form.Controls.AddRange(new Control[9]
 		{
-			(Control)query,
-			(Control)list,
-			(Control)stage,
-			(Control)apply,
-			(Control)hem,
-			(Control)fit,
-			(Control)reset,
-			(Control)compare,
-			(Control)note
+			query,
+			list,
+			stage,
+			apply,
+			hem,
+			fit,
+			reset,
+			compare,
+			note
 		});
-		((Control)stage).Controls.Add((Control)(object)preview);
-		((Control)stage).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		stage.Controls.Add(preview);
+		stage.Paint += delegate (object sender, PaintEventArgs e)
 		{
 			Graphics graphics2 = e.Graphics;
-			int width3 = ((Control)stage).Width;
-			int height2 = ((Control)stage).Height;
+			int width3 = stage.Width;
+			int height2 = stage.Height;
 			if (width3 >= 100 && height2 >= 100)
 			{
 				Studio.Backdrop(graphics2, new Rectangle(0, 0, width3, 72));
@@ -2768,67 +2592,67 @@ public class EditorForm : Form
 				Shorts shorts4 = list.SelectedItem as Shorts;
 				string text = (savedView ? fighter.Name : ((shorts4 == null) ? "No matching design" : shorts4.name.Split(new char[1] { '/' })[0].Trim()));
 				Studio.Display(graphics2, text.ToUpperInvariant(), new Rectangle(18, 11, width3 - 185, 25), Ink.Light);
-				Ink.Type(graphics2, savedView ? "SAVED TEXTURE" : ((shorts4 == null) ? "SEARCH ROSTER" : ((shorts4.name.EndsWith("Home") ? "HOME" : "ALTERNATE") + "    /    FLAT ARTWORK")), "Segoe UI", 11f, Ink.Gold, new Rectangle(18, 40, width3 - 40, 19), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics2, savedView ? "SAVED TEXTURE" : ((shorts4 == null) ? "SEARCH ROSTER" : ((shorts4.name.EndsWith("Home") ? "HOME" : "ALTERNATE") + "    /    FLAT ARTWORK")), "Segoe UI", 11f, Ink.Gold, new Rectangle(18, 40, width3 - 40, 19), (FontStyle)1, 0);
 				Ink.Fill(graphics2, Ink.Line, 0, 67, width3, 1);
 				if (savedView && before != null)
 				{
-					Rectangle bounds = ((Control)preview).Bounds;
-					float num6 = Math.Min((float)bounds.Width / (float)((Image)before).Width, (float)bounds.Height / (float)((Image)before).Height);
-					int num7 = (int)((float)((Image)before).Width * num6);
-					int num8 = (int)((float)((Image)before).Height * num6);
-					graphics2.DrawImage((Image)(object)before, bounds.X + (bounds.Width - num7) / 2, bounds.Y + (bounds.Height - num8) / 2, num7, num8);
+					Rectangle bounds = preview.Bounds;
+					float num6 = Math.Min(bounds.Width / (float)before.Width, bounds.Height / (float)before.Height);
+					int num7 = (int)(before.Width * num6);
+					int num8 = (int)(before.Height * num6);
+					graphics2.DrawImage(before, bounds.X + (bounds.Width - num7) / 2, bounds.Y + (bounds.Height - num8) / 2, num7, num8);
 				}
 			}
 		};
-		((Control)compare).Click += delegate
+		compare.Click += delegate
 		{
 			savedView = !savedView;
-			((Control)preview).Visible = !savedView;
-			((Control)compare).Text = (savedView ? "Back to design" : "Show fighter file");
-			((Control)stage).Invalidate();
+			preview.Visible = !savedView;
+			compare.Text = (savedView ? "Back to design" : "Show fighter file");
+			stage.Invalidate();
 		};
-		((Control)form).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		form.Paint += delegate (object sender, PaintEventArgs e)
 		{
 			Graphics graphics = e.Graphics;
-			int width2 = ((Control)form).Width;
-			int left = ((Control)stage).Left;
+			int width2 = form.Width;
+			int left = stage.Left;
 			Studio.Display(graphics, "GEAR", new Rectangle(0, 13, 135, 28), Ink.Light);
-			Ink.Type(graphics, list.Items.Count + " SHORTS DESIGNS", "Segoe UI", 12f, Ink.Dim, new Rectangle(85, 14, width2 - 672, 29), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, "SEARCH ROSTER", "Segoe UI", 11f, Ink.Dim, new Rectangle(0, 54, ((Control)query).Width, 20), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, "HEM   %", "Segoe UI", 12f, Ink.Light, new Rectangle(left, ((Control)fit).Top, 61, 34), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, "Lower % lifts trim", "Segoe UI", 12f, Ink.Dim, new Rectangle(((Control)reset).Right + 12, ((Control)fit).Top, Math.Max(0, width2 - ((Control)reset).Right - 15), 34), (FontStyle)0, (TextFormatFlags)0);
-			Ink.Fill(graphics, Ink.Line, 0, ((Control)note).Top - 4, width2, 1);
+			Ink.Type(graphics, list.Items.Count + " SHORTS DESIGNS", "Segoe UI", 12f, Ink.Dim, new Rectangle(85, 14, width2 - 672, 29), (FontStyle)1, 0);
+			Ink.Type(graphics, "SEARCH ROSTER", "Segoe UI", 11f, Ink.Dim, new Rectangle(0, 54, query.Width, 20), (FontStyle)1, 0);
+			Ink.Type(graphics, "HEM   %", "Segoe UI", 12f, Ink.Light, new Rectangle(left, fit.Top, 61, 34), (FontStyle)1, 0);
+			Ink.Type(graphics, "Lower % lifts trim", "Segoe UI", 12f, Ink.Dim, new Rectangle(reset.Right + 12, fit.Top, Math.Max(0, width2 - reset.Right - 15), 34), 0, 0);
+			Ink.Fill(graphics, Ink.Line, 0, note.Top - 4, width2, 1);
 		};
 		Action layout = delegate
 		{
-			int width = ((Control)form).Width;
-			int height = ((Control)form).Height;
+			int width = form.Width;
+			int height = form.Height;
 			if (width >= 500 && height >= 300)
 			{
 				int num = Math.Max(250, Math.Min(350, width * 31 / 100));
 				int num2 = num + 18;
 				int num3 = width - num2;
 				int num4 = height - 54;
-				((Control)query).SetBounds(0, 78, num, 28);
-				((Control)list).SetBounds(0, 114, num, num4 - 128);
-				((Control)stage).SetBounds(num2, 54, num3, num4 - 120);
-				((Control)preview).SetBounds(12, 75, num3 - 24, ((Control)stage).Height - 85);
-				((Control)compare).SetBounds(width - 164, 70, 149, 34);
-				((Control)compare).BringToFront();
-				((Control)skins).SetBounds(width - 149, 9, 149, 35);
-				((Control)tattoos).SetBounds(width - 298, 9, 141, 35);
-				((Control)hands).SetBounds(width - 581, 9, 270, 35);
-				((Control)hem).SetBounds(num2 + 62, num4 - 51, 76, 30);
-				((Control)fit).SetBounds(num2 + 151, num4 - 55, 158, 35);
-				((Control)reset).SetBounds(num2 + 317, num4 - 55, 68, 35);
+				query.SetBounds(0, 78, num, 28);
+				list.SetBounds(0, 114, num, num4 - 128);
+				stage.SetBounds(num2, 54, num3, num4 - 120);
+				preview.SetBounds(12, 75, num3 - 24, stage.Height - 85);
+				compare.SetBounds(width - 164, 70, 149, 34);
+				compare.BringToFront();
+				skins.SetBounds(width - 149, 9, 149, 35);
+				tattoos.SetBounds(width - 298, 9, 141, 35);
+				hands.SetBounds(width - 581, 9, 270, 35);
+				hem.SetBounds(num2 + 62, num4 - 51, 76, 30);
+				fit.SetBounds(num2 + 151, num4 - 55, 158, 35);
+				reset.SetBounds(num2 + 317, num4 - 55, 68, 35);
 				int num5 = Math.Min(175, (width - 305) / 3);
-				((Control)apply).SetBounds(width - num5, num4 + 4, num5, 37);
-				((Control)note).SetBounds(0, num4, ((Control)apply).Left - 10, 48);
-				((Control)stage).Invalidate();
-				((Control)form).Invalidate();
+				apply.SetBounds(width - num5, num4 + 4, num5, 37);
+				note.SetBounds(0, num4, apply.Left - 10, 48);
+				stage.Invalidate();
+				form.Invalidate();
 			}
 		};
-		((Control)form).Resize += delegate
+		form.Resize += delegate
 		{
 			layout();
 		};
@@ -2837,8 +2661,7 @@ public class EditorForm : Form
 		int fitPercent = 100;
 		Action refreshFit = delegate
 		{
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			((Control)apply).Enabled = false;
+			apply.Enabled = false;
 			staged = null;
 			Shorts shorts3 = list.SelectedItem as Shorts;
 			Image image = preview.Image;
@@ -2848,9 +2671,9 @@ public class EditorForm : Form
 				image.Dispose();
 			}
 			savedView = false;
-			((Control)preview).Visible = true;
-			((Control)compare).Text = "Show fighter file";
-			((Control)stage).Invalidate();
+			preview.Visible = true;
+			compare.Text = "Show fighter file";
+			stage.Invalidate();
 			if (shorts3 == null)
 			{
 				return;
@@ -2868,18 +2691,18 @@ public class EditorForm : Form
 					{
 						throw new InvalidDataException("Preview unavailable.");
 					}
-					preview.Image = (Image)(object)val9.Clone(new Rectangle(0, 0, ((Image)val9).Width, 4 * ((128 * fitPercent + 50) / 100)), ((Image)val9).PixelFormat);
+					preview.Image = val9.Clone(new Rectangle(0, 0, val9.Width, 4 * ((128 * fitPercent + 50) / 100)), val9.PixelFormat);
 				}
 				finally
 				{
 					((IDisposable)val9)?.Dispose();
 				}
 				staged = array3;
-				((Control)apply).Enabled = true;
+				apply.Enabled = true;
 			}
 			catch (Exception ex2)
 			{
-				((Control)status).Text = ex2.Message;
+				status.Text = ex2.Message;
 			}
 		};
 		list.SelectedIndexChanged += delegate
@@ -2890,11 +2713,11 @@ public class EditorForm : Form
 		{
 			refreshFit();
 		};
-		((Control)fit).Click += delegate
+		fit.Click += delegate
 		{
 			hem.Value = 76m;
 		};
-		((Control)reset).Click += delegate
+		reset.Click += delegate
 		{
 			hem.Value = 100m;
 		};
@@ -2904,24 +2727,24 @@ public class EditorForm : Form
 			list.Items.Clear();
 			foreach (Shorts item in all)
 			{
-				if (Matches(item.name.Split(new char[1] { '/' })[0].Trim(), ((Control)query).Text) || item.name.IndexOf(((Control)query).Text, StringComparison.OrdinalIgnoreCase) >= 0)
+				if (Matches(item.name.Split(new char[1] { '/' })[0].Trim(), query.Text) || item.name.IndexOf(query.Text, StringComparison.OrdinalIgnoreCase) >= 0)
 				{
-					list.Items.Add((object)item);
+					list.Items.Add(item);
 				}
 			}
 			list.EndUpdate();
-			((Control)stage).Invalidate();
-			((Control)form).Invalidate();
-			((Control)apply).Enabled = false;
+			stage.Invalidate();
+			form.Invalidate();
+			apply.Enabled = false;
 			if (list.Items.Count > 0)
 			{
-				((ListControl)list).SelectedIndex = 0;
+				list.SelectedIndex = 0;
 			}
 			else
 			{
 				savedView = false;
-				((Control)preview).Visible = true;
-				((Control)compare).Text = "Show fighter file";
+				preview.Visible = true;
+				compare.Text = "Show fighter file";
 				if (preview.Image != null)
 				{
 					preview.Image.Dispose();
@@ -2929,7 +2752,7 @@ public class EditorForm : Form
 				preview.Image = null;
 			}
 		};
-		((Control)query).TextChanged += delegate
+		query.TextChanged += delegate
 		{
 			filter();
 		};
@@ -2939,23 +2762,20 @@ public class EditorForm : Form
 		{
 			list.SelectedItem = shorts;
 		}
-		((Control)apply).Click += delegate
+		apply.Click += delegate
 		{
-			//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Invalid comparison between Unknown and I4
 			try
 			{
 				if (savedView)
 				{
 					compare.PerformClick();
-					((Control)status).Text = "Review the selected roster design before applying.";
+					status.Text = "Review the selected roster design before applying.";
 				}
 				else if (staged != null && list.SelectedItem != null)
 				{
 					Transactions.GameClosed();
 					Binary.Require(Binary.Same(fighter.Caf, File.ReadAllBytes(fighter.PathName)), "Fighter changed. Reload saves first.");
-					if ((int)MessageBox.Show((IWin32Window)(object)form, string.Concat("This only changes the saved texture. The shared design may still appear in-game. Copy ", list.SelectedItem, " to ", fighter.Name, "? This experimental edit replaces the shorts textures only. Restore backup can undo it before further gear changes."), "Copy shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+					if ((int)MessageBox.Show(form, string.Concat("This only changes the saved texture. The shared design may still appear in-game. Copy ", list.SelectedItem, " to ", fighter.Name, "? This experimental edit replaces the shorts textures only. Restore backup can undo it before further gear changes."), "Copy shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 					{
 						Shorts shorts2 = (Shorts)list.SelectedItem;
 						Binary.Require(Binary.Same(staged, Shorts.FitHem(shorts2.ReadColor(), fitPercent)), "The design changed. Reopen Gear.");
@@ -2969,67 +2789,23 @@ public class EditorForm : Form
 						original = array2;
 						if (before != null)
 						{
-							((Image)before).Dispose();
+							before.Dispose();
 						}
 						before = Shorts.Preview(original);
-						((Control)stage).Invalidate();
-						((Control)status).Text = "Shorts saved. Backup  /  " + Path.GetFileName(path2);
+						stage.Invalidate();
+						status.Text = "Shorts saved. Backup  /  " + Path.GetFileName(path2);
 					}
 				}
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show((IWin32Window)(object)form, ex.Message, "Equipment", (MessageBoxButtons)0, (MessageBoxIcon)48);
+				MessageBox.Show(form, ex.Message, "Equipment", 0, (MessageBoxIcon)48);
 			}
 		};
 	}
 
 	public EditorForm()
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Expected O, but got Unknown
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Expected O, but got Unknown
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Expected O, but got Unknown
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Expected O, but got Unknown
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Expected O, but got Unknown
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Expected O, but got Unknown
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Expected O, but got Unknown
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Expected O, but got Unknown
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Expected O, but got Unknown
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Expected O, but got Unknown
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Expected O, but got Unknown
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Expected O, but got Unknown
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Expected O, but got Unknown
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Expected O, but got Unknown
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Expected O, but got Unknown
-		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021c: Expected O, but got Unknown
-		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0293: Expected O, but got Unknown
-		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ab: Expected O, but got Unknown
-		//IL_03e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f2: Expected O, but got Unknown
-		//IL_0340: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034a: Expected O, but got Unknown
-		//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0461: Expected O, but got Unknown
-		//IL_0474: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047b: Expected O, but got Unknown
 		FormClosedEventHandler val = null;
 		FormClosingEventHandler val2 = null;
 		careers = new List<CareerRecord>();
@@ -3049,7 +2825,7 @@ public class EditorForm : Form
 		actions = new NumericUpDown();
 		cap = new NumericUpDown();
 		useCap = new CheckBox();
-		tabs = (TabControl)(object)new Pages();
+		tabs = new Pages();
 		banner = new Banner();
 		portrait = new PictureBox();
 		moves = new Dictionary<int, Move>();
@@ -3058,22 +2834,22 @@ public class EditorForm : Form
 		rosterInfo = new Label();
 		campGrid = Grid();
 		shopGrid = Grid();
-		lengths = (RadioButton[])(object)new RadioButton[CareerLength.Presets.Length];
+		lengths = new RadioButton[CareerLength.Presets.Length];
 		lengthInfo = new Label();
 		lengthNote = new Label();
 		edition = new Label();
-		switches = (CheckBox[])(object)new CheckBox[7];
+		switches = new CheckBox[7];
 		NumericUpDown val4 = new NumericUpDown();
 		val4.Minimum = 18m;
 		val4.Maximum = 45m;
 		val4.Value = 23m;
-		((Control)val4).Width = 64;
+		val4.Width = 64;
 		startAge = val4;
 		applied65 = new HashSet<string>();
 		nav = new RailButton[14];
-		values = (TextBox[])(object)new TextBox[22];
+		values = new TextBox[22];
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
+		smoothPanel.Dock = (DockStyle)5;
 		campBoard = smoothPanel;
 		watch07 = new SaveWatch();
 		history07 = Grid();
@@ -3101,29 +2877,22 @@ public class EditorForm : Form
 		notice10 = val7;
 		fadeClock10 = new Stopwatch();
 		model094 = "";
-		ComboBox[] array = (ComboBox[])(object)new ComboBox[2] { donors, fighters };
+		ComboBox[] array = new ComboBox[2] { donors, fighters };
 		foreach (ComboBox val8 in array)
 		{
-			((Control)val8).BackColor = Ink.Card;
-			((Control)val8).ForeColor = Ink.Light;
-			val8.FlatStyle = (FlatStyle)0;
+			val8.BackColor = Ink.Card;
+			val8.ForeColor = Ink.Light;
+			val8.FlatStyle = 0;
 			val8.DrawMode = (DrawMode)1;
 			val8.ItemHeight = 23;
-			val8.DrawItem += (DrawItemEventHandler)delegate(object sender, DrawItemEventArgs e)
+			val8.DrawItem += delegate (object sender, DrawItemEventArgs e)
 			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0007: Expected O, but got Unknown
-				//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0028: Invalid comparison between Unknown and I4
-				//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0043: Expected O, but got Unknown
 				ComboBox val9 = (ComboBox)sender;
-				int num = ((e.Index < 0) ? ((ListControl)val9).SelectedIndex : e.Index);
+				int num = ((e.Index < 0) ? val9.SelectedIndex : e.Index);
 				SolidBrush val10 = new SolidBrush(((e.State & DrawItemState.Selected) != 0) ? Ink.Line : Ink.Card);
 				try
 				{
-					e.Graphics.FillRectangle((Brush)(object)val10, e.Bounds);
+					e.Graphics.FillRectangle(val10, e.Bounds);
 				}
 				finally
 				{
@@ -3131,70 +2900,57 @@ public class EditorForm : Form
 				}
 				if (num >= 0 && num < val9.Items.Count)
 				{
-					TextRenderer.DrawText((IDeviceContext)(object)e.Graphics, val9.Items[num].ToString(), ((Control)val9).Font, new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 8, e.Bounds.Height), Navy, (TextFormatFlags)34820);
+					TextRenderer.DrawText(e.Graphics, val9.Items[num].ToString(), val9.Font, new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 8, e.Bounds.Height), Navy, (TextFormatFlags)34820);
 				}
 			};
 		}
-		Studio.Dark((Form)(object)this);
-		((Form)this).Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-		((Control)this).Text = "UFC Undisputed 3 Career Companion v1.0.5";
-		((Control)this).MinimumSize = new Size(1100, 725);
+		Studio.Dark(this);
+		this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+		this.Text = "UFC Undisputed 3 Career Companion v1.0.5";
+		this.MinimumSize = new Size(1100, 725);
 		Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
-		((Form)this).Size = new Size(Math.Min(1340, workingArea.Width - 24), Math.Min(920, workingArea.Height - 24));
-		((Form)this).StartPosition = (FormStartPosition)1;
-		((Control)this).Font = new Font("Segoe UI", 10f);
-		((Control)this).BackColor = Paper;
+		this.Size = new Size(Math.Min(1340, workingArea.Width - 24), Math.Min(920, workingArea.Height - 24));
+		this.StartPosition = (FormStartPosition)1;
+		this.Font = new Font("Segoe UI", 10f);
+		this.BackColor = Paper;
 		Shell();
-		((Form)this).ClientSize = new Size(Math.Min(1280, Screen.PrimaryScreen.WorkingArea.Width - 20), Math.Min(876, Screen.PrimaryScreen.WorkingArea.Height - 44));
+		this.ClientSize = new Size(Math.Min(1280, Screen.PrimaryScreen.WorkingArea.Width - 20), Math.Min(876, Screen.PrimaryScreen.WorkingArea.Height - 44));
 		if (val == null)
 		{
-			val = (FormClosedEventHandler)delegate
+			val = delegate
 			{
-				//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-				if (((Control)portrait).Tag != null)
+				if (portrait.Tag != null)
 				{
-					((Image)((Control)portrait).Tag).Dispose();
+					((Image)portrait.Tag).Dispose();
 				}
 			};
 		}
-		((Form)this).FormClosed += val;
+		this.FormClosed += val;
 		if (val2 == null)
 		{
-			val2 = (FormClosingEventHandler)delegate(object s, FormClosingEventArgs e)
+			val2 = delegate (object s, FormClosingEventArgs e)
 			{
 				if (!Discard())
 				{
-					((CancelEventArgs)(object)e).Cancel = true;
+					(e).Cancel = true;
 				}
 			};
 		}
-		((Form)this).FormClosing += val2;
+		this.FormClosing += val2;
 	}
 
 	private static DataGridView Grid()
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Expected O, but got Unknown
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Expected O, but got Unknown
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Expected O, but got Unknown
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Expected O, but got Unknown
 		DataGridView val = new DataGridView();
-		((Control)val).Dock = (DockStyle)5;
+		val.Dock = (DockStyle)5;
 		val.AllowUserToAddRows = false;
 		val.AllowUserToDeleteRows = false;
 		val.AllowUserToResizeRows = false;
 		val.RowHeadersVisible = false;
 		val.AutoSizeColumnsMode = (DataGridViewAutoSizeColumnsMode)16;
 		val.BackgroundColor = Ink.Card;
-		val.BorderStyle = (BorderStyle)0;
-		val.SelectionMode = (DataGridViewSelectionMode)0;
+		val.BorderStyle = 0;
+		val.SelectionMode = 0;
 		val.MultiSelect = false;
 		val.RowTemplate.Height = 35;
 		val.ColumnHeadersHeight = 38;
@@ -3219,100 +2975,73 @@ public class EditorForm : Form
 		val4.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
 		val4.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9f, (FontStyle)1);
 		val4.ColumnHeadersBorderStyle = (DataGridViewHeaderBorderStyle)4;
-		val4.ColumnAdded += (DataGridViewColumnEventHandler)delegate(object sender, DataGridViewColumnEventArgs e)
+		val4.ColumnAdded += delegate (object sender, DataGridViewColumnEventArgs e)
 		{
-			e.Column.SortMode = (DataGridViewColumnSortMode)0;
+			e.Column.SortMode = 0;
 		};
 		return val4;
 	}
 
 	private Button Btn(string label, EventHandler click)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Expected O, but got Unknown
 		Action09 action = new Action09();
-		((Control)action).Text = label;
-		((Control)action).Dock = (DockStyle)5;
-		((Control)action).Height = 34;
-		((ButtonBase)action).FlatStyle = (FlatStyle)0;
-		((Control)action).BackColor = ((label == "Save fighter") ? Red : Ink.Line);
-		((Control)action).Margin = new Padding(4);
+		action.Text = label;
+		action.Dock = (DockStyle)5;
+		action.Height = 34;
+		action.FlatStyle = 0;
+		action.BackColor = ((label == "Save fighter") ? Red : Ink.Line);
+		action.Margin = new Padding(4);
 		Action09 action2 = action;
-		((ButtonBase)action2).FlatAppearance.BorderSize = 0;
-		((Control)action2).Cursor = Cursors.Hand;
-		((Control)action2).Font = new Font("Segoe UI", 9f, (FontStyle)1);
-		((Control)action2).ForeColor = Navy;
-		((Control)action2).Click += click;
-		return (Button)(object)action2;
+		action2.FlatAppearance.BorderSize = 0;
+		action2.Cursor = Cursors.Hand;
+		action2.Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		action2.ForeColor = Navy;
+		action2.Click += click;
+		return action2;
 	}
 
 	private TableLayoutPanel Tab(string title, string description)
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Expected O, but got Unknown
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Expected O, but got Unknown
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Expected O, but got Unknown
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Expected O, but got Unknown
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Expected O, but got Unknown
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Expected O, but got Unknown
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Expected O, but got Unknown
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Expected O, but got Unknown
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Expected O, but got Unknown
 		TabPage val = new TabPage(title);
-		((Control)val).BackColor = Paper;
-		((Control)val).Padding = new Padding(23, 0, 23, 0);
+		val.BackColor = Paper;
+		val.Padding = new Padding(23, 0, 23, 0);
 		TabPage val2 = val;
 		tabs.TabPages.Add(val2);
 		TableLayoutPanel val3 = new TableLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
+		val3.Dock = (DockStyle)5;
 		val3.ColumnCount = 1;
 		val3.RowCount = 3;
 		TableLayoutPanel val4 = val3;
 		val4.RowStyles.Add(new RowStyle((SizeType)1, 83f));
 		val4.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		val4.RowStyles.Add(new RowStyle((SizeType)1, 62f));
-		((Control)val2).Controls.Add((Control)(object)val4);
+		val2.Controls.Add(val4);
 		Panel val5 = new Panel();
-		((Control)val5).Dock = (DockStyle)5;
-		((Control)val5).Margin = Padding.Empty;
+		val5.Dock = (DockStyle)5;
+		val5.Margin = Padding.Empty;
 		Panel heading = val5;
-		((Control)heading).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		heading.Paint += delegate (object sender, PaintEventArgs e)
 		{
 			Graphics graphics = e.Graphics;
 			Ink.Slant(graphics, Ink.Red, 8, 5, 24, 7);
-			Studio.Display(graphics, title.ToUpperInvariant(), new Rectangle(20, 6, ((Control)heading).Width - 35, 25), Ink.Light);
-			Ink.Fill(graphics, Ink.Line, 0, ((Control)heading).Height - 4, ((Control)heading).Width, 1);
+			Studio.Display(graphics, title.ToUpperInvariant(), new Rectangle(20, 6, heading.Width - 35, 25), Ink.Light);
+			Ink.Fill(graphics, Ink.Line, 0, heading.Height - 4, heading.Width, 1);
 		};
-		Control.ControlCollection controls = ((Control)heading).Controls;
+		Control.ControlCollection controls = heading.Controls;
 		Label val6 = new Label();
-		((Control)val6).Text = description;
-		((Control)val6).ForeColor = Ink.Dim;
-		((Control)val6).Font = new Font("Segoe UI", 9f);
-		((Control)val6).Dock = (DockStyle)2;
-		((Control)val6).Height = 44;
-		controls.Add((Control)(object)val6);
-		val4.Controls.Add((Control)(object)heading, 0, 0);
+		val6.Text = description;
+		val6.ForeColor = Ink.Dim;
+		val6.Font = new Font("Segoe UI", 9f);
+		val6.Dock = (DockStyle)2;
+		val6.Height = 44;
+		controls.Add(val6);
+		val4.Controls.Add(heading, 0, 0);
 		return val4;
 	}
 
 	private void Track(DataGridView g)
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Expected O, but got Unknown
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Expected O, but got Unknown
-		g.CellValueChanged += (DataGridViewCellEventHandler)delegate
+		g.CellValueChanged += delegate
 		{
 			if (!loading)
 			{
@@ -3326,17 +3055,15 @@ public class EditorForm : Form
 				}
 			}
 		};
-		g.DataError += (DataGridViewDataErrorEventHandler)delegate(object s, DataGridViewDataErrorEventArgs e)
+		g.DataError += delegate (object s, DataGridViewDataErrorEventArgs e)
 		{
 			e.ThrowException = false;
-			((Control)status).Text = "Enter a whole number in the supported range.";
+			status.Text = "Enter a whole number in the supported range.";
 		};
 	}
 
 	private void PaintScale(object sender, DataGridViewCellPaintingEventArgs e)
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Expected O, but got Unknown
 		if (e.ColumnIndex == 2 && e.RowIndex >= 0)
 		{
 			int.TryParse(Convert.ToString(stats.Rows[e.RowIndex].Cells[1].Value), out var result);
@@ -3350,70 +3077,55 @@ public class EditorForm : Form
 			SolidBrush val = new SolidBrush(Red);
 			try
 			{
-				e.Graphics.FillRectangle((Brush)(object)val, cellBounds);
+				e.Graphics.FillRectangle(val, cellBounds);
 			}
 			finally
 			{
 				((IDisposable)val)?.Dispose();
 			}
-			((HandledEventArgs)(object)e).Handled = true;
+			(e).Handled = true;
 		}
 	}
 
 	private void BuildStats()
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Expected O, but got Unknown
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Expected O, but got Unknown
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Expected O, but got Unknown
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Expected O, but got Unknown
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Expected O, but got Unknown
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Expected O, but got Unknown
-		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Fighter attributes", "Edit offline ratings from 0 to 255. Saving includes pending technique changes.\nClose the game before saving. Live ratings require a supported created fighter.");
 		stats.Columns.Add("Stat", "Rating");
-		((DataGridViewBand)stats.Columns[0]).ReadOnly = true;
+		stats.Columns[0].ReadOnly = true;
 		stats.Columns[0].FillWeight = 75f;
 		stats.Columns.Add("Value", "Edit value");
-		stats.EditMode = (DataGridViewEditMode)0;
+		stats.EditMode = 0;
 		stats.Columns[1].FillWeight = 32f;
-		((DataGridViewBand)stats.Columns[1]).DefaultCellStyle.Font = new Font("Segoe UI", 10f, (FontStyle)1);
+		stats.Columns[1].DefaultCellStyle.Font = new Font("Segoe UI", 10f, (FontStyle)1);
 		stats.Columns.Add("Scale", "Rating scale   /   255");
-		((DataGridViewBand)stats.Columns[2]).ReadOnly = true;
+		stats.Columns[2].ReadOnly = true;
 		stats.CellPainting += new DataGridViewCellPaintingEventHandler(PaintScale);
-		stats.CellValueChanged += (DataGridViewCellEventHandler)delegate
+		stats.CellValueChanged += delegate
 		{
 			stats.InvalidateColumn(2);
 		};
 		Track(stats);
 		val.Controls.Add(Board(), 0, 1);
-		stats.CellValueChanged += (DataGridViewCellEventHandler)delegate(object sender, DataGridViewCellEventArgs e)
+		stats.CellValueChanged += delegate (object sender, DataGridViewCellEventArgs e)
 		{
-			if (!loading && e.RowIndex >= 0 && e.ColumnIndex == 1 && stats.Rows.Count == 22 && ((Control)values[e.RowIndex]).Text != Convert.ToString(stats.Rows[e.RowIndex].Cells[1].Value))
+			if (!loading && e.RowIndex >= 0 && e.ColumnIndex == 1 && stats.Rows.Count == 22 && values[e.RowIndex].Text != Convert.ToString(stats.Rows[e.RowIndex].Cells[1].Value))
 			{
 				SyncRatings();
 			}
 		};
 		FlowLayoutPanel val2 = new FlowLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
-		((Control)val2).Padding = new Padding(0, 7, 0, 0);
+		val2.Dock = (DockStyle)5;
+		val2.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val3 = val2;
-		Control.ControlCollection controls = ((Control)val3).Controls;
+		Control.ControlCollection controls = val3.Controls;
 		Label val4 = new Label();
-		((Control)val4).Text = "Training actions  /  100";
-		((Control)val4).AutoSize = true;
-		((Control)val4).Margin = new Padding(0, 12, 8, 0);
-		controls.Add((Control)(object)val4);
+		val4.Text = "Training actions  /  100";
+		val4.AutoSize = true;
+		val4.Margin = new Padding(0, 12, 8, 0);
+		controls.Add(val4);
 		actions.Maximum = 100m;
-		((Control)actions).Width = 72;
-		((Control)actions).Margin = new Padding(0, 8, 20, 0);
+		actions.Width = 72;
+		actions.Margin = new Padding(0, 8, 20, 0);
 		actions.ValueChanged += delegate
 		{
 			if (!loading)
@@ -3421,91 +3133,57 @@ public class EditorForm : Form
 				fighterDirty = true;
 			}
 		};
-		((Control)val3).Controls.Add((Control)(object)actions);
+		val3.Controls.Add(actions);
 		Button val5 = Btn("Set ratings to 255", delegate
 		{
-			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Expected O, but got Unknown
 			if (fighter != null)
 			{
-				foreach (DataGridViewRow item in (IEnumerable)stats.Rows)
+				foreach (DataGridViewRow item in stats.Rows)
 				{
 					DataGridViewRow val7 = item;
 					val7.Cells[1].Value = 255;
 				}
 			}
 		});
-		((Control)val5).Dock = (DockStyle)0;
-		((Control)val5).Width = 165;
-		((Control)val3).Controls.Add((Control)(object)val5);
+		val5.Dock = 0;
+		val5.Width = 165;
+		val3.Controls.Add(val5);
 		save = Btn("Save fighter", SaveFighter);
-		((Control)save).Dock = (DockStyle)0;
-		((Control)save).Width = 160;
-		((Control)save).BackColor = Red;
-		((Control)save).ForeColor = Color.White;
-		((Control)val3).Controls.Add((Control)(object)save);
+		save.Dock = 0;
+		save.Width = 160;
+		save.BackColor = Red;
+		save.ForeColor = Color.White;
+		val3.Controls.Add(save);
 		live094 = Btn("Live ratings", delegate
 		{
 			Guard(LiveWindow);
 		});
 		Button val6 = live094;
-		((Control)val6).Dock = (DockStyle)0;
-		((Control)val6).Width = 138;
-		((Control)val6).BackColor = Ink.Gold;
-		((Control)val6).ForeColor = Ink.Black;
-		((Control)val3).Controls.Add((Control)(object)val6);
-		val.Controls.Add((Control)(object)val3, 0, 2);
+		val6.Dock = 0;
+		val6.Width = 138;
+		val6.BackColor = Ink.Gold;
+		val6.ForeColor = Ink.Black;
+		val3.Controls.Add(val6);
+		val.Controls.Add(val3, 0, 2);
 	}
 
 	private void BuildRoster()
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected O, but got Unknown
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Expected O, but got Unknown
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Expected O, but got Unknown
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Expected O, but got Unknown
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a0: Expected O, but got Unknown
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Expected O, but got Unknown
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Expected O, but got Unknown
-		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Expected O, but got Unknown
-		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0239: Expected O, but got Unknown
-		//IL_024b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026e: Expected O, but got Unknown
-		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0285: Expected O, but got Unknown
-		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b9: Expected O, but got Unknown
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0302: Expected O, but got Unknown
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ba: Expected O, but got Unknown
-		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Copy moves", "Choose a fighter. Both buttons send changes to Techniques for review. Save fighter commits them.\\nMerge keeps compatible moves and higher levels. Replacement removes moves missing from the roster list.".Replace("\\n", Environment.NewLine));
 		TableLayoutPanel val2 = new TableLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
+		val2.Dock = (DockStyle)5;
 		val2.ColumnCount = 1;
 		val2.RowCount = 2;
 		TableLayoutPanel val3 = val2;
 		val3.RowStyles.Add(new RowStyle((SizeType)1, 40f));
 		val3.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		TableLayoutPanel val4 = new TableLayoutPanel();
-		((Control)val4).Dock = (DockStyle)5;
+		val4.Dock = (DockStyle)5;
 		val4.ColumnCount = 2;
 		TableLayoutPanel val5 = val4;
 		val5.ColumnStyles.Add(new ColumnStyle((SizeType)2, 50f));
 		val5.ColumnStyles.Add(new ColumnStyle((SizeType)2, 50f));
-		((Control)donors).Dock = (DockStyle)5;
+		donors.Dock = (DockStyle)5;
 		donors.DropDownStyle = (ComboBoxStyle)2;
 		donors.AutoCompleteSource = (AutoCompleteSource)256;
 		donors.AutoCompleteMode = (AutoCompleteMode)3;
@@ -3514,13 +3192,13 @@ public class EditorForm : Form
 			ShowDonor();
 		};
 		pickDonor = Btn("Search roster", PickRoster);
-		((ButtonBase)pickDonor).TextAlign = (ContentAlignment)16;
-		((Control)pickDonor).Padding = new Padding(9, 0, 0, 0);
-		val5.Controls.Add((Control)(object)pickDonor, 0, 0);
+		pickDonor.TextAlign = (ContentAlignment)16;
+		pickDonor.Padding = new Padding(9, 0, 0, 0);
+		val5.Controls.Add(pickDonor, 0, 0);
 		rosterInfo.TextAlign = (ContentAlignment)16;
-		((Control)rosterInfo).Dock = (DockStyle)5;
-		val5.Controls.Add((Control)(object)rosterInfo, 1, 0);
-		val3.Controls.Add((Control)(object)val5, 0, 0);
+		rosterInfo.Dock = (DockStyle)5;
+		val5.Controls.Add(rosterInfo, 1, 0);
+		val3.Controls.Add(val5, 0, 0);
 		preview.ReadOnly = true;
 		preview.CellPainting += new DataGridViewCellPaintingEventHandler(DrawLevel);
 		tech.CellPainting += new DataGridViewCellPaintingEventHandler(DrawLevel);
@@ -3529,22 +3207,22 @@ public class EditorForm : Form
 		preview.Columns[1].FillWeight = 25f;
 		preview.Columns[1].MinimumWidth = 108;
 		TableLayoutPanel val6 = new TableLayoutPanel();
-		((Control)val6).Dock = (DockStyle)5;
+		val6.Dock = (DockStyle)5;
 		val6.ColumnCount = 2;
-		((Control)val6).Margin = Padding.Empty;
+		val6.Margin = Padding.Empty;
 		TableLayoutPanel val7 = val6;
 		val7.ColumnStyles.Add(new ColumnStyle((SizeType)1, 300f));
 		val7.ColumnStyles.Add(new ColumnStyle((SizeType)2, 100f));
-		((Control)portrait).Dock = (DockStyle)5;
-		((Control)portrait).BackColor = Ink.Black;
-		((Control)portrait).Paint += new PaintEventHandler(PaintPortrait);
-		val7.Controls.Add((Control)(object)portrait, 0, 0);
-		val7.Controls.Add((Control)(object)preview, 1, 0);
-		val3.Controls.Add((Control)(object)val7, 0, 1);
-		val.Controls.Add((Control)(object)val3, 0, 1);
+		portrait.Dock = (DockStyle)5;
+		portrait.BackColor = Ink.Black;
+		portrait.Paint += new PaintEventHandler(PaintPortrait);
+		val7.Controls.Add(portrait, 0, 0);
+		val7.Controls.Add(preview, 1, 0);
+		val3.Controls.Add(val7, 0, 1);
+		val.Controls.Add(val3, 0, 1);
 		FlowLayoutPanel val8 = new FlowLayoutPanel();
-		((Control)val8).Dock = (DockStyle)5;
-		((Control)val8).Padding = new Padding(0, 7, 0, 0);
+		val8.Dock = (DockStyle)5;
+		val8.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val9 = val8;
 		Button val10 = Btn("Preview merge", delegate
 		{
@@ -3553,11 +3231,11 @@ public class EditorForm : Form
 				Stage(merge: true);
 			});
 		});
-		((Control)val10).Dock = (DockStyle)0;
-		((Control)val10).Width = 190;
-		((Control)val10).BackColor = Red;
-		((Control)val10).ForeColor = Color.White;
-		((Control)val9).Controls.Add((Control)(object)val10);
+		val10.Dock = 0;
+		val10.Width = 190;
+		val10.BackColor = Red;
+		val10.ForeColor = Color.White;
+		val9.Controls.Add(val10);
 		Button val11 = Btn("Preview replacement", delegate
 		{
 			Guard(delegate
@@ -3565,29 +3243,27 @@ public class EditorForm : Form
 				Stage(merge: false);
 			});
 		});
-		((Control)val11).Dock = (DockStyle)0;
-		((Control)val11).Width = 190;
-		((Control)val9).Controls.Add((Control)(object)val11);
-		Control.ControlCollection controls = ((Control)val9).Controls;
+		val11.Dock = 0;
+		val11.Width = 190;
+		val9.Controls.Add(val11);
+		Control.ControlCollection controls = val9.Controls;
 		Label val12 = new Label();
-		((Control)val12).Text = "Review moves in Techniques.";
-		((Control)val12).AutoSize = true;
-		((Control)val12).Margin = new Padding(12, 11, 0, 0);
-		controls.Add((Control)(object)val12);
-		val.Controls.Add((Control)(object)val9, 0, 2);
+		val12.Text = "Review moves in Techniques.";
+		val12.AutoSize = true;
+		val12.Margin = new Padding(12, 11, 0, 0);
+		controls.Add(val12);
+		val.Controls.Add(val9, 0, 2);
 	}
 
 	private void PaintPortrait(object sender, PaintEventArgs e)
 	{
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Expected O, but got Unknown
 		if (!(donors.SelectedItem is Donor donor))
 		{
 			return;
 		}
 		Graphics graphics = e.Graphics;
-		int width = ((Control)portrait).Width;
-		int height = ((Control)portrait).Height;
+		int width = portrait.Width;
+		int height = portrait.Height;
 		if (width >= 5 && height >= 160)
 		{
 			graphics.Clear(Ink.Black);
@@ -3596,7 +3272,7 @@ public class EditorForm : Form
 			Ink.Slant(graphics, Color.FromArgb(150, 156, 8, 32), 0, width + 50, height, 230);
 			Ink.Slant(graphics, Color.FromArgb(255, 66, 72), width - 8, 3, height, 230);
 			int num = Math.Max(width, Math.Min(width * 17 / 10, height + 32));
-			object tag = ((Control)portrait).Tag;
+			object tag = portrait.Tag;
 			Image val = (Image)((tag is Image) ? tag : null);
 			bool flag = val != null && val.Width == 128;
 			if (flag)
@@ -3610,36 +3286,35 @@ public class EditorForm : Form
 			}
 			else
 			{
-				Ink.Type(graphics, "NO PHOTO", "Segoe UI", 14f, Ink.Light, new Rectangle(18, height / 2 - 30, width - 36, 30), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, "NO PHOTO", "Segoe UI", 14f, Ink.Light, new Rectangle(18, height / 2 - 30, width - 36, 30), (FontStyle)1, 0);
 			}
 			int num2 = (flag ? (height - 136) : Math.Min(height - 148, num * 2 / 3));
 			LinearGradientBrush val2 = new LinearGradientBrush(new Rectangle(0, num2 - 1, width, height - num2 - 79), Color.FromArgb(0, Ink.Black), Ink.Black, 90f);
 			try
 			{
-				graphics.FillRectangle((Brush)(object)val2, 0, num2, width, height - num2 - 80);
+				graphics.FillRectangle(val2, 0, num2, width, height - num2 - 80);
 			}
 			finally
 			{
 				((IDisposable)val2)?.Dispose();
 			}
 			Ink.Fill(graphics, Ink.Black, 0, height - 80, width, 80);
-			Ink.Type(graphics, donor.Name.ToUpperInvariant(), "Impact", 26f, Color.White, new Rectangle(15, height - 80, width - 26, 42), (FontStyle)0, (TextFormatFlags)0);
-			Ink.Type(graphics, "ROSTER    /    " + donor.Id.ToString("D3"), "Segoe UI", 12f, Ink.Gold, new Rectangle(17, height - 39, width - 25, 26), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, donor.Name.ToUpperInvariant(), "Impact", 26f, Color.White, new Rectangle(15, height - 80, width - 26, 42), 0, 0);
+			Ink.Type(graphics, "ROSTER    /    " + donor.Id.ToString("D3"), "Segoe UI", 12f, Ink.Gold, new Rectangle(17, height - 39, width - 25, 26), (FontStyle)1, 0);
 		}
 	}
 
 	private void ShowDonor()
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		Donor donor = donors.SelectedItem as Donor;
-		((Control)pickDonor).Text = "Search roster";
+		pickDonor.Text = "Search roster";
 		preview.Rows.Clear();
-		if (((Control)portrait).Tag != null)
+		if (portrait.Tag != null)
 		{
-			((Image)((Control)portrait).Tag).Dispose();
+			((Image)portrait.Tag).Dispose();
 		}
-		((Control)portrait).Tag = ((donor == null) ? null : DonorPhoto(donor));
-		((Control)portrait).Invalidate();
+		portrait.Tag = ((donor == null) ? null : DonorPhoto(donor));
+		portrait.Invalidate();
 		if (donor == null)
 		{
 			return;
@@ -3652,8 +3327,8 @@ public class EditorForm : Form
 				item.Value
 			});
 		}
-		((Control)pickDonor).Text = "Search roster    /    " + donor.Name + "     ▾";
-		((Control)rosterInfo).Text = donor.Levels.Count + " compatible moves     /     " + donor.Levels.Count((KeyValuePair<int, int> x) => x.Value == 3) + " at max level";
+		pickDonor.Text = "Search roster    /    " + donor.Name + "     ▾";
+		rosterInfo.Text = donor.Levels.Count + " compatible moves     /     " + donor.Levels.Count((KeyValuePair<int, int> x) => x.Value == 3) + " at max level";
 	}
 
 	private void Stage(bool merge)
@@ -3661,7 +3336,7 @@ public class EditorForm : Form
 		Donor donor = donors.SelectedItem as Donor;
 		Binary.Require(fighter != null && fighter.Career && donor != null, "Select a created career fighter and a roster donor.");
 		tech.EndEdit();
-		Dictionary<int, int> dictionary = ((IEnumerable)tech.Rows).Cast<DataGridViewRow>().ToDictionary((DataGridViewRow r) => (int)r.Cells[0].Value, (DataGridViewRow r) => Cell(r, 3, 3));
+		Dictionary<int, int> dictionary = tech.Rows.Cast<DataGridViewRow>().ToDictionary((DataGridViewRow r) => (int)r.Cells[0].Value, (DataGridViewRow r) => Cell(r, 3, 3));
 		Dictionary<int, int> dictionary2 = (merge ? roster.Merge(dictionary, donor) : donor.Levels);
 		int num = dictionary.Keys.Except(dictionary2.Keys).Count();
 		tech.Rows.Clear();
@@ -3684,19 +3359,17 @@ public class EditorForm : Form
 			StageCamps(train: false);
 		}
 		tabs.SelectedIndex = 2;
-		((Control)status).Text = donor.Name + " staged. " + dictionary2.Count + " techniques in total, " + num + " removed. Save to apply or reload saves to discard.";
+		status.Text = donor.Name + " staged. " + dictionary2.Count + " techniques in total, " + num + " removed. Save to apply or reload saves to discard.";
 	}
 
 	private void StageCamps(bool train)
 	{
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Expected O, but got Unknown
 		Binary.Require(camps != null && fighter != null && fighter.Career, "Load a created career with a supported camp table.");
 		tech.EndEdit();
-		Dictionary<int, int> dictionary = ((IEnumerable)tech.Rows).Cast<DataGridViewRow>().ToDictionary((DataGridViewRow r) => (int)r.Cells[0].Value, (DataGridViewRow r) => Cell(r, 3, 3));
+		Dictionary<int, int> dictionary = tech.Rows.Cast<DataGridViewRow>().ToDictionary((DataGridViewRow r) => (int)r.Cells[0].Value, (DataGridViewRow r) => Cell(r, 3, 3));
 		pendingCamps = camps.Assign(fighter.Caf, dictionary.Keys);
 		int num = (train ? camps.Train(dictionary, pendingCamps) : 0);
-		foreach (DataGridViewRow item in (IEnumerable)tech.Rows)
+		foreach (DataGridViewRow item in tech.Rows)
 		{
 			DataGridViewRow val = item;
 			int key = (int)val.Cells[0].Value;
@@ -3704,7 +3377,7 @@ public class EditorForm : Form
 			val.Cells[4].Value = (pendingCamps.ContainsKey(key) ? camps.Names[pendingCamps[key]] : "No camp");
 		}
 		fighterDirty = true;
-		((Control)status).Text = pendingCamps.Count + " moves assigned across " + pendingCamps.Values.Distinct().Count() + " camps. " + num + " moves lowered to level 2. Choose Save fighter to apply.";
+		status.Text = pendingCamps.Count + " moves assigned across " + pendingCamps.Values.Distinct().Count() + " camps. " + num + " moves lowered to level 2. Choose Save fighter to apply.";
 	}
 
 	internal static byte[] StockOptions(byte[] mod, byte[] original)
@@ -3731,40 +3404,21 @@ public class EditorForm : Form
 
 	private void OptionsFallback()
 	{
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Invalid comparison between Unknown and I4
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
 		Binary.Require(root != null && !dirty, "Load the game and save or discard pending changes first.");
 		Transactions.GameClosed();
 		Binary.Require(!Binary.Reborn(root), "Original Options is specific to Recomp 1.2.2.");
 		string text = Path.Combine(root, "mods\\DAT\\menu\\Structure.mpc");
 		byte[] array = File.ReadAllBytes(text);
 		byte[] value = StockOptions(array, File.ReadAllBytes(Path.Combine(root, "assets\\DAT\\menu\\Structure.mpc")));
-		if ((int)MessageBox.Show((IWin32Window)(object)this, "Only use this if Options is still blank after a clean restart. This test replaces the Options script in the mod pack. It disables Recomp Gameplay Settings and its saved sliders until restored. Other custom menu shortcuts may be unavailable too. Your settings file stays intact.\n\nApply and back up the menu pack?", "Test original Options", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+		if ((int)MessageBox.Show(this, "Only use this if Options is still blank after a clean restart. This test replaces the Options script in the mod pack. It disables Recomp Gameplay Settings and its saved sliders until restored. Other custom menu shortcuts may be unavailable too. Your settings file stays intact.\n\nApply and back up the menu pack?", "Test original Options", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 		{
 			string path = Transactions.Apply(root, new Dictionary<string, byte[]> { { text, array } }, new Dictionary<string, byte[]> { { text, value } });
-			MessageBox.Show((IWin32Window)(object)this, "Start the game and open Options before editing a fighter. To undo, close the game and use Restore backup with\n" + Path.Combine(path, "backup.txt"), "Original Options test");
+			MessageBox.Show(this, "Start the game and open Options before editing a fighter. To undo, close the game and use Restore backup with\n" + Path.Combine(path, "backup.txt"), "Original Options test");
 		}
 	}
 
 	private void BuildAppearance()
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Expected O, but got Unknown
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Expected O, but got Unknown
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Expected O, but got Unknown
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019e: Expected O, but got Unknown
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Expected O, but got Unknown
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Expected O, but got Unknown
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Expected O, but got Unknown
 		Timer val = new Timer();
 		val.Interval = 250;
 		Timer monitor = val;
@@ -3779,45 +3433,45 @@ public class EditorForm : Form
 				string text = Appearance.Poll();
 				if (text != null)
 				{
-					((Control)status).Text = text;
+					status.Text = text;
 				}
 			}
 			catch (Exception ex)
 			{
 				monitor.Stop();
-				((Control)status).Text = "Automatic reset stopped. Use Restore menu. " + ex.Message;
+				status.Text = "Automatic reset stopped. Use Restore menu. " + ex.Message;
 			}
 		};
 		monitor.Start();
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)monitor).Dispose();
+			(monitor).Dispose();
 		};
 		TableLayoutPanel val2 = Tab("Body & head", "Created fighters only. Open My Fighter before entering Customize.\nLeave this editor open for automatic reset. Test original Options disables Recomp sliders until restored.");
 		TableLayoutPanel val3 = new TableLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
+		val3.Dock = (DockStyle)5;
 		val3.RowCount = 5;
 		val3.ColumnCount = 1;
-		((Control)val3).BackColor = Ink.Card;
-		((Control)val3).Padding = new Padding(20);
+		val3.BackColor = Ink.Card;
+		val3.Padding = new Padding(20);
 		TableLayoutPanel val4 = val3;
 		string[] array = new string[5] { "PHYSICAL APPEARANCE", "1    In Career, open My Fighter. If Customize is already open, back out one screen.", "2    Select the same fighter here and click Unlock body editor. A backup is created first.", "3    Open Customize in the game. Choose Physical Appearance, then Body or Head.\n      Use Height/Physique to change your build. Keep your weight class unchanged.", "4    Select Finished and return to My Fighter. Check for the reset message below.\n      If needed, click Relock menu before opening Options. Save your career in-game." };
 		for (int i = 0; i < array.Length; i++)
 		{
-			val4.RowStyles.Add(new RowStyle((SizeType)2, (float)((i == 0) ? 16 : ((i < 3) ? 17 : 25))));
+			val4.RowStyles.Add(new RowStyle((SizeType)2, (i == 0) ? 16 : ((i < 3) ? 17 : 25)));
 			TableLayoutControlCollection controls = val4.Controls;
 			Label val5 = new Label();
-			((Control)val5).Text = array[i];
-			((Control)val5).Dock = (DockStyle)5;
+			val5.Text = array[i];
+			val5.Dock = (DockStyle)5;
 			val5.TextAlign = (ContentAlignment)16;
-			((Control)val5).ForeColor = ((i == 0) ? Ink.Gold : Navy);
-			((Control)val5).Font = new Font("Segoe UI", (float)((i == 0) ? 15 : 11), ((i == 0) ? FontStyle.Bold : FontStyle.Regular));
-			controls.Add((Control)(object)val5, 0, i);
+			val5.ForeColor = ((i == 0) ? Ink.Gold : Navy);
+			val5.Font = new Font("Segoe UI", (i == 0) ? 15 : 11, ((i == 0) ? FontStyle.Bold : FontStyle.Regular));
+			controls.Add(val5, 0, i);
 		}
-		val2.Controls.Add((Control)(object)val4, 0, 1);
+		val2.Controls.Add(val4, 0, 1);
 		FlowLayoutPanel val6 = new FlowLayoutPanel();
-		((Control)val6).Dock = (DockStyle)5;
-		((Control)val6).Padding = new Padding(0, 7, 0, 0);
+		val6.Dock = (DockStyle)5;
+		val6.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val7 = val6;
 		Button val8 = (career094 = Btn("Unlock body editor", delegate
 		{
@@ -3826,41 +3480,36 @@ public class EditorForm : Form
 				Binary.Require(fighter != null && fighter.Career, "Select a career fighter.");
 				string path = Appearance.Run(root, fighter, enabled: true);
 				monitor.Start();
-				((Control)status).Text = "Career menu enabled. Open Customize now. Backup: " + Path.GetFileName(path);
+				status.Text = "Career menu enabled. Open Customize now. Backup: " + Path.GetFileName(path);
 			});
 		}));
-		((Control)val8).Dock = (DockStyle)0;
-		((Control)val8).Width = 159;
-		((Control)val8).BackColor = Red;
-		((Control)val7).Controls.Add((Control)(object)val8);
+		val8.Dock = 0;
+		val8.Width = 159;
+		val8.BackColor = Red;
+		val7.Controls.Add(val8);
 		Button val9 = (reset094 = Btn("Relock menu", delegate
 		{
 			Guard(delegate
 			{
 				Appearance.Run(root, fighter, enabled: false);
-				((Control)status).Text = "Original career appearance menu restored.";
+				status.Text = "Original career appearance menu restored.";
 			});
 		}));
-		((Control)val9).Dock = (DockStyle)0;
-		((Control)val9).Width = 166;
-		((Control)val7).Controls.Add((Control)(object)val9);
+		val9.Dock = 0;
+		val9.Width = 166;
+		val7.Controls.Add(val9);
 		Button val10 = (test094 = Btn("Test original Options…", delegate
 		{
 			Guard(OptionsFallback);
 		}));
-		((Control)val10).Dock = (DockStyle)0;
-		((Control)val10).Width = 199;
-		((Control)val7).Controls.Add((Control)(object)val10);
-		val2.Controls.Add((Control)(object)val7, 0, 2);
+		val10.Dock = 0;
+		val10.Width = 199;
+		val7.Controls.Add(val10);
+		val2.Controls.Add(val7, 0, 2);
 	}
 
 	private void BuildCamps()
 	{
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Expected O, but got Unknown
-		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Expected O, but got Unknown
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Camp training", "Counts include your pending technique changes. Repair missing camp records, then save the fighter.\nThe optional English message applies to every career. The game uses one message for empty and maxed camps.");
 		campGrid.ReadOnly = true;
 		campGrid.Columns.Add("Camp", "Training camp");
@@ -3870,18 +3519,18 @@ public class EditorForm : Form
 		campGrid.Columns.Add("Available", "Can upgrade");
 		campGrid.Columns.Add("State", "Status");
 		campGrid.Columns[4].FillWeight = 130f;
-		((Control)campBoard).Paint += new PaintEventHandler(DrawCamps);
-		val.Controls.Add((Control)(object)campBoard, 0, 1);
+		campBoard.Paint += new PaintEventHandler(DrawCamps);
+		val.Controls.Add(campBoard, 0, 1);
 		FlowLayoutPanel val2 = new FlowLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
-		((Control)val2).Padding = new Padding(0, 7, 0, 0);
+		val2.Dock = (DockStyle)5;
+		val2.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel row = val2;
 		Action<string, int, EventHandler> action = delegate(string name, int w, EventHandler handler)
 		{
 			Button val3 = Btn(name, handler);
-			((Control)val3).Dock = (DockStyle)0;
-			((Control)val3).Width = w;
-			((Control)row).Controls.Add((Control)(object)val3);
+			val3.Dock = 0;
+			val3.Width = w;
+			row.Controls.Add(val3);
 		};
 		action("Repair camp records", 190, delegate
 		{
@@ -3900,20 +3549,18 @@ public class EditorForm : Form
 		{
 			Guard(delegate
 			{
-				//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0065: Invalid comparison between Unknown and I4
 				Binary.Require(camps != null, "Load the game folder first.");
 				string text = Binary.Target(root, "DAT\\ytx\\EN\\system.ytx");
 				byte[] array = Transactions.ReadMaybe(text);
 				byte[] value = Camps.Message(array ?? File.ReadAllBytes(Path.Combine(root, "assets", "DAT\\ytx\\EN\\system.ytx")));
-				if ((int)MessageBox.Show((IWin32Window)(object)this, "No upgrades available. Learned moves at level 3 are already at MAX LEVEL.\n\nUse this message for every English career, including camps with no learned moves? Close UFC Undisputed 3 first.", "Camp message", (MessageBoxButtons)4) == 6 && SharedFiles())
+				if ((int)MessageBox.Show(this, "No upgrades available. Learned moves at level 3 are already at MAX LEVEL.\n\nUse this message for every English career, including camps with no learned moves? Close UFC Undisputed 3 first.", "Camp message", (MessageBoxButtons)4) == 6 && SharedFiles())
 				{
 					string text2 = Transactions.Apply(root, new Dictionary<string, byte[]> { { text, array } }, new Dictionary<string, byte[]> { { text, value } });
-					((Control)status).Text = ((text2 == null) ? "Message already installed." : ("English camp message updated. Backup: " + Path.GetFileName(text2)));
+					status.Text = ((text2 == null) ? "Message already installed." : ("English camp message updated. Backup: " + Path.GetFileName(text2)));
 				}
 			});
 		});
-		val.Controls.Add((Control)(object)row, 0, 2);
+		val.Controls.Add(row, 0, 2);
 		tabs.SelectedIndexChanged += delegate
 		{
 			if (tabs.SelectedIndex == 5)
@@ -3925,9 +3572,7 @@ public class EditorForm : Form
 
 	private void RefreshCamps()
 	{
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Expected O, but got Unknown
-		((Control)campBoard).Invalidate();
+		campBoard.Invalidate();
 		campGrid.Rows.Clear();
 		if (camps == null || fighter == null || !fighter.Career)
 		{
@@ -3937,7 +3582,7 @@ public class EditorForm : Form
 		int[] array2 = new int[6];
 		int num = 0;
 		int num2 = 0;
-		foreach (DataGridViewRow item in (IEnumerable)tech.Rows)
+		foreach (DataGridViewRow item in tech.Rows)
 		{
 			DataGridViewRow val = item;
 			int num3 = (int)val.Cells[0].Value;
@@ -3985,11 +3630,6 @@ public class EditorForm : Form
 
 	private void BuildTechniques()
 	{
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Expected O, but got Unknown
-		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Expected O, but got Unknown
-		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Techniques", "Repair camp records assigns missing camps and keeps levels. Level 3 moves cannot level up.\nOptional training lowers one move to level 2 per camp if needed. Review the target levels before saving.");
 		tech.Columns.Add("ID", "ID");
 		tech.Columns[0].FillWeight = 12f;
@@ -3998,20 +3638,20 @@ public class EditorForm : Form
 		tech.Columns.Add("Current", "Current level");
 		tech.Columns[2].FillWeight = 20f;
 		DataGridViewComboBoxColumn val2 = new DataGridViewComboBoxColumn();
-		val2.FlatStyle = (FlatStyle)0;
-		((DataGridViewColumn)val2).Name = "Level";
-		((DataGridViewColumn)val2).HeaderText = "Target level";
-		((DataGridViewColumn)val2).FillWeight = 20f;
+		val2.FlatStyle = 0;
+		val2.Name = "Level";
+		val2.HeaderText = "Target level";
+		val2.FillWeight = 20f;
 		DataGridViewComboBoxColumn val3 = val2;
 		val3.Items.AddRange(new object[3] { 1, 2, 3 });
-		tech.Columns.Add((DataGridViewColumn)(object)val3);
-		((DataGridViewColumn)val3).MinimumWidth = 100;
+		tech.Columns.Add(val3);
+		val3.MinimumWidth = 100;
 		tech.Columns.Add("Camp", "Learned at");
-		((DataGridViewBand)tech.Columns[4]).ReadOnly = true;
+		tech.Columns[4].ReadOnly = true;
 		tech.Columns[4].FillWeight = 40f;
 		for (int i = 0; i < 3; i++)
 		{
-			((DataGridViewBand)tech.Columns[i]).ReadOnly = true;
+			tech.Columns[i].ReadOnly = true;
 		}
 		tech.CurrentCellDirtyStateChanged += delegate
 		{
@@ -4021,24 +3661,22 @@ public class EditorForm : Form
 			}
 		};
 		Track(tech);
-		val.Controls.Add((Control)(object)tech, 0, 1);
+		val.Controls.Add(tech, 0, 1);
 		FlowLayoutPanel val4 = new FlowLayoutPanel();
-		((Control)val4).Dock = (DockStyle)5;
-		((Control)val4).Padding = new Padding(0, 7, 0, 0);
+		val4.Dock = (DockStyle)5;
+		val4.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val5 = val4;
 		Button val6 = Btn("Max learned moves", delegate
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Expected O, but got Unknown
-			foreach (DataGridViewRow item in (IEnumerable)tech.Rows)
+			foreach (DataGridViewRow item in tech.Rows)
 			{
 				DataGridViewRow val10 = item;
 				val10.Cells[3].Value = 3;
 			}
 		});
-		((Control)val6).Dock = (DockStyle)0;
-		((Control)val6).Width = 175;
-		((Control)val5).Controls.Add((Control)(object)val6);
+		val6.Dock = 0;
+		val6.Width = 175;
+		val5.Controls.Add(val6);
 		Button val7 = Btn("Repair camp records", delegate
 		{
 			Guard(delegate
@@ -4046,9 +3684,9 @@ public class EditorForm : Form
 				StageCamps(train: false);
 			});
 		});
-		((Control)val7).Dock = (DockStyle)0;
-		((Control)val7).Width = 174;
-		((Control)val5).Controls.Add((Control)(object)val7);
+		val7.Dock = 0;
+		val7.Width = 174;
+		val5.Controls.Add(val7);
 		Button val8 = Btn("Lower one per camp", delegate
 		{
 			Guard(delegate
@@ -4056,33 +3694,25 @@ public class EditorForm : Form
 				StageCamps(train: true);
 			});
 		});
-		((Control)val8).Dock = (DockStyle)0;
-		((Control)val8).Width = 190;
-		((Control)val5).Controls.Add((Control)(object)val8);
+		val8.Dock = 0;
+		val8.Width = 190;
+		val5.Controls.Add(val8);
 		Button val9 = Btn("Save fighter", SaveFighter);
-		((Control)val9).Dock = (DockStyle)0;
-		((Control)val9).Width = 160;
-		((Control)val5).Controls.Add((Control)(object)val9);
-		val.Controls.Add((Control)(object)val5, 0, 2);
+		val9.Dock = 0;
+		val9.Width = 160;
+		val5.Controls.Add(val9);
+		val.Controls.Add(val5, 0, 2);
 	}
 
 	private void BuildShop()
 	{
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Expected O, but got Unknown
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0149: Expected O, but got Unknown
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Expected O, but got Unknown
 		TableLayoutPanel val = Tab("CRED shop", "Make all 12 training and skill upgrades free for every career. Your CRED balance stays the same.\nClose the game first. Buy upgrades in order after restarting. Other purchase conditions still apply.");
 		shopGrid.ReadOnly = true;
-		shopGrid.CellFormatting += (DataGridViewCellFormattingEventHandler)delegate(object sender, DataGridViewCellFormattingEventArgs e)
+		shopGrid.CellFormatting += delegate (object sender, DataGridViewCellFormattingEventArgs e)
 		{
-			if (e.ColumnIndex > 0 && Convert.ToString(((ConvertEventArgs)e).Value) == "0")
+			if (e.ColumnIndex > 0 && Convert.ToString(e.Value) == "0")
 			{
-				((ConvertEventArgs)e).Value = "FREE";
+				e.Value = "FREE";
 				e.CellStyle.ForeColor = Ink.Gold;
 				e.FormattingApplied = true;
 			}
@@ -4090,34 +3720,34 @@ public class EditorForm : Form
 		shopGrid.Columns.Add("Upgrade", "Upgrade");
 		shopGrid.Columns.Add("Cost", "Current CRED cost");
 		shopGrid.Columns.Add("Target", "After applying");
-		val.Controls.Add((Control)(object)shopGrid, 0, 1);
+		val.Controls.Add(shopGrid, 0, 1);
 		FlowLayoutPanel val2 = new FlowLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
-		((Control)val2).Padding = new Padding(0, 7, 0, 0);
+		val2.Dock = (DockStyle)5;
+		val2.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val3 = val2;
 		freeShop = Btn("Free training programs", delegate
 		{
 			Guard(ApplyShop);
 		});
-		((Control)freeShop).Width = 235;
-		((Control)freeShop).Dock = (DockStyle)0;
-		((Control)freeShop).BackColor = Red;
-		((Control)freeShop).ForeColor = Color.White;
-		((Control)freeShop).Enabled = false;
-		((Control)val3).Controls.Add((Control)(object)freeShop);
-		Control.ControlCollection controls = ((Control)val3).Controls;
+		freeShop.Width = 235;
+		freeShop.Dock = 0;
+		freeShop.BackColor = Red;
+		freeShop.ForeColor = Color.White;
+		freeShop.Enabled = false;
+		val3.Controls.Add(freeShop);
+		Control.ControlCollection controls = val3.Controls;
 		Label val4 = new Label();
-		((Control)val4).Text = "Applies immediately. Use Restore backup to undo the price change.";
-		((Control)val4).AutoSize = true;
-		((Control)val4).Margin = new Padding(10, 11, 0, 0);
-		controls.Add((Control)(object)val4);
-		val.Controls.Add((Control)(object)val3, 0, 2);
+		val4.Text = "Applies immediately. Use Restore backup to undo the price change.";
+		val4.AutoSize = true;
+		val4.Margin = new Padding(10, 11, 0, 0);
+		controls.Add(val4);
+		val.Controls.Add(val3, 0, 2);
 	}
 
 	private void ReadShop()
 	{
 		shopGrid.Rows.Clear();
-		((Control)freeShop).Enabled = false;
+		freeShop.Enabled = false;
 		shopRoot = null;
 		try
 		{
@@ -4135,9 +3765,9 @@ public class EditorForm : Form
 				});
 			}
 			shopRoot = root;
-			((Control)freeShop).Enabled = array.Any((int o) => Binary.U32(shopOriginal, o) != 0);
-			((Control)freeShop).BackColor = (((Control)freeShop).Enabled ? Red : Ink.Gold);
-			((Control)freeShop).Text = (((Control)freeShop).Enabled ? "Free training programs" : "Already free");
+			freeShop.Enabled = array.Any((int o) => Binary.U32(shopOriginal, o) != 0);
+			freeShop.BackColor = (freeShop.Enabled ? Red : Ink.Gold);
+			freeShop.Text = (freeShop.Enabled ? "Free training programs" : "Already free");
 		}
 		catch (Exception ex)
 		{
@@ -4147,18 +3777,16 @@ public class EditorForm : Form
 
 	private bool SharedFiles()
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Invalid comparison between Unknown and I4
 		if (Binary.Reborn(root))
 		{
-			return (int)MessageBox.Show((IWin32Window)(object)this, "Reborn loads this file directly from its shared DAT folder. This affects all fighters. The updater may replace edits. Restore the backup before online play. Continue with a backup?", "Reborn offline edit", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6;
+			return (int)MessageBox.Show(this, "Reborn loads this file directly from its shared DAT folder. This affects all fighters. The updater may replace edits. Restore the backup before online play. Continue with a backup?", "Reborn offline edit", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6;
 		}
 		return true;
 	}
 
 	private void ApplyShop()
 	{
-		Binary.Require(root == shopRoot && ((Control)rootBox).Text == root, "Load the selected game folder first.");
+		Binary.Require(root == shopRoot && rootBox.Text == root, "Load the selected game folder first.");
 		string key = Binary.Target(root, "DAT\\shop\\CredShop.pac");
 		if (SharedFiles())
 		{
@@ -4168,38 +3796,18 @@ public class EditorForm : Form
 				Shop.Free(shopOriginal)
 			} });
 			ReadShop();
-			((Control)status).Text = "Free upgrades applied. Restart UFC Undisputed 3 and open the shop. Backup folder " + Path.GetFileName(path);
+			status.Text = "Free upgrades applied. Restart UFC Undisputed 3 and open the shop. Backup folder " + Path.GetFileName(path);
 		}
 	}
 
 	private void BuildLength()
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Expected O, but got Unknown
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Expected O, but got Unknown
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Expected O, but got Unknown
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Expected O, but got Unknown
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Expected O, but got Unknown
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Expected O, but got Unknown
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Expected O, but got Unknown
-		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0315: Expected O, but got Unknown
-		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f1: Expected O, but got Unknown
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Career length", "Change the retirement schedule for all active and new careers. The game schedules four fights per year.\nClose the game before applying. Extending the schedule cannot reopen a retired save.");
 		TableLayoutPanel val2 = new TableLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
+		val2.Dock = (DockStyle)5;
 		val2.ColumnCount = 4;
 		val2.RowCount = 5;
-		((Control)val2).BackColor = Ink.Page;
+		val2.BackColor = Ink.Page;
 		TableLayoutPanel val3 = val2;
 		for (int i = 0; i < 4; i++)
 		{
@@ -4211,30 +3819,30 @@ public class EditorForm : Form
 			val3.RowStyles.Add(new RowStyle((SizeType)2, 33.333332f));
 		}
 		val3.RowStyles.Add(new RowStyle((SizeType)1, 67f));
-		((Control)lengthInfo).Font = new Font("Segoe UI", 12f, (FontStyle)1);
-		((Control)lengthInfo).Dock = (DockStyle)5;
+		lengthInfo.Font = new Font("Segoe UI", 12f, (FontStyle)1);
+		lengthInfo.Dock = (DockStyle)5;
 		lengthInfo.TextAlign = (ContentAlignment)16;
-		((Control)lengthInfo).ForeColor = Ink.Gold;
-		val3.Controls.Add((Control)(object)lengthInfo, 0, 0);
-		val3.SetColumnSpan((Control)(object)lengthInfo, 4);
+		lengthInfo.ForeColor = Ink.Gold;
+		val3.Controls.Add(lengthInfo, 0, 0);
+		val3.SetColumnSpan(lengthInfo, 4);
 		for (int k = 0; k < lengths.Length; k++)
 		{
 			int num = CareerLength.Presets[k];
 			RadioButton val4 = new RadioButton();
 			val4.Appearance = System.Windows.Forms.Appearance.Button;
-			((Control)val4).Dock = (DockStyle)5;
-			((ButtonBase)val4).FlatStyle = (FlatStyle)0;
-			((ButtonBase)val4).TextAlign = (ContentAlignment)32;
-			((Control)val4).BackColor = Ink.Card;
-			((Control)val4).ForeColor = Color.White;
-			((Control)val4).Cursor = Cursors.Hand;
-			((Control)val4).Text = num + " FIGHTS\n" + num / 4 + " years" + ((k == 0) ? "   /   Original" : "");
-			((Control)val4).Font = new Font("Arial Narrow", 14f, (FontStyle)1);
-			((Control)val4).Margin = new Padding(3, 4, 6, 4);
+			val4.Dock = (DockStyle)5;
+			val4.FlatStyle = 0;
+			val4.TextAlign = (ContentAlignment)32;
+			val4.BackColor = Ink.Card;
+			val4.ForeColor = Color.White;
+			val4.Cursor = Cursors.Hand;
+			val4.Text = num + " FIGHTS\n" + num / 4 + " years" + ((k == 0) ? "   /   Original" : "");
+			val4.Font = new Font("Arial Narrow", 14f, (FontStyle)1);
+			val4.Margin = new Padding(3, 4, 6, 4);
 			RadioButton item = val4;
-			((ButtonBase)item).FlatAppearance.BorderSize = 0;
-			((ButtonBase)item).FlatAppearance.CheckedBackColor = Red;
-			((ButtonBase)item).FlatAppearance.MouseOverBackColor = Ink.Line;
+			item.FlatAppearance.BorderSize = 0;
+			item.FlatAppearance.CheckedBackColor = Red;
+			item.FlatAppearance.MouseOverBackColor = Ink.Line;
 			item.CheckedChanged += delegate
 			{
 				if (item.Checked)
@@ -4243,31 +3851,31 @@ public class EditorForm : Form
 				}
 			};
 			lengths[k] = item;
-			val3.Controls.Add((Control)(object)item, k % 4, 1 + k / 4);
+			val3.Controls.Add(item, k % 4, 1 + k / 4);
 		}
-		((Control)lengthNote).Dock = (DockStyle)5;
+		lengthNote.Dock = (DockStyle)5;
 		lengthNote.TextAlign = (ContentAlignment)16;
-		((Control)lengthNote).ForeColor = Ink.Dim;
-		val3.Controls.Add((Control)(object)lengthNote, 0, 4);
-		val3.SetColumnSpan((Control)(object)lengthNote, 4);
-		val.Controls.Add((Control)(object)val3, 0, 1);
+		lengthNote.ForeColor = Ink.Dim;
+		val3.Controls.Add(lengthNote, 0, 4);
+		val3.SetColumnSpan(lengthNote, 4);
+		val.Controls.Add(val3, 0, 1);
 		startAge.ValueChanged += delegate
 		{
 			PreviewLength();
 		};
 		FlowLayoutPanel val5 = new FlowLayoutPanel();
-		((Control)val5).Dock = (DockStyle)5;
-		((Control)val5).Padding = new Padding(0, 7, 0, 0);
+		val5.Dock = (DockStyle)5;
+		val5.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val6 = val5;
 		Button val7 = Btn("Apply career length", delegate
 		{
 			Guard(SaveLength);
 		});
-		((Control)val7).Dock = (DockStyle)0;
-		((Control)val7).BackColor = Red;
-		((Control)val7).Width = 200;
-		((Control)val6).Controls.Add((Control)(object)val7);
-		val.Controls.Add((Control)(object)val6, 0, 2);
+		val7.Dock = 0;
+		val7.BackColor = Red;
+		val7.Width = 200;
+		val6.Controls.Add(val7);
+		val.Controls.Add(val6, 0, 2);
 	}
 
 	private void PreviewLength()
@@ -4275,20 +3883,20 @@ public class EditorForm : Form
 		int num = Array.FindIndex(lengths, (RadioButton x) => x != null && x.Checked);
 		if (num < 0)
 		{
-			((Control)lengthNote).Text = "";
+			lengthNote.Text = "";
 			return;
 		}
 		int num2 = CareerLength.Presets[num];
-		((Control)lengthNote).Text = "Final season   /   Fights " + (num2 - 3) + "–" + num2 + ((fighter != null && fighter.Career) ? ("     •     Simulated age " + (startAge.Value + (decimal)(num2 / 4) - 1m)) : "") + "\nKeep the extension installed for any career that has passed the original limit.";
+		lengthNote.Text = "Final season   /   Fights " + (num2 - 3) + "–" + num2 + ((fighter != null && fighter.Career) ? ("     •     Simulated age " + (startAge.Value + num2 / 4 - 1m)) : "") + "\nKeep the extension installed for any career that has passed the original limit.";
 	}
 
 	private void RefreshLength()
 	{
 		int num = CareerLength.Count(paramSource);
-		((Control)lengthInfo).Text = ((num == 0) ? "Unsupported schedule" : ("Current limit   /   " + num + " fights" + ((fighter != null && fighter.Career) ? ("        " + fighter.Name + "   /   Year " + (fighter.Caf[119277] + 1)) : "")));
+		lengthInfo.Text = ((num == 0) ? "Unsupported schedule" : ("Current limit   /   " + num + " fights" + ((fighter != null && fighter.Career) ? ("        " + fighter.Name + "   /   Year " + (fighter.Caf[119277] + 1)) : "")));
 		for (int i = 0; i < lengths.Length; i++)
 		{
-			((Control)lengths[i]).Enabled = num > 0;
+			lengths[i].Enabled = num > 0;
 			lengths[i].Checked = num == CareerLength.Presets[i];
 		}
 		PreviewLength();
@@ -4296,8 +3904,6 @@ public class EditorForm : Form
 
 	private void SaveLength()
 	{
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Invalid comparison between Unknown and I4
 		int num = Array.FindIndex(lengths, (RadioButton x) => x.Checked);
 		Binary.Require(num >= 0, "Load a supported career schedule first.");
 		Transactions.GameClosed();
@@ -4305,11 +3911,11 @@ public class EditorForm : Form
 		byte[] array = CareerLength.Change(paramSource, num2);
 		if (Binary.Same(array, paramSource))
 		{
-			((Control)status).Text = "Already set to " + num2 + " fights.";
+			status.Text = "Already set to " + num2 + " fights.";
 			return;
 		}
 		CareerLength.CheckSaves(root, num2);
-		if ((int)MessageBox.Show((IWin32Window)(object)this, "Set the shared schedule to " + num2 + " fights? This affects all careers. Extended seasons are experimental. Backups will be made before applying.", "Career length", (MessageBoxButtons)4) != 6)
+		if ((int)MessageBox.Show(this, "Set the shared schedule to " + num2 + " fights? This affects all careers. Extended seasons are experimental. Backups will be made before applying.", "Career length", (MessageBoxButtons)4) != 6)
 		{
 			return;
 		}
@@ -4334,42 +3940,32 @@ public class EditorForm : Form
 			paramSource = array;
 			RefreshLength();
 			RefreshHome();
-			((Control)status).Text = "Career length set to " + num2 + " fights. Restart the game. Backup: " + Path.GetFileName(path);
+			status.Text = "Career length set to " + num2 + " fights. Restart the game. Backup: " + Path.GetFileName(path);
 		}
 	}
 
 	private void BuildBackground()
 	{
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Expected O, but got Unknown
-		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021e: Expected O, but got Unknown
-		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025b: Expected O, but got Unknown
-		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Starting stats", "Choose a fighting background by clicking its column. Type starting ratings from 0 to 255.\nThese ratings apply to new careers. The optional stat caps are shared across careers.");
 		string[] styles = new string[9] { "Boxing", "Karate", "Muay Thai", "Kickboxing", "Wrestling", "Judo", "Sambo", "Jiu-Jitsu", "MMA" };
 		background.Columns.Add("Stat", "Starting rating");
-		((DataGridViewBand)background.Columns[0]).ReadOnly = true;
+		background.Columns[0].ReadOnly = true;
 		background.Columns[0].AutoSizeMode = (DataGridViewAutoSizeColumnMode)1;
 		background.Columns[0].Width = 224;
-		((DataGridViewBand)background.Columns[0]).Frozen = true;
+		background.Columns[0].Frozen = true;
 		background.ColumnHeadersDefaultCellStyle.Padding = Padding.Empty;
 		background.ColumnHeadersDefaultCellStyle.Alignment = (DataGridViewContentAlignment)32;
 		background.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9f, (FontStyle)1);
-		background.EditMode = (DataGridViewEditMode)0;
+		background.EditMode = 0;
 		for (int i = 1; i <= 9; i++)
 		{
 			background.Columns.Add("B" + i, styles[i - 1]);
 			DataGridViewColumn val2 = background.Columns[i];
 			val2.MinimumWidth = TextRenderer.MeasureText(styles[i - 1], background.ColumnHeadersDefaultCellStyle.Font).Width + 14;
-			((DataGridViewBand)val2).DefaultCellStyle.Alignment = (DataGridViewContentAlignment)32;
-			((DataGridViewCell)val2.HeaderCell).ToolTipText = styles[i - 1] + "   /   Background " + i;
+			val2.DefaultCellStyle.Alignment = (DataGridViewContentAlignment)32;
+			val2.HeaderCell.ToolTipText = styles[i - 1] + "   /   Background " + i;
 		}
-		background.ColumnHeaderMouseClick += (DataGridViewCellMouseEventHandler)delegate(object sender, DataGridViewCellMouseEventArgs e)
+		background.ColumnHeaderMouseClick += delegate (object sender, DataGridViewCellMouseEventArgs e)
 		{
 			if (e.ColumnIndex > 0 && background.Rows.Count > 0)
 			{
@@ -4381,24 +3977,24 @@ public class EditorForm : Form
 			int num2 = ((background.CurrentCell == null) ? (-1) : background.CurrentCell.ColumnIndex);
 			for (int k = 1; k <= 9; k++)
 			{
-				((DataGridViewCell)background.Columns[k].HeaderCell).Style.BackColor = ((k == num2) ? Red : Ink.Black);
+				background.Columns[k].HeaderCell.Style.BackColor = ((k == num2) ? Red : Ink.Black);
 			}
-			((Control)background).Invalidate();
+			background.Invalidate();
 		};
 		Track(background);
-		val.Controls.Add((Control)(object)background, 0, 1);
+		val.Controls.Add(background, 0, 1);
 		FlowLayoutPanel val3 = new FlowLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
-		((Control)val3).Padding = new Padding(0, 7, 0, 0);
+		val3.Dock = (DockStyle)5;
+		val3.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val4 = val3;
-		((Control)useCap).Text = "Also set stat caps";
-		((Control)useCap).AutoSize = true;
-		((Control)useCap).Margin = new Padding(0, 10, 0, 0);
+		useCap.Text = "Also set stat caps";
+		useCap.AutoSize = true;
+		useCap.Margin = new Padding(0, 10, 0, 0);
 		cap.Minimum = 1m;
 		cap.Maximum = 255m;
 		cap.Value = 100m;
-		((Control)cap).Width = 65;
-		((Control)cap).Margin = new Padding(4, 8, 10, 0);
+		cap.Width = 65;
+		cap.Margin = new Padding(4, 8, 10, 0);
 		useCap.CheckedChanged += delegate
 		{
 			if (!loading)
@@ -4413,36 +4009,32 @@ public class EditorForm : Form
 				bgDirty = true;
 			}
 		};
-		((Control)val4).Controls.Add((Control)(object)useCap);
-		((Control)val4).Controls.Add((Control)(object)cap);
+		val4.Controls.Add(useCap);
+		val4.Controls.Add(cap);
 		Button val5 = Btn("Max selected style", delegate
 		{
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007a: Expected O, but got Unknown
 			int num = ((background.CurrentCell == null) ? (-1) : background.CurrentCell.ColumnIndex);
 			if (num < 1)
 			{
-				((Control)status).Text = "Select a fighting background first.";
+				status.Text = "Select a fighting background first.";
 			}
 			else
 			{
 				background.EndEdit();
-				foreach (DataGridViewRow item in (IEnumerable)background.Rows)
+				foreach (DataGridViewRow item in background.Rows)
 				{
 					DataGridViewRow val9 = item;
 					val9.Cells[num].Value = 255;
 				}
-				((Control)status).Text = styles[num - 1] + " set to 255. Apply new-career settings to save.";
+				status.Text = styles[num - 1] + " set to 255. Apply new-career settings to save.";
 			}
 		});
-		((Control)val5).Dock = (DockStyle)0;
-		((Control)val5).Width = 150;
-		((Control)val4).Controls.Add((Control)(object)val5);
+		val5.Dock = 0;
+		val5.Width = 150;
+		val4.Controls.Add(val5);
 		Button val6 = Btn("Max all 9 styles", delegate
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Expected O, but got Unknown
-			foreach (DataGridViewRow item2 in (IEnumerable)background.Rows)
+			foreach (DataGridViewRow item2 in background.Rows)
 			{
 				DataGridViewRow val8 = item2;
 				for (int j = 1; j <= 9; j++)
@@ -4451,39 +4043,36 @@ public class EditorForm : Form
 				}
 			}
 		});
-		((Control)val6).Dock = (DockStyle)0;
-		((Control)val6).Width = 145;
-		((Control)val4).Controls.Add((Control)(object)val6);
+		val6.Dock = 0;
+		val6.Width = 145;
+		val4.Controls.Add(val6);
 		Button val7 = Btn("Apply new-career settings", SaveBackground);
-		((Control)val7).Dock = (DockStyle)0;
-		((Control)val7).Width = 194;
-		((Control)val7).BackColor = Red;
-		((Control)val7).ForeColor = Color.White;
-		((Control)val4).Controls.Add((Control)(object)val7);
-		val.Controls.Add((Control)(object)val4, 0, 2);
+		val7.Dock = 0;
+		val7.Width = 194;
+		val7.BackColor = Red;
+		val7.ForeColor = Color.White;
+		val4.Controls.Add(val7);
+		val.Controls.Add(val4, 0, 2);
 	}
 
 	private void Guard(Action action)
 	{
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		try
 		{
 			action();
 		}
 		catch (Exception ex)
 		{
-			((Control)status).Text = "Stopped: " + ex.Message;
-			MessageBox.Show((IWin32Window)(object)this, ex.Message, "Editor", (MessageBoxButtons)0, (MessageBoxIcon)48);
+			status.Text = "Stopped: " + ex.Message;
+			MessageBox.Show(this, ex.Message, "Editor", 0, (MessageBoxIcon)48);
 		}
 	}
 
 	private bool Discard()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Invalid comparison between Unknown and I4
-		if (dirty || ((Control)save65).Enabled)
+		if (dirty || save65.Enabled)
 		{
-			return (int)MessageBox.Show((IWin32Window)(object)this, "Discard unapplied edits?", "Unapplied edits", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6;
+			return (int)MessageBox.Show(this, "Discard unapplied edits?", "Unapplied edits", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6;
 		}
 		return true;
 	}
@@ -4503,16 +4092,15 @@ public class EditorForm : Form
 		Button obj = live094;
 		Button obj2 = career094;
 		Button obj3 = reset094;
-		bool flag3 = (((Control)test094).Enabled = flag);
-		bool flag5 = (((Control)obj3).Enabled = flag3);
-		bool enabled = (((Control)obj2).Enabled = flag5);
-		((Control)obj).Enabled = enabled;
+		bool flag3 = (test094.Enabled = flag);
+		bool flag5 = (obj3.Enabled = flag3);
+		bool enabled = (obj2.Enabled = flag5);
+		obj.Enabled = enabled;
 		photoId = -2;
 	}
 
 	internal bool PickEdition()
 	{
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		string environmentVariable = Environment.GetEnvironmentVariable("U3CC_SETUP_ROOT");
 		if (!string.IsNullOrEmpty(environmentVariable) && File.Exists(Path.Combine(environmentVariable, "ufc3.exe")))
 		{
@@ -4614,10 +4202,8 @@ public class EditorForm : Form
 
 	private void RemoveArena()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Invalid comparison between Unknown and I4
 		Transactions.GameClosed();
-		if ((int)MessageBox.Show((IWin32Window)(object)this, "Restore WFA and remove the separate arena build? Your original Recomp, saves and Dream pack stay installed. Changed support files and logs are kept.", "Remove arena patch", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+		if ((int)MessageBox.Show(this, "Restore WFA and remove the separate arena build? Your original Recomp, saves and Dream pack stay installed. Changed support files and logs are kept.", "Remove arena patch", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 		{
 			if (League.Current(root) != "WFA" || File.Exists(Binary.Target(root, "DAT\\stage\\u3cc-venue.txt")))
 			{
@@ -4625,7 +4211,7 @@ public class EditorForm : Form
 			}
 			Standalone.Select(root, "Current mods");
 			RemoveBuiltFiles(root);
-			((Control)status).Text = "Arena patch removed. Launch the original game for WFA.";
+			status.Text = "Arena patch removed. Launch the original game for WFA.";
 		}
 	}
 
@@ -4691,74 +4277,54 @@ public class EditorForm : Form
 
 	private bool LaunchPanel(ProcessStartInfo plan, string preview)
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Expected O, but got Unknown
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Expected O, but got Unknown
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Expected O, but got Unknown
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Expected O, but got Unknown
-		//IL_0432: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0439: Expected O, but got Unknown
-		//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ea: Expected O, but got Unknown
-		//IL_04a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a8: Expected O, but got Unknown
-		//IL_06be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06c4: Invalid comparison between Unknown and I4
-		//IL_0665: Unknown result type (might be due to invalid IL or missing references)
-		//IL_066c: Expected O, but got Unknown
 		LinkLabelLinkClickedEventHandler val = null;
 		bool flag = plan == null;
 		string path = LaunchPreference();
 		Form val2 = new Form();
-		((Control)val2).Text = (flag ? "Companion options" : "Launch game");
+		val2.Text = (flag ? "Companion options" : "Launch game");
 		val2.ClientSize = new Size(550, flag ? 255 : 458);
 		val2.FormBorderStyle = (FormBorderStyle)3;
 		val2.MaximizeBox = false;
 		val2.MinimizeBox = false;
 		val2.StartPosition = (FormStartPosition)4;
-		((Control)val2).BackColor = Ink.Page;
-		((Control)val2).ForeColor = Ink.Light;
-		((Control)val2).Font = ((Control)this).Font;
-		val2.Icon = ((Form)this).Icon;
+		val2.BackColor = Ink.Page;
+		val2.ForeColor = Ink.Light;
+		val2.Font = this.Font;
+		val2.Icon = this.Icon;
 		Form f = val2;
 		try
 		{
 			Action<string, int, int, int, Color> action = delegate(string text, int x, int top, int w, Color color)
 			{
-				//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0011: Expected O, but got Unknown
-				Control.ControlCollection controls3 = ((Control)f).Controls;
+				Control.ControlCollection controls3 = f.Controls;
 				Label val14 = new Label();
-				((Control)val14).Left = x;
-				((Control)val14).Top = top;
-				((Control)val14).Width = w;
-				((Control)val14).Height = 27;
-				((Control)val14).Text = text;
-				((Control)val14).ForeColor = color;
+				val14.Left = x;
+				val14.Top = top;
+				val14.Width = w;
+				val14.Height = 27;
+				val14.Text = text;
+				val14.ForeColor = color;
 				val14.AutoEllipsis = true;
 				val14.TextAlign = (ContentAlignment)16;
-				controls3.Add((Control)(object)val14);
+				controls3.Add(val14);
 			};
-			Control.ControlCollection controls = ((Control)f).Controls;
+			Control.ControlCollection controls = f.Controls;
 			Panel val3 = new Panel();
-			((Control)val3).BackColor = Ink.Red;
-			((Control)val3).Left = 0;
-			((Control)val3).Top = 0;
-			((Control)val3).Height = 4;
-			((Control)val3).Width = 550;
-			controls.Add((Control)(object)val3);
-			Control.ControlCollection controls2 = ((Control)f).Controls;
+			val3.BackColor = Ink.Red;
+			val3.Left = 0;
+			val3.Top = 0;
+			val3.Height = 4;
+			val3.Width = 550;
+			controls.Add(val3);
+			Control.ControlCollection controls2 = f.Controls;
 			Label val4 = new Label();
-			((Control)val4).Text = (flag ? "COMPANION OPTIONS" : "GAME CHECK");
-			((Control)val4).Font = new Font("Impact", 21f);
-			((Control)val4).Left = 24;
-			((Control)val4).Top = 18;
-			((Control)val4).Height = 42;
-			((Control)val4).Width = 260;
-			controls2.Add((Control)(object)val4);
+			val4.Text = (flag ? "COMPANION OPTIONS" : "GAME CHECK");
+			val4.Font = new Font("Impact", 21f);
+			val4.Left = 24;
+			val4.Top = 18;
+			val4.Height = 42;
+			val4.Width = 260;
+			controls2.Add(val4);
 			if (flag)
 			{
 				string text2 = Standalone.Active(root);
@@ -4768,7 +4334,7 @@ public class EditorForm : Form
 					Guard(delegate
 					{
 						f.Close();
-						((Control)this).BeginInvoke((Delegate)(Action)delegate
+						this.BeginInvoke((Action)delegate
 						{
 							Guard(delegate
 							{
@@ -4777,9 +4343,9 @@ public class EditorForm : Form
 						});
 					});
 				});
-				((Control)val5).Dock = (DockStyle)0;
-				((Control)val5).SetBounds(350, 64, 174, 36);
-				((Control)f).Controls.Add((Control)(object)val5);
+				val5.Dock = 0;
+				val5.SetBounds(350, 64, 174, 36);
+				f.Controls.Add(val5);
 			}
 			if (!flag)
 			{
@@ -4824,60 +4390,60 @@ public class EditorForm : Form
 				action(flag2 ? "Shared saves   /   Use only base-roster compatible careers" : (flag3 ? "ufc3.exe    /    Original game" : "CareerCompanion\\Native\\ufc3.exe    /    Original saves and mods"), 26, 295, 505, Ink.Gold);
 			}
 			LinkLabel val7 = new LinkLabel();
-			((Control)val7).Text = "What do these checks mean?";
+			val7.Text = "What do these checks mean?";
 			val7.LinkColor = Ink.Gold;
 			val7.ActiveLinkColor = Color.White;
-			((Control)val7).Left = 286;
-			((Control)val7).Top = 26;
-			((Control)val7).Width = 238;
-			((Control)val7).Height = 28;
-			((Label)val7).TextAlign = (ContentAlignment)64;
+			val7.Left = 286;
+			val7.Top = 26;
+			val7.Width = 238;
+			val7.Height = 28;
+			val7.TextAlign = (ContentAlignment)64;
 			LinkLabel val8 = val7;
 			if (val == null)
 			{
-				val = (LinkLabelLinkClickedEventHandler)delegate
+				val = delegate
 				{
 					CheckHelp();
 				};
 			}
 			val8.LinkClicked += val;
-			((Control)f).Controls.Add((Control)(object)val8);
-			((Control)val8).BringToFront();
+			f.Controls.Add(val8);
+			val8.BringToFront();
 			int num = f.ClientSize.Height - 119;
 			CheckBox val9 = new CheckBox();
-			((Control)val9).Text = "Show this checklist before launching the game";
-			((Control)val9).Left = 26;
-			((Control)val9).Top = num;
-			((Control)val9).Width = 505;
-			((Control)val9).Height = 25;
+			val9.Text = "Show this checklist before launching the game";
+			val9.Left = 26;
+			val9.Top = num;
+			val9.Width = 505;
+			val9.Height = 25;
 			val9.Checked = !File.Exists(path);
-			((Control)val9).ForeColor = Ink.Light;
+			val9.ForeColor = Ink.Light;
 			CheckBox val10 = val9;
-			((Control)f).Controls.Add((Control)(object)val10);
+			f.Controls.Add(val10);
 			action("Compatibility checks always run. This setting applies to this game folder.", 26, num + 24, 510, Ink.Dim);
 			Button val11 = Btn(flag ? "Save options" : "Launch game", null);
-			((Control)val11).Dock = (DockStyle)0;
-			((Control)val11).BackColor = Ink.Red;
-			((Control)val11).ForeColor = Color.White;
-			((Control)val11).SetBounds(350, num + 63, 174, 37);
+			val11.Dock = 0;
+			val11.BackColor = Ink.Red;
+			val11.ForeColor = Color.White;
+			val11.SetBounds(350, num + 63, 174, 37);
 			val11.DialogResult = (DialogResult)1;
-			((Control)f).Controls.Add((Control)(object)val11);
-			f.AcceptButton = (IButtonControl)(object)val11;
+			f.Controls.Add(val11);
+			f.AcceptButton = val11;
 			Button val12 = Btn("Cancel", null);
-			((Control)val12).Dock = (DockStyle)0;
-			((Control)val12).SetBounds(215, num + 63, 125, 37);
+			val12.Dock = 0;
+			val12.SetBounds(215, num + 63, 125, 37);
 			val12.DialogResult = (DialogResult)2;
-			((Control)f).Controls.Add((Control)(object)val12);
-			f.CancelButton = (IButtonControl)(object)val12;
+			f.Controls.Add(val12);
+			f.CancelButton = val12;
 			if (preview != null)
 			{
-				((Control)f).Show();
+				f.Show();
 				Application.DoEvents();
-				Bitmap val13 = new Bitmap(((Control)f).Width, ((Control)f).Height);
+				Bitmap val13 = new Bitmap(f.Width, f.Height);
 				try
 				{
-					((Control)f).DrawToBitmap(val13, new Rectangle(0, 0, ((Image)val13).Width, ((Image)val13).Height));
-					((Image)val13).Save(preview);
+					f.DrawToBitmap(val13, new Rectangle(0, 0, val13.Width, val13.Height));
+					val13.Save(preview);
 				}
 				finally
 				{
@@ -4886,7 +4452,7 @@ public class EditorForm : Form
 				f.Close();
 				return false;
 			}
-			if ((int)f.ShowDialog((IWin32Window)(object)this) != 1)
+			if ((int)f.ShowDialog(this) != 1)
 			{
 				return false;
 			}
@@ -4915,9 +4481,7 @@ public class EditorForm : Form
 
 	private void LaunchArena()
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Invalid comparison between Unknown and I4
-		if (dirty && (int)MessageBox.Show((IWin32Window)(object)this, "Unsaved changes will not appear in the game. Launch with your last saved data?", "Launch game", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+		if (dirty && (int)MessageBox.Show(this, "Unsaved changes will not appear in the game. Launch with your last saved data?", "Launch game", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 		{
 			return;
 		}
@@ -4932,52 +4496,41 @@ public class EditorForm : Form
 			Binary.Require(processStartInfo2.FileName == processStartInfo.FileName && processStartInfo2.Arguments == processStartInfo.Arguments, "Promotion changed. Review the game check again.");
 		}
 		Process.Start(processStartInfo);
-		((Control)status).Text = "Game launched    /    " + ((Standalone.Active(root) == "Current mods") ? League.Current(root) : ("Standalone " + Standalone.Active(root)));
+		status.Text = "Game launched    /    " + ((Standalone.Active(root) == "Current mods") ? League.Current(root) : ("Standalone " + Standalone.Active(root)));
 	}
 
 	private void Browse(object sender, EventArgs e)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Expected O, but got Unknown
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Expected O, but got Unknown
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Expected O, but got Unknown
-		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ef: Expected O, but got Unknown
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f6: Expected O, but got Unknown
 		ContextMenuStrip val = new ContextMenuStrip();
-		((ToolStrip)val).BackColor = Ink.Card;
-		((ToolStrip)val).ForeColor = Ink.Light;
-		((ToolStrip)val).Renderer = (ToolStripRenderer)new ToolStripProfessionalRenderer((ProfessionalColorTable)(object)new PopupColors());
-		((ToolStripDropDownMenu)val).ShowImageMargin = false;
-		((Control)val).Font = ((Control)this).Font;
+		val.BackColor = Ink.Card;
+		val.ForeColor = Ink.Light;
+		val.Renderer = new ToolStripProfessionalRenderer(new PopupColors());
+		val.ShowImageMargin = false;
+		val.Font = this.Font;
 		ContextMenuStrip menu = val;
-		((ToolStrip)menu).Items.Add("Launch game…", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Launch game…", null, delegate
 		{
 			Guard(LaunchArena);
 		});
-		((ToolStrip)menu).Items.Add("Explain launch checks", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Explain launch checks", null, delegate
 		{
 			CheckHelp();
 		});
-		((ToolStrip)menu).Items.Add("Arena library…", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Arena library…", null, delegate
 		{
 			Guard(delegate
 			{
 				ArenaLibrary();
 			});
 		});
-		((ToolStrip)menu).Items.Add("Remove arena patch…", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Remove arena patch…", null, delegate
 		{
 			Guard(RemoveArena);
 		});
-		((ToolStrip)menu).Items.Add("About and installation diagnostics", (Image)null, (EventHandler)delegate
+		menu.Items.Add("About and installation diagnostics", null, delegate
 		{
 			Guard(delegate
 			{
-				//IL_0232: Unknown result type (might be due to invalid IL or missing references)
 				string path = Path.Combine(root, "version.txt");
 				string path2 = Path.Combine(root, "ufc3.exe");
 				string text = "Missing executable";
@@ -4996,10 +4549,10 @@ public class EditorForm : Form
 				string text2 = Standalone.Active(root);
 				string text3 = ((text2 == "Current mods") ? root : Standalone.Folder(root, text2));
 				string path3 = Binary.Target(text3, "DAT\\stage\\u3cc-venue.txt");
-				MessageBox.Show((IWin32Window)(object)this, "UFC Undisputed 3 Career Companion 1.0.5   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
+				MessageBox.Show(this, "UFC Undisputed 3 Career Companion 1.0.5   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
 			});
 		});
-		((ToolStrip)menu).Items.Add("Use default Recomp folder", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Use default Recomp folder", null, delegate
 		{
 			Guard(delegate
 			{
@@ -5009,44 +4562,40 @@ public class EditorForm : Form
 				}
 			});
 		}).Enabled = Directory.Exists(DefaultRoot);
-		((ToolStrip)menu).Items.Add((ToolStripItem)new ToolStripSeparator());
-		((ToolStrip)menu).Items.Add((pad10 ? "✓ " : "") + "Controller overlay   /   Back + Start", (Image)null, (EventHandler)delegate
+		menu.Items.Add(new ToolStripSeparator());
+		menu.Items.Add((pad10 ? "✓ " : "") + "Controller overlay   /   Back + Start", null, delegate
 		{
 			pad10 = !pad10;
 			prior10 = 0;
-			((Control)status).Text = (pad10 ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
+			status.Text = (pad10 ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
 		});
 		if (Binary.Reborn(root))
 		{
-			((ToolStrip)menu).Items.Add("Reborn portrait settings…", (Image)null, (EventHandler)delegate
+			menu.Items.Add("Reborn portrait settings…", null, delegate
 			{
 				Guard(Readback10);
 			});
 		}
-		((ToolStrip)menu).Items.Add("Choose another folder…", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Choose another folder…", null, delegate
 		{
 			ChooseFolder();
 		});
-		((ToolStripDropDown)menu).Closed += (ToolStripDropDownClosedEventHandler)delegate
+		menu.Closed += delegate
 		{
-			((Control)this).BeginInvoke((Delegate)new Action(((Component)(object)menu).Dispose));
+			this.BeginInvoke(new Action((menu).Dispose));
 		};
 		Control val2 = (Control)sender;
-		((ToolStripDropDown)menu).Show(val2, new Point(0, 0), (ToolStripDropDownDirection)1);
+		menu.Show(val2, new Point(0, 0), (ToolStripDropDownDirection)1);
 	}
 
 	private void ChooseFolder()
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Expected O, but got Unknown
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Invalid comparison between Unknown and I4
 		FolderBrowserDialog d = new FolderBrowserDialog();
 		try
 		{
 			d.Description = "Choose the Recomp folder containing ufc3.exe";
-			d.SelectedPath = ((Control)rootBox).Text;
-			if ((int)((CommonDialog)d).ShowDialog((IWin32Window)(object)this) != 1)
+			d.SelectedPath = rootBox.Text;
+			if ((int)d.ShowDialog(this) != 1)
 			{
 				return;
 			}
@@ -5062,7 +4611,7 @@ public class EditorForm : Form
 		{
 			if (d != null)
 			{
-				((IDisposable)d).Dispose();
+				d.Dispose();
 			}
 		}
 	}
@@ -5077,8 +4626,8 @@ public class EditorForm : Form
 		notice10.Stop();
 		root = text;
 		PlatformControls();
-		((Control)rootBox).Text = root;
-		((Control)edition).Text = (Binary.Reborn(root) ? "REBORN  1.1    /    V1.0.5" : "RECOMP    /    V1.0.5");
+		rootBox.Text = root;
+		edition.Text = (Binary.Reborn(root) ? "REBORN  1.1    /    V1.0.5" : "RECOMP    /    V1.0.5");
 		loading = true;
 		try
 		{
@@ -5112,16 +4661,16 @@ public class EditorForm : Form
 				roster = Roster.Load(root, moves);
 				foreach (Donor item in roster.Fighters.OrderBy((Donor x) => x.Name))
 				{
-					donors.Items.Add((object)item);
+					donors.Items.Add(item);
 				}
 				if (donors.Items.Count > 0)
 				{
-					((ListControl)donors).SelectedIndex = 0;
+					donors.SelectedIndex = 0;
 				}
 			}
 			catch (Exception ex2)
 			{
-				((Control)rosterInfo).Text = "Roster unavailable. " + ex2.Message;
+				rosterInfo.Text = "Roster unavailable. " + ex2.Message;
 			}
 			banner.LoadArt(root, new string[3] { "Silva", "Jones", "St-Pierre" }.Select((string name, int i) => ((roster == null) ? null : roster.Fighters.FirstOrDefault((Donor x) => x.Name.Contains((i == 0) ? "Anderson Silva" : ((i == 1) ? "Jon Jones" : name))))?.Id ?? (i + 1)).ToArray());
 			List<string> list = new List<string>();
@@ -5136,7 +4685,7 @@ public class EditorForm : Form
 					{
 						Fighter fighter = Fighter.Open(item2);
 						fighter.PhotoFile = Path.Combine(root, "UFC3-Editor-Settings", Binary.Identity(root, fighter) + ".portrait.png");
-						fighters.Items.Add((object)fighter);
+						fighters.Items.Add(fighter);
 					}
 					catch (Exception ex3)
 					{
@@ -5185,7 +4734,7 @@ public class EditorForm : Form
 			Scan100(list);
 			if (fighters.Items.Count > 0)
 			{
-				fighters.SelectedItem = ((IEnumerable)fighters.Items).Cast<Fighter>().FirstOrDefault((Fighter f) => f.SelectionKey == previousPath) ?? fighters.Items[0];
+				fighters.SelectedItem = fighters.Items.Cast<Fighter>().FirstOrDefault((Fighter f) => f.SelectionKey == previousPath) ?? fighters.Items[0];
 			}
 			LoadFighter();
 			dirty = false;
@@ -5193,15 +4742,15 @@ public class EditorForm : Form
 			{
 				tabs.SelectedIndex = 13;
 			}
-			((Control)status).Text = ((moveError == null) ? ("Loaded " + (fighters.Items.Count - careers.Count) + " created fighter" + ((fighters.Items.Count - careers.Count == 1) ? "" : "s") + "     /     " + ((roster != null) ? roster.Fighters.Count : 0) + " donors     /     " + careers.Count + " roster careers     /     " + moves.Count + " techniques") : ("Techniques unavailable: " + moveError));
+			status.Text = ((moveError == null) ? ("Loaded " + (fighters.Items.Count - careers.Count) + " created fighter" + ((fighters.Items.Count - careers.Count == 1) ? "" : "s") + "     /     " + ((roster != null) ? roster.Fighters.Count : 0) + " donors     /     " + careers.Count + " roster careers     /     " + moves.Count + " techniques") : ("Techniques unavailable: " + moveError));
 			if (this.fighter != null && this.fighter.Pending)
 			{
-				((Control)status).Text = "Finish career setup and save in-game, then click Reload saves.    /    " + rosterCount() + " donors    /    " + moves.Count + " techniques";
+				status.Text = "Finish career setup and save in-game, then click Reload saves.    /    " + rosterCount() + " donors    /    " + moves.Count + " techniques";
 			}
 			if (list.Count > 0)
 			{
 				Label obj = status;
-				((Control)obj).Text = ((Control)obj).Text + " Skipped: " + string.Join("; ", list);
+				obj.Text = obj.Text + " Skipped: " + string.Join("; ", list);
 			}
 		}
 		finally
@@ -5212,10 +4761,6 @@ public class EditorForm : Form
 
 	public void RenderPreviews(string path)
 	{
-		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029d: Expected O, but got Unknown
-		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0239: Expected O, but got Unknown
 		if (fighter != null && !fighter.Pending)
 		{
 			RatingsDialog(new Appearance.Ratings
@@ -5225,10 +4770,10 @@ public class EditorForm : Form
 			byte[] a = (byte[])(fighter.RawBank ?? fighter.Caf).Clone();
 			for (int j = 0; j < 22; j++)
 			{
-				((Control)values[j]).Text = (200 + j).ToString();
+				values[j].Text = (200 + j).ToString();
 			}
 			Binary.Require(Enumerable.Range(0, 22).All((int i) => Cell(stats.Rows[i], 1, 255) == 200 + i), "Rating entry failed");
-			((Control)values[0]).Text = "256";
+			values[0].Text = "256";
 			bool flag = false;
 			try
 			{
@@ -5255,13 +4800,13 @@ public class EditorForm : Form
 				dirty = false;
 				if (fighter != null && fighter.Career)
 				{
-					((Control)status).Text = "Tracking the selected career. Save in-game to refresh fight history.";
+					status.Text = "Tracking the selected career. Save in-game to refresh fight history.";
 				}
 			}
 			if (k == 2 && fighter != null && fighter.Career && donors.SelectedItem != null)
 			{
 				Stage(merge: false);
-				foreach (DataGridViewRow item in (IEnumerable)tech.Rows)
+				foreach (DataGridViewRow item in tech.Rows)
 				{
 					DataGridViewRow val = item;
 					val.Cells[3].Value = 3;
@@ -5270,11 +4815,11 @@ public class EditorForm : Form
 			}
 			tabs.SelectedIndex = k;
 			Application.DoEvents();
-			Bitmap val2 = new Bitmap(((Control)this).Width, ((Control)this).Height);
+			Bitmap val2 = new Bitmap(this.Width, this.Height);
 			try
 			{
-				((Control)this).DrawToBitmap(val2, new Rectangle(0, 0, ((Control)this).Width, ((Control)this).Height));
-				((Image)val2).Save((k == 0) ? path : Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + "-" + k + ".png"));
+				this.DrawToBitmap(val2, new Rectangle(0, 0, this.Width, this.Height));
+				val2.Save((k == 0) ? path : Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + "-" + k + ".png"));
 			}
 			finally
 			{
@@ -5285,11 +4830,9 @@ public class EditorForm : Form
 
 	private void LoadFighter()
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Invalid comparison between Unknown and I4
-		if (!loading && (fighterDirty || ((Control)save65).Enabled) && fighters.SelectedItem != fighter)
+		if (!loading && (fighterDirty || save65.Enabled) && fighters.SelectedItem != fighter)
 		{
-			if ((int)MessageBox.Show((IWin32Window)(object)this, "Discard unapplied changes to the current fighter?", "Switch fighter", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+			if ((int)MessageBox.Show(this, "Discard unapplied changes to the current fighter?", "Switch fighter", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 			{
 				loading = true;
 				fighters.SelectedItem = fighter;
@@ -5306,21 +4849,21 @@ public class EditorForm : Form
 			importing = false;
 			fighter = fighters.SelectedItem as Fighter;
 			Button obj = live094;
-			bool enabled = (((Control)career094).Enabled = fighter != null && fighter.Record == null && !Binary.Reborn(root));
-			((Control)obj).Enabled = enabled;
+			bool enabled = (career094.Enabled = fighter != null && fighter.Record == null && !Binary.Reborn(root));
+			obj.Enabled = enabled;
 			stats.Rows.Clear();
 			tech.Rows.Clear();
-			((Control)save).Enabled = fighter != null && !fighter.Pending;
-			((Control)actions).Enabled = fighter != null && fighter.Career;
+			save.Enabled = fighter != null && !fighter.Pending;
+			actions.Enabled = fighter != null && fighter.Career;
 			if (fighter == null)
 			{
-				((Control)fighterInfo).Text = "No supported fighter save found";
+				fighterInfo.Text = "No supported fighter save found";
 				return;
 			}
 			if (fighter.Pending)
 			{
 				actions.Value = 0m;
-				((Control)fighterInfo).Text = fighter.Name + " • Setup pending";
+				fighterInfo.Text = fighter.Name + " • Setup pending";
 				ShowDonor();
 				return;
 			}
@@ -5333,7 +4876,7 @@ public class EditorForm : Form
 				});
 			}
 			actions.Value = Math.Min(100, (int)fighter.Caf[119273]);
-			((Control)fighterInfo).Text = fighter.Name + (fighter.Career ? " • Career" : " • Created fighter");
+			fighterInfo.Text = fighter.Name + (fighter.Career ? " • Career" : " • Created fighter");
 			ShowDonor();
 			foreach (Move item in moves.Values.OrderBy((Move m) => m.Id))
 			{
@@ -5376,15 +4919,13 @@ public class EditorForm : Form
 	{
 		Guard(delegate
 		{
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Expected O, but got Unknown
 			Binary.Require(this.fighter != null, "Load a fighter first.");
 			stats.EndEdit();
 			tech.EndEdit();
-			int[] array = (from DataGridViewRow r in (IEnumerable)stats.Rows
-				select Cell(r, 1, 255)).ToArray();
+			int[] array = (from DataGridViewRow r in stats.Rows
+						   select Cell(r, 1, 255)).ToArray();
 			Dictionary<int, int> dictionary = new Dictionary<int, int>();
-			foreach (DataGridViewRow item in (IEnumerable)tech.Rows)
+			foreach (DataGridViewRow item in tech.Rows)
 			{
 				DataGridViewRow val = item;
 				dictionary[(int)val.Cells[0].Value] = Cell(val, 3, 3);
@@ -5398,7 +4939,7 @@ public class EditorForm : Form
 			if (this.fighter.Record != null)
 			{
 				LoadRoot(root);
-				((Control)status).Text = ((text == null) ? "No changes." : "Roster career saved with backup.");
+				status.Text = ((text == null) ? "No changes." : "Roster career saved with backup.");
 			}
 			else
 			{
@@ -5415,7 +4956,7 @@ public class EditorForm : Form
 				}
 				LoadFighter();
 				fighterDirty = false;
-				((Control)status).Text = ((text == null) ? "No fighter changes to save." : ("Fighter saved. Backup: " + Path.GetFileName(text)));
+				status.Text = ((text == null) ? "No fighter changes to save." : ("Fighter saved. Backup: " + Path.GetFileName(text)));
 			}
 		});
 	}
@@ -5463,7 +5004,7 @@ public class EditorForm : Form
 					paramSource = array2;
 				}
 				bgDirty = false;
-				((Control)status).Text = ((text == null) ? "No new-career changes to apply." : ("New-career overrides saved. Backup: " + Path.GetFileName(text)));
+				status.Text = ((text == null) ? "No new-career changes to apply." : ("New-career overrides saved. Backup: " + Path.GetFileName(text)));
 			}
 		});
 	}
@@ -5533,18 +5074,16 @@ public class EditorForm : Form
 
 	private void Readback10()
 	{
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Invalid comparison between Unknown and I4
 		string text = Path.Combine(root, "Xenia Canary");
 		string text2 = ReadbackValue10(File.ReadAllText(Path.Combine(text, "xenia-offline.config.toml")));
 		string text3 = ReadbackValue10(File.ReadAllText(Path.Combine(text, "config\\5451087D.config.toml")));
 		bool flag = text2 == "full" || text3 == "full";
 		string text4 = (flag ? "Restore performance mode? This disables GPU readback. Existing saved portraits are left intact." : "Enable full GPU readback temporarily? This can severely reduce performance. Resave your appearance in Customize, close Xenia, then return here to restore performance mode.");
-		if ((int)MessageBox.Show((IWin32Window)(object)this, "Offline   /   " + text2 + "      UFC   /   " + text3 + "\n\n" + text4 + "\n\nBoth settings files will be backed up.", "Reborn portrait settings", (MessageBoxButtons)4, (MessageBoxIcon)64, (MessageBoxDefaultButton)256) == 6)
+		if ((int)MessageBox.Show(this, "Offline   /   " + text2 + "      UFC   /   " + text3 + "\n\n" + text4 + "\n\nBoth settings files will be backed up.", "Reborn portrait settings", (MessageBoxButtons)4, (MessageBoxIcon)64, (MessageBoxDefaultButton)256) == 6)
 		{
 			Transactions.GameClosed();
 			WriteMode10(text, flag ? "none" : "full");
-			((Control)status).Text = (flag ? "Performance mode restored." : "Full readback on. Restore performance mode after saving your appearance.");
+			status.Text = (flag ? "Performance mode restored." : "Full readback on. Restore performance mode after saving your appearance.");
 		}
 	}
 
@@ -5555,107 +5094,87 @@ public class EditorForm : Form
 
 	private void RatingsDialog(Appearance.Ratings live, string previewPath)
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Expected O, but got Unknown
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Expected O, but got Unknown
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Expected O, but got Unknown
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Expected O, but got Unknown
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Expected O, but got Unknown
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0250: Expected O, but got Unknown
-		//IL_028d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0294: Expected O, but got Unknown
-		//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d6: Expected O, but got Unknown
-		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0362: Expected O, but got Unknown
-		//IL_0525: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0515: Unknown result type (might be due to invalid IL or missing references)
 		byte[] undo = null;
 		Form val = new Form();
-		((Control)val).Text = "UFC Undisputed 3    /    Live ratings";
-		val.Icon = ((Form)this).Icon;
+		val.Text = "UFC Undisputed 3    /    Live ratings";
+		val.Icon = this.Icon;
 		val.StartPosition = (FormStartPosition)4;
 		val.ClientSize = new Size(850, 630);
 		val.FormBorderStyle = (FormBorderStyle)3;
 		val.MinimizeBox = false;
 		val.MaximizeBox = false;
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
 		Form dlg = val;
 		try
 		{
 			Label val2 = new Label();
-			((Control)val2).Left = 22;
-			((Control)val2).Top = 12;
-			((Control)val2).Width = 805;
-			((Control)val2).Height = 35;
-			((Control)val2).Text = fighter.Name.ToUpperInvariant() + "    /    LIVE RATINGS";
-			((Control)val2).Font = new Font("Arial Narrow", 18f, (FontStyle)1);
+			val2.Left = 22;
+			val2.Top = 12;
+			val2.Width = 805;
+			val2.Height = 35;
+			val2.Text = fighter.Name.ToUpperInvariant() + "    /    LIVE RATINGS";
+			val2.Font = new Font("Arial Narrow", 18f, (FontStyle)1);
 			Label val3 = val2;
 			Label val4 = new Label();
-			((Control)val4).Left = 24;
-			((Control)val4).Top = 53;
-			((Control)val4).Width = 805;
-			((Control)val4).Height = 44;
-			((Control)val4).ForeColor = Ink.Dim;
-			((Control)val4).Text = "Stay on Career > My Fighter while applying. Only the 22 ratings below change.\\nReopen My Fighter to refresh the display. Save in-game to keep your changes.".Replace("\\n", Environment.NewLine);
+			val4.Left = 24;
+			val4.Top = 53;
+			val4.Width = 805;
+			val4.Height = 44;
+			val4.ForeColor = Ink.Dim;
+			val4.Text = "Stay on Career > My Fighter while applying. Only the 22 ratings below change.\\nReopen My Fighter to refresh the display. Save in-game to keep your changes.".Replace("\\n", Environment.NewLine);
 			Label val5 = val4;
 			Label val6 = new Label();
-			((Control)val6).Left = 23;
-			((Control)val6).Top = 588;
-			((Control)val6).Width = 810;
-			((Control)val6).Height = 36;
-			((Control)val6).ForeColor = Ink.Gold;
-			((Control)val6).Text = "Read from the running game. Offline edits are separate.";
+			val6.Left = 23;
+			val6.Top = 588;
+			val6.Width = 810;
+			val6.Height = 36;
+			val6.ForeColor = Ink.Gold;
+			val6.Text = "Read from the running game. Offline edits are separate.";
 			Label info = val6;
-			((Control)dlg).Controls.AddRange((Control[])(object)new Control[3]
+			dlg.Controls.AddRange(new Control[3]
 			{
-				(Control)val3,
-				(Control)val5,
-				(Control)info
+				val3,
+				val5,
+				info
 			});
-			NumericUpDown[] fields = (NumericUpDown[])(object)new NumericUpDown[22];
+			NumericUpDown[] fields = new NumericUpDown[22];
 			for (int i = 0; i < 22; i++)
 			{
 				int left = 23 + i / 11 * 410;
 				int top = 99 + i % 11 * 38;
 				Panel val7 = new Panel();
-				((Control)val7).Left = left;
-				((Control)val7).Top = top;
-				((Control)val7).Width = 393;
-				((Control)val7).Height = 36;
-				((Control)val7).BackColor = Ink.Card;
+				val7.Left = left;
+				val7.Top = top;
+				val7.Width = 393;
+				val7.Height = 36;
+				val7.BackColor = Ink.Card;
 				Panel val8 = val7;
-				Control.ControlCollection controls = ((Control)val8).Controls;
+				Control.ControlCollection controls = val8.Controls;
 				Label val9 = new Label();
-				((Control)val9).Left = 10;
-				((Control)val9).Top = 7;
-				((Control)val9).Width = 292;
-				((Control)val9).Height = 25;
-				((Control)val9).Text = Labels[i];
-				controls.Add((Control)(object)val9);
+				val9.Left = 10;
+				val9.Top = 7;
+				val9.Width = 292;
+				val9.Height = 25;
+				val9.Text = Labels[i];
+				controls.Add(val9);
 				NumericUpDown val10 = new NumericUpDown();
-				((Control)val10).Left = 303;
-				((Control)val10).Top = 5;
-				((Control)val10).Width = 78;
+				val10.Left = 303;
+				val10.Top = 5;
+				val10.Width = 78;
 				val10.Minimum = 0m;
 				val10.Maximum = 255m;
 				val10.Value = live.Data[i];
-				((UpDownBase)val10).TextAlign = (HorizontalAlignment)2;
-				((Control)val10).BackColor = Ink.Line;
-				((Control)val10).ForeColor = Color.White;
-				((Control)val10).Font = new Font("Segoe UI", 10f, (FontStyle)1);
-				((Control)val10).AccessibleName = Labels[i];
+				val10.TextAlign = (HorizontalAlignment)2;
+				val10.BackColor = Ink.Line;
+				val10.ForeColor = Color.White;
+				val10.Font = new Font("Segoe UI", 10f, (FontStyle)1);
+				val10.AccessibleName = Labels[i];
 				NumericUpDown val11 = val10;
 				fields[i] = val11;
-				((Control)val8).Controls.Add((Control)(object)val11);
-				((Control)dlg).Controls.Add((Control)(object)val8);
+				val8.Controls.Add(val11);
+				dlg.Controls.Add(val8);
 			}
 			Action sync = delegate
 			{
@@ -5669,7 +5188,7 @@ public class EditorForm : Form
 			{
 				if (Binary.Same(live.Data, target))
 				{
-					((Control)info).Text = "Ratings already match.";
+					info.Text = "Ratings already match.";
 				}
 				else
 				{
@@ -5677,8 +5196,8 @@ public class EditorForm : Form
 					live = Appearance.Live(root, fighter, live, target);
 					undo = data;
 					sync();
-					((Control)revert).Enabled = true;
-					((Control)info).Text = "Verified in memory. Reopen My Fighter, check the values, then save in-game.";
+					revert.Enabled = true;
+					info.Text = "Verified in memory. Reopen My Fighter, check the values, then save in-game.";
 				}
 			};
 			Button val12 = Btn("Read live", delegate
@@ -5688,8 +5207,8 @@ public class EditorForm : Form
 					live = Appearance.Live(root, fighter);
 					sync();
 					undo = null;
-					((Control)revert).Enabled = false;
-					((Control)info).Text = "Refreshed from the running game.";
+					revert.Enabled = false;
+					info.Text = "Refreshed from the running game.";
 				});
 			});
 			Button val13 = Btn("Set all to 255", delegate
@@ -5707,7 +5226,7 @@ public class EditorForm : Form
 					commit(undo);
 				});
 			});
-			((Control)revert).Enabled = false;
+			revert.Enabled = false;
 			Button val14 = Btn("Apply live", delegate
 			{
 				Guard(delegate
@@ -5715,27 +5234,25 @@ public class EditorForm : Form
 					commit(fields.Select((NumericUpDown n) => (byte)n.Value).ToArray());
 				});
 			});
-			((Control)val14).BackColor = Red;
+			val14.BackColor = Red;
 			int num = 23;
-			Button[] array = (Button[])(object)new Button[4] { val12, val13, revert, val14 };
+			Button[] array = new Button[4] { val12, val13, revert, val14 };
 			foreach (Button val15 in array)
 			{
-				((Control)val15).Dock = (DockStyle)0;
-				((Control)val15).SetBounds(num, 537, 189, 38);
+				val15.Dock = 0;
+				val15.SetBounds(num, 537, 189, 38);
 				num += 205;
-				((Control)dlg).Controls.Add((Control)(object)val15);
+				dlg.Controls.Add(val15);
 			}
 			if (previewPath != null)
 			{
 				dlg.Shown += delegate
 				{
-					//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-					//IL_001c: Expected O, but got Unknown
-					Bitmap val16 = new Bitmap(((Control)dlg).Width, ((Control)dlg).Height);
+					Bitmap val16 = new Bitmap(dlg.Width, dlg.Height);
 					try
 					{
-						((Control)dlg).DrawToBitmap(val16, new Rectangle(0, 0, ((Control)dlg).Width, ((Control)dlg).Height));
-						((Image)val16).Save(previewPath);
+						dlg.DrawToBitmap(val16, new Rectangle(0, 0, dlg.Width, dlg.Height));
+						val16.Save(previewPath);
 					}
 					finally
 					{
@@ -5743,12 +5260,12 @@ public class EditorForm : Form
 					}
 					dlg.Close();
 				};
-				dlg.ShowDialog((IWin32Window)(object)this);
+				dlg.ShowDialog(this);
 			}
 			else
 			{
-				dlg.ShowDialog((IWin32Window)(object)this);
-				((Control)status).Text = "Live ratings are separate. After saving in-game, use Reload saves to refresh offline values.";
+				dlg.ShowDialog(this);
+				status.Text = "Live ratings are separate. After saving in-game, use Reload saves to refresh offline values.";
 			}
 		}
 		finally
@@ -5762,15 +5279,6 @@ public class EditorForm : Form
 
 	internal void BackupPicker(string testRoot = null, string preview = null)
 	{
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Expected O, but got Unknown
-		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028c: Expected O, but got Unknown
-		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d0: Expected O, but got Unknown
-		//IL_035f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0369: Expected O, but got Unknown
-		//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
 		Binary.Require(root != null, "Load a game folder first.");
 		string parent = Path.Combine(testRoot ?? root, "UFC3-Editor-Backups");
 		List<Backups.Entry> list = new List<Backups.Entry>();
@@ -5799,22 +5307,22 @@ public class EditorForm : Form
 			}
 		}
 		Form val = new Form();
-		((Control)val).Text = "UFC Undisputed 3   /   Backups";
-		val.Icon = ((Form)this).Icon;
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
+		val.Text = "UFC Undisputed 3   /   Backups";
+		val.Icon = this.Icon;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
 		val.ClientSize = new Size(950, 510);
 		val.StartPosition = (FormStartPosition)4;
 		val.FormBorderStyle = (FormBorderStyle)3;
 		val.MaximizeBox = false;
 		val.MinimizeBox = false;
-		((Control)val).Font = ((Control)this).Font;
+		val.Font = this.Font;
 		Form dlg = val;
 		try
 		{
 			DataGridView grid = Grid();
-			((Control)grid).Dock = (DockStyle)0;
-			((Control)grid).SetBounds(20, 56, 910, 335);
+			grid.Dock = 0;
+			grid.SetBounds(20, 56, 910, 335);
 			grid.ReadOnly = true;
 			grid.SelectionMode = (DataGridViewSelectionMode)1;
 			grid.Columns.Add("When", "Saved");
@@ -5826,51 +5334,45 @@ public class EditorForm : Form
 			grid.Columns[2].FillWeight = 160f;
 			grid.Columns[3].FillWeight = 60f;
 			Label val2 = new Label();
-			((Control)val2).Left = 20;
-			((Control)val2).Top = 401;
-			((Control)val2).Width = 910;
-			((Control)val2).Height = 42;
-			((Control)val2).ForeColor = Ink.Dim;
+			val2.Left = 20;
+			val2.Top = 401;
+			val2.Width = 910;
+			val2.Height = 42;
+			val2.ForeColor = Ink.Dim;
 			Label info = val2;
 			Label val3 = new Label();
-			((Control)val3).Left = 20;
-			((Control)val3).Top = 16;
-			((Control)val3).Width = 910;
-			((Control)val3).Height = 32;
-			((Control)val3).Text = "BACKUPS     /     " + list.Count + " available" + ((num > 0) ? ("     /     " + num + " incomplete or unreadable") : "");
-			((Control)val3).Font = new Font("Segoe UI", 12f, (FontStyle)1);
+			val3.Left = 20;
+			val3.Top = 16;
+			val3.Width = 910;
+			val3.Height = 32;
+			val3.Text = "BACKUPS     /     " + list.Count + " available" + ((num > 0) ? ("     /     " + num + " incomplete or unreadable") : "");
+			val3.Font = new Font("Segoe UI", 12f, (FontStyle)1);
 			Label val4 = val3;
 			string chosen = null;
-			Func<Backups.Entry> selected = () => (grid.CurrentRow != null) ? (((DataGridViewBand)grid.CurrentRow).Tag as Backups.Entry) : null;
+			Func<Backups.Entry> selected = () => (grid.CurrentRow != null) ? (grid.CurrentRow.Tag as Backups.Entry) : null;
 			Button use = Btn("Restore selected", delegate
 			{
-				//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0078: Invalid comparison between Unknown and I4
 				Backups.Entry entry4 = selected();
-				if (entry4 != null && (int)MessageBox.Show((IWin32Window)(object)dlg, entry4.Who + "\n" + entry4.Action + "\n" + entry4.Time.ToString("dd MMM yyyy HH:mm:ss") + "\n\nRestore this backup? The editor will check for newer progress first.", "Restore backup", (MessageBoxButtons)4, (MessageBoxIcon)32, (MessageBoxDefaultButton)256) == 6)
+				if (entry4 != null && (int)MessageBox.Show(dlg, entry4.Who + "\n" + entry4.Action + "\n" + entry4.Time.ToString("dd MMM yyyy HH:mm:ss") + "\n\nRestore this backup? The editor will check for newer progress first.", "Restore backup", (MessageBoxButtons)4, (MessageBoxIcon)32, (MessageBoxDefaultButton)256) == 6)
 				{
 					chosen = Path.Combine(entry4.Folder, "backup.txt");
 					dlg.Close();
 				}
 			});
-			((Control)use).BackColor = Ink.Red;
-			((Control)use).Dock = (DockStyle)0;
-			((Control)use).SetBounds(747, 452, 183, 38);
+			use.BackColor = Ink.Red;
+			use.Dock = 0;
+			use.SetBounds(747, 452, 183, 38);
 			Button val5 = Btn("Browse backup.txt…", delegate
 			{
-				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0006: Expected O, but got Unknown
-				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0036: Invalid comparison between Unknown and I4
 				OpenFileDialog val8 = new OpenFileDialog();
-				((FileDialog)val8).InitialDirectory = parent;
-				((FileDialog)val8).Filter = "Editor manifest (backup.txt)|backup.txt";
+				val8.InitialDirectory = parent;
+				val8.Filter = "Editor manifest (backup.txt)|backup.txt";
 				OpenFileDialog val9 = val8;
 				try
 				{
-					if ((int)((CommonDialog)val9).ShowDialog((IWin32Window)(object)dlg) == 1)
+					if ((int)val9.ShowDialog(dlg) == 1)
 					{
-						chosen = ((FileDialog)val9).FileName;
+						chosen = val9.FileName;
 						dlg.Close();
 					}
 				}
@@ -5879,8 +5381,8 @@ public class EditorForm : Form
 					((IDisposable)val9)?.Dispose();
 				}
 			});
-			((Control)val5).Dock = (DockStyle)0;
-			((Control)val5).SetBounds(20, 452, 185, 38);
+			val5.Dock = 0;
+			val5.SetBounds(20, 452, 185, 38);
 			Button val6 = Btn("Open folder", delegate
 			{
 				Guard(delegate
@@ -5889,14 +5391,14 @@ public class EditorForm : Form
 					Process.Start("explorer.exe", "\"" + ((entry3 == null) ? parent : entry3.Folder) + "\"");
 				});
 			});
-			((Control)val6).Dock = (DockStyle)0;
-			((Control)val6).SetBounds(216, 452, 140, 38);
-			((Control)val6).Enabled = Directory.Exists(parent);
+			val6.Dock = 0;
+			val6.SetBounds(216, 452, 140, 38);
+			val6.Enabled = Directory.Exists(parent);
 			Action update = delegate
 			{
 				Backups.Entry entry2 = selected();
-				((Control)use).Enabled = entry2 != null && !entry2.Manual;
-				((Control)info).Text = ((entry2 == null) ? "No completed backups found. New backups will appear here." : (Path.GetFileName(entry2.Folder) + (entry2.Manual ? "\nOpen the folder and follow RESTORE.txt. Manual recovery can replace newer shared data." : "")));
+				use.Enabled = entry2 != null && !entry2.Manual;
+				info.Text = ((entry2 == null) ? "No completed backups found. New backups will appear here." : (Path.GetFileName(entry2.Folder) + (entry2.Manual ? "\nOpen the folder and follow RESTORE.txt. Manual recovery can replace newer shared data." : "")));
 			};
 			foreach (Backups.Entry item in list.OrderByDescending((Backups.Entry x) => x.Time))
 			{
@@ -5907,7 +5409,7 @@ public class EditorForm : Form
 					item.Action,
 					item.Manual ? "Manual" : "Editor"
 				});
-				((DataGridViewBand)grid.Rows[num2]).Tag = item;
+				grid.Rows[num2].Tag = item;
 			}
 			grid.SelectionChanged += delegate
 			{
@@ -5917,26 +5419,24 @@ public class EditorForm : Form
 			{
 				update();
 			};
-			((Control)dlg).Controls.AddRange((Control[])(object)new Control[6]
+			dlg.Controls.AddRange(new Control[6]
 			{
-				(Control)grid,
-				(Control)val4,
-				(Control)info,
-				(Control)use,
-				(Control)val5,
-				(Control)val6
+				grid,
+				val4,
+				info,
+				use,
+				val5,
+				val6
 			});
 			if (preview != null)
 			{
 				dlg.Shown += delegate
 				{
-					//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-					//IL_001c: Expected O, but got Unknown
-					Bitmap val7 = new Bitmap(((Control)dlg).Width, ((Control)dlg).Height);
+					Bitmap val7 = new Bitmap(dlg.Width, dlg.Height);
 					try
 					{
-						((Control)dlg).DrawToBitmap(val7, new Rectangle(0, 0, ((Control)dlg).Width, ((Control)dlg).Height));
-						((Image)val7).Save(preview);
+						dlg.DrawToBitmap(val7, new Rectangle(0, 0, dlg.Width, dlg.Height));
+						val7.Save(preview);
 					}
 					finally
 					{
@@ -5945,12 +5445,12 @@ public class EditorForm : Form
 					dlg.Close();
 				};
 			}
-			dlg.ShowDialog((IWin32Window)(object)this);
+			dlg.ShowDialog(this);
 			if (chosen != null && Discard())
 			{
 				Transactions.Restore(root, chosen);
 				LoadRoot(root);
-				((Control)status).Text = "Backup restored. Previous state saved under Before Restore.";
+				status.Text = "Backup restored. Previous state saved under Before Restore.";
 			}
 		}
 		finally
@@ -5969,129 +5469,88 @@ public class EditorForm : Form
 
 	private void BuildRealism()
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Expected O, but got Unknown
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Expected O, but got Unknown
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Expected O, but got Unknown
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Expected O, but got Unknown
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Expected O, but got Unknown
-		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d3: Expected O, but got Unknown
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ed: Expected O, but got Unknown
-		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0262: Expected O, but got Unknown
-		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c3: Expected O, but got Unknown
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02db: Expected O, but got Unknown
-		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f3: Expected O, but got Unknown
-		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Expected O, but got Unknown
-		//IL_0311: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031b: Expected O, but got Unknown
-		//IL_032f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0336: Expected O, but got Unknown
-		//IL_0352: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0359: Expected O, but got Unknown
-		//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b7: Expected O, but got Unknown
-		//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0467: Expected O, but got Unknown
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Expected O, but got Unknown
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = Tab("Career realism", "Optional rules for the selected career. The dashboard tracks new saves while the editor is open.\nReview the latest result and apply changes with the game closed. Each edit creates a backup.");
 		TableLayoutPanel val2 = new TableLayoutPanel();
-		((Control)val2).Dock = (DockStyle)5;
+		val2.Dock = (DockStyle)5;
 		val2.ColumnCount = 2;
 		val2.RowCount = 1;
 		TableLayoutPanel val3 = val2;
 		val3.ColumnStyles.Add(new ColumnStyle((SizeType)2, 49f));
 		val3.ColumnStyles.Add(new ColumnStyle((SizeType)2, 51f));
-		val.Controls.Add((Control)(object)val3, 0, 1);
+		val.Controls.Add(val3, 0, 1);
 		FlowLayoutPanel val4 = new FlowLayoutPanel();
-		((Control)val4).Dock = (DockStyle)5;
+		val4.Dock = (DockStyle)5;
 		val4.FlowDirection = (FlowDirection)1;
 		val4.WrapContents = false;
-		((ScrollableControl)val4).AutoScroll = true;
-		((Control)val4).Padding = new Padding(14, 10, 0, 0);
-		((Control)val4).BackColor = Ink.Card;
+		val4.AutoScroll = true;
+		val4.Padding = new Padding(14, 10, 0, 0);
+		val4.BackColor = Ink.Card;
 		FlowLayoutPanel val5 = val4;
-		val3.Controls.Add((Control)(object)val5, 0, 0);
+		val3.Controls.Add(val5, 0, 0);
 		string[] array = new string[7] { "Enable realism for this fighter", "Count TKO losses too", "2+ KO losses   /   −2 speed and cardio per loss", "3+ KO losses   /   limit training to 1 action", "4 losses   /   warn me     •     5   /   advise retirement", "Age 35+   /   −1 speed and footwork per year", "Every 3 straight wins   /   +1 training action" };
 		for (int i = 0; i < 7; i++)
 		{
 			CheckBox[] array2 = switches;
 			int num = i;
 			CheckBox val6 = new CheckBox();
-			((Control)val6).Text = array[i];
-			((Control)val6).AutoSize = true;
-			((Control)val6).ForeColor = ((i == 0) ? Ink.Gold : Ink.Light);
-			((Control)val6).Font = new Font("Segoe UI", (i == 0) ? 11f : 9.5f, ((i == 0) ? FontStyle.Bold : FontStyle.Regular));
-			((Control)val6).Margin = new Padding(3, 6, 0, 6);
+			val6.Text = array[i];
+			val6.AutoSize = true;
+			val6.ForeColor = ((i == 0) ? Ink.Gold : Ink.Light);
+			val6.Font = new Font("Segoe UI", (i == 0) ? 11f : 9.5f, ((i == 0) ? FontStyle.Bold : FontStyle.Regular));
+			val6.Margin = new Padding(3, 6, 0, 6);
 			CheckBox val7 = (array2[num] = val6);
-			((Control)val5).Controls.Add((Control)(object)val7);
+			val5.Controls.Add(val7);
 			val7.CheckedChanged += delegate
 			{
 				Preview65();
 			};
 		}
 		FlowLayoutPanel val8 = new FlowLayoutPanel();
-		((Control)val8).AutoSize = true;
+		val8.AutoSize = true;
 		FlowLayoutPanel val9 = val8;
-		Control.ControlCollection controls = ((Control)val9).Controls;
+		Control.ControlCollection controls = val9.Controls;
 		Label val10 = new Label();
-		((Control)val10).AutoSize = true;
-		((Control)val10).Text = "Starting age (simulated)";
-		((Control)val10).ForeColor = Ink.Dim;
-		((Control)val10).Margin = new Padding(0, 4, 12, 0);
-		controls.Add((Control)(object)val10);
-		((Control)val9).Controls.Add((Control)(object)startAge);
-		((Control)val5).Controls.Add((Control)(object)val9);
+		val10.AutoSize = true;
+		val10.Text = "Starting age (simulated)";
+		val10.ForeColor = Ink.Dim;
+		val10.Margin = new Padding(0, 4, 12, 0);
+		controls.Add(val10);
+		val9.Controls.Add(startAge);
+		val5.Controls.Add(val9);
 		startAge.ValueChanged += delegate
 		{
 			Preview65();
 		};
 		TableLayoutPanel val11 = new TableLayoutPanel();
-		((Control)val11).Dock = (DockStyle)5;
+		val11.Dock = (DockStyle)5;
 		val11.RowCount = 3;
 		val11.ColumnCount = 1;
-		((Control)val11).Padding = new Padding(16, 12, 12, 4);
-		((Control)val11).BackColor = Ink.Card;
+		val11.Padding = new Padding(16, 12, 12, 4);
+		val11.BackColor = Ink.Card;
 		TableLayoutPanel val12 = val11;
-		val3.Controls.Add((Control)(object)val12, 1, 0);
+		val3.Controls.Add(val12, 1, 0);
 		val12.RowStyles.Add(new RowStyle((SizeType)1, 46f));
 		val12.RowStyles.Add(new RowStyle((SizeType)1, 95f));
 		val12.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		Label val13 = new Label();
-		((Control)val13).Dock = (DockStyle)5;
-		((Control)val13).Font = new Font("Segoe UI", 14f, (FontStyle)1);
-		((Control)val13).ForeColor = Ink.Light;
+		val13.Dock = (DockStyle)5;
+		val13.Font = new Font("Segoe UI", 14f, (FontStyle)1);
+		val13.ForeColor = Ink.Light;
 		record65 = val13;
 		Label val14 = new Label();
-		((Control)val14).Dock = (DockStyle)5;
-		((Control)val14).ForeColor = Ink.Dim;
+		val14.Dock = (DockStyle)5;
+		val14.ForeColor = Ink.Dim;
 		summary65 = val14;
 		Label val15 = new Label();
-		((Control)val15).Dock = (DockStyle)5;
-		((Control)val15).ForeColor = Ink.Gold;
+		val15.Dock = (DockStyle)5;
+		val15.ForeColor = Ink.Gold;
 		preview65 = val15;
-		val12.Controls.Add((Control)(object)record65, 0, 0);
-		val12.Controls.Add((Control)(object)summary65, 0, 1);
-		val12.Controls.Add((Control)(object)preview65, 0, 2);
+		val12.Controls.Add(record65, 0, 0);
+		val12.Controls.Add(summary65, 0, 1);
+		val12.Controls.Add(preview65, 0, 2);
 		FlowLayoutPanel val16 = new FlowLayoutPanel();
-		((Control)val16).Dock = (DockStyle)5;
-		((Control)val16).Padding = new Padding(0, 7, 0, 0);
+		val16.Dock = (DockStyle)5;
+		val16.Padding = new Padding(0, 7, 0, 0);
 		FlowLayoutPanel val17 = val16;
 		save65 = Btn("Save rules", delegate
 		{
@@ -6101,26 +5560,24 @@ public class EditorForm : Form
 		{
 			Guard(Apply65);
 		});
-		Button[] array3 = (Button[])(object)new Button[2] { save65, apply65 };
+		Button[] array3 = new Button[2] { save65, apply65 };
 		foreach (Button val18 in array3)
 		{
-			((Control)val18).Dock = (DockStyle)0;
-			((Control)val18).Width = 165;
-			((Control)val18).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+			val18.Dock = 0;
+			val18.Width = 165;
+			val18.Paint += delegate (object sender, PaintEventArgs e)
 			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0007: Expected O, but got Unknown
 				Button val19 = (Button)sender;
-				if (!((Control)val19).Enabled)
+				if (!val19.Enabled)
 				{
 					e.Graphics.Clear(Ink.Card);
-					TextRenderer.DrawText((IDeviceContext)(object)e.Graphics, ((Control)val19).Text, ((Control)val19).Font, ((Control)val19).ClientRectangle, Ink.Dim, (TextFormatFlags)5);
+					TextRenderer.DrawText(e.Graphics, val19.Text, val19.Font, val19.ClientRectangle, Ink.Dim, (TextFormatFlags)5);
 				}
 			};
-			((Control)val17).Controls.Add((Control)(object)val18);
+			val17.Controls.Add(val18);
 		}
-		((Control)apply65).BackColor = Red;
-		val.Controls.Add((Control)(object)val17, 0, 2);
+		apply65.BackColor = Red;
+		val.Controls.Add(val17, 0, 2);
 	}
 
 	private void LoadRealism()
@@ -6156,7 +5613,7 @@ public class EditorForm : Form
 		}
 		catch (Exception ex)
 		{
-			((Control)status).Text = ex.Message;
+			status.Text = ex.Message;
 		}
 		finally
 		{
@@ -6179,15 +5636,15 @@ public class EditorForm : Form
 		bool flag = ruleFile != null;
 		for (int i = 0; i < 7; i++)
 		{
-			((Control)switches[i]).Enabled = flag;
+			switches[i].Enabled = flag;
 		}
-		((Control)startAge).Enabled = flag;
-		((Control)apply65).Enabled = false;
-		((Control)save65).Enabled = flag && RuleText() != stored65;
-		((Control)record65).Text = "Select a career save";
+		startAge.Enabled = flag;
+		apply65.Enabled = false;
+		save65.Enabled = flag && RuleText() != stored65;
+		record65.Text = "Select a career save";
 		Label obj = summary65;
-		string text2 = (((Control)preview65).Text = "");
-		((Control)obj).Text = text2;
+		string text2 = (preview65.Text = "");
+		obj.Text = text2;
 		if (!flag)
 		{
 			return;
@@ -6195,14 +5652,14 @@ public class EditorForm : Form
 		try
 		{
 			Season season = Current65();
-			((Control)record65).Text = season.w + " – " + season.l + " – " + season.draw + "    /    " + ((season.n == 60) ? "Last 60 fights" : "Saved fights");
-			((Control)summary65).Text = "Year " + (season.year + 1) + "     •     Modeled age " + (startAge.Value + (decimal)season.year) + "\n" + season.ko + " consecutive " + (switches[1].Checked ? "KO / TKO" : "KO") + " losses     •     " + season.wins + " straight wins\n\n" + season.recent;
-			((Control)preview65).Text = (((Control)save65).Enabled ? "UNSAVED RULES" : "LATEST RESULT") + "\n\n" + season.effects;
-			((Control)apply65).Enabled = season.changed && !((Control)save65).Enabled;
+			record65.Text = season.w + " – " + season.l + " – " + season.draw + "    /    " + ((season.n == 60) ? "Last 60 fights" : "Saved fights");
+			summary65.Text = "Year " + (season.year + 1) + "     •     Modeled age " + (startAge.Value + season.year) + "\n" + season.ko + " consecutive " + (switches[1].Checked ? "KO / TKO" : "KO") + " losses     •     " + season.wins + " straight wins\n\n" + season.recent;
+			preview65.Text = (save65.Enabled ? "UNSAVED RULES" : "LATEST RESULT") + "\n\n" + season.effects;
+			apply65.Enabled = season.changed && !save65.Enabled;
 		}
 		catch (Exception ex)
 		{
-			((Control)preview65).Text = ex.Message;
+			preview65.Text = ex.Message;
 		}
 	}
 
@@ -6227,17 +5684,15 @@ public class EditorForm : Form
 		stored65 = RuleText();
 		Preview65();
 		RefreshHome();
-		((Control)status).Text = "Rules saved for " + fighter.Name + ". No fighter data changed.";
+		status.Text = "Rules saved for " + fighter.Name + ". No fighter data changed.";
 	}
 
 	private void Apply65()
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Invalid comparison between Unknown and I4
 		Binary.Require(!fighterDirty, "Save or discard pending fighter edits first.");
 		Season season = Current65();
 		Binary.Require(season.changed && RuleText() == stored65, "Reload and review the latest result first.");
-		if ((int)MessageBox.Show((IWin32Window)(object)this, this.fighter.Name + "\n\n" + season.effects + "\n\nApply these changes to the save? Disabling realism later keeps applied edits.", "Career realism", (MessageBoxButtons)4) != 6)
+		if ((int)MessageBox.Show(this, this.fighter.Name + "\n\n" + season.effects + "\n\nApply these changes to the save? Disabling realism later keeps applied edits.", "Career realism", (MessageBoxButtons)4) != 6)
 		{
 			return;
 		}
@@ -6264,7 +5719,7 @@ public class EditorForm : Form
 		if (this.fighter.Record != null)
 		{
 			LoadRoot(root);
-			((Control)status).Text = "Roster career effects saved.";
+			status.Text = "Roster career effects saved.";
 			return;
 		}
 		this.fighter.Caf = File.ReadAllBytes(this.fighter.PathName);
@@ -6278,17 +5733,11 @@ public class EditorForm : Form
 		}
 		LoadFighter();
 		fighterDirty = false;
-		((Control)status).Text = "Effects applied. Backup: " + Path.GetFileName(path);
+		status.Text = "Effects applied. Backup: " + Path.GetFileName(path);
 	}
 
 	private static void Brand10(Graphics g, float x, float y, float width)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Expected O, but got Unknown
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Expected O, but got Unknown
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Expected O, but got Unknown
 		GraphicsState val = g.Save();
 		g.TranslateTransform(x, y);
 		g.ScaleTransform(width / 200f, width / 200f);
@@ -6313,22 +5762,22 @@ public class EditorForm : Form
 					g.FillPolygon(brush, (from i in Enumerable.Range(0, coords.Length / 2)
 						select new Point(coords[2 * i], coords[2 * i + 1])).ToArray());
 				};
-				action((Brush)(object)val3, new int[20]
+				action(val3, new int[20]
 				{
 					0, 3, 15, 3, 15, 37, 29, 37, 29, 3,
 					44, 3, 44, 39, 36, 48, 6, 48, 0, 41
 				});
-				action((Brush)(object)val3, new int[20]
+				action(val3, new int[20]
 				{
 					49, 3, 90, 3, 90, 14, 64, 14, 64, 22,
 					86, 22, 86, 32, 64, 32, 64, 48, 49, 48
 				});
-				action((Brush)(object)val3, new int[20]
+				action(val3, new int[20]
 				{
 					101, 3, 137, 3, 137, 14, 108, 14, 108, 37,
 					137, 37, 137, 48, 100, 48, 93, 41, 93, 11
 				});
-				action((Brush)(object)val4, new int[32]
+				action(val4, new int[32]
 				{
 					142, 12, 187, 12, 187, 33, 176, 40, 187, 46,
 					187, 61, 178, 70, 140, 70, 140, 58, 171, 58,
@@ -6337,12 +5786,6 @@ public class EditorForm : Form
 				});
 				Action<string, float, float, float, float, Brush> action2 = delegate(string word, float left, float top, float w, float h, Brush brush)
 				{
-					//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-					//IL_000b: Expected O, but got Unknown
-					//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0011: Expected O, but got Unknown
-					//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-					//IL_007c: Expected O, but got Unknown
 					FontFamily val5 = new FontFamily("Impact");
 					try
 					{
@@ -6372,8 +5815,8 @@ public class EditorForm : Form
 						((IDisposable)val5)?.Dispose();
 					}
 				};
-				action2("UNDISPUTED", 1f, 52f, 134f, 18f, (Brush)(object)val4);
-				action((Brush)(object)val4, new int[8] { 0, 75, 187, 75, 187, 79, 0, 79 });
+				action2("UNDISPUTED", 1f, 52f, 134f, 18f, val4);
+				action(val4, new int[8] { 0, 75, 187, 75, 187, 79, 0, 79 });
 				action2("CAREER", 1f, 83f, 68f, 18f, Brushes.White);
 				action2("COMPANION", 74f, 83f, 113f, 18f, Brushes.White);
 			}
@@ -6391,106 +5834,54 @@ public class EditorForm : Form
 
 	private void Shell()
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Expected O, but got Unknown
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Expected O, but got Unknown
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Expected O, but got Unknown
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Expected O, but got Unknown
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Expected O, but got Unknown
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Expected O, but got Unknown
-		//IL_0428: Unknown result type (might be due to invalid IL or missing references)
-		//IL_042f: Expected O, but got Unknown
-		//IL_0470: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047a: Expected O, but got Unknown
-		//IL_0569: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0570: Expected O, but got Unknown
-		//IL_0594: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05b5: Expected O, but got Unknown
-		//IL_05d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05db: Expected O, but got Unknown
-		//IL_05f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0610: Unknown result type (might be due to invalid IL or missing references)
-		//IL_061a: Expected O, but got Unknown
-		//IL_0628: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0632: Expected O, but got Unknown
-		//IL_0640: Unknown result type (might be due to invalid IL or missing references)
-		//IL_064a: Expected O, but got Unknown
-		//IL_087b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0885: Expected O, but got Unknown
-		//IL_0922: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0943: Unknown result type (might be due to invalid IL or missing references)
-		//IL_096a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0974: Expected O, but got Unknown
-		//IL_09aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09b4: Expected O, but got Unknown
-		//IL_09e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09ee: Expected O, but got Unknown
-		//IL_0a2e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a38: Expected O, but got Unknown
-		//IL_0a91: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a9b: Expected O, but got Unknown
-		((Control)this).ForeColor = Ink.Light;
-		((Control)this).BackColor = Paper;
-		((Control)rootBox).Text = "";
+		this.ForeColor = Ink.Light;
+		this.BackColor = Paper;
+		rootBox.Text = "";
 		TableLayoutPanel val = new TableLayoutPanel();
-		((Control)val).Dock = (DockStyle)5;
+		val.Dock = (DockStyle)5;
 		val.ColumnCount = 2;
 		val.RowCount = 1;
-		((Control)val).Margin = Padding.Empty;
+		val.Margin = Padding.Empty;
 		TableLayoutPanel val2 = val;
 		val2.ColumnStyles.Add(new ColumnStyle((SizeType)1, 212f));
 		val2.ColumnStyles.Add(new ColumnStyle((SizeType)2, 100f));
-		((Control)this).Controls.Add((Control)(object)val2);
+		this.Controls.Add(val2);
 		TableLayoutPanel val3 = new TableLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
-		((Control)val3).BackColor = Ink.Black;
+		val3.Dock = (DockStyle)5;
+		val3.BackColor = Ink.Black;
 		val3.ColumnCount = 1;
-		((Control)val3).Margin = Padding.Empty;
+		val3.Margin = Padding.Empty;
 		TableLayoutPanel rail = val3;
-		val2.Controls.Add((Control)(object)rail, 0, 0);
+		val2.Controls.Add(rail, 0, 0);
 		Action<Control, int> add = delegate(Control c, int h)
 		{
-			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Expected O, but got Unknown
-			rail.RowStyles.Add(new RowStyle((SizeType)((h != 0) ? 1 : 2), (float)((h == 0) ? 100 : h)));
-			rail.Controls.Add(c, 0, ((TableLayoutStyleCollection)rail.RowStyles).Count - 1);
+			rail.RowStyles.Add(new RowStyle((SizeType)((h != 0) ? 1 : 2), (h == 0) ? 100 : h));
+			rail.Controls.Add(c, 0, rail.RowStyles.Count - 1);
 		};
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).Margin = Padding.Empty;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.Margin = Padding.Empty;
 		SmoothPanel smoothPanel2 = smoothPanel;
-		((Control)smoothPanel2).Paint += (PaintEventHandler)delegate(object s, PaintEventArgs e)
+		smoothPanel2.Paint += delegate (object s, PaintEventArgs e)
 		{
 			Brand10(e.Graphics, 26f, 4f, 154f);
 			Ink.Fill(e.Graphics, Ink.Line, 16, 87, 180, 1);
 		};
-		add((Control)(object)smoothPanel2, 90);
+		add(smoothPanel2, 90);
 		Action<string> action = delegate(string t)
 		{
-			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0040: Expected O, but got Unknown
 			SmoothPanel smoothPanel3 = new SmoothPanel();
-			((Control)smoothPanel3).Dock = (DockStyle)5;
-			((Control)smoothPanel3).Margin = Padding.Empty;
+			smoothPanel3.Dock = (DockStyle)5;
+			smoothPanel3.Margin = Padding.Empty;
 			SmoothPanel smoothPanel4 = smoothPanel3;
-			((Control)smoothPanel4).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+			smoothPanel4.Paint += delegate (object sender, PaintEventArgs e)
 			{
 				Graphics graphics = e.Graphics;
 				Ink.Fill(graphics, Studio.Hot, 15, 11, 10, 2);
-				Ink.Type(graphics, t, "Segoe UI", 11f, Ink.Dim, new Rectangle(31, 0, 150, 24), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, t, "Segoe UI", 11f, Ink.Dim, new Rectangle(31, 0, 150, 24), (FontStyle)1, 0);
 				Ink.Fill(graphics, Ink.Line, 152, 12, 44, 1);
 			};
-			add((Control)(object)smoothPanel4, 24);
+			add(smoothPanel4, 24);
 		};
 		string[] icons = new string[14]
 		{
@@ -6516,14 +5907,14 @@ public class EditorForm : Form
 			RailButton[] array5 = nav;
 			int num3 = i;
 			RailButton railButton5 = new RailButton(names[i], icons[i]);
-			((Control)railButton5).AccessibleName = names[i];
+			railButton5.AccessibleName = names[i];
 			RailButton railButton6 = (array5[num3] = railButton5);
-			((Control)railButton6).Click += delegate
+			railButton6.Click += delegate
 			{
 				tabs.SelectedIndex = i;
 			};
-			add((Control)(object)railButton6, 32);
-			hints.SetToolTip((Control)(object)railButton6, help[i]);
+			add(railButton6, 32);
+			hints.SetToolTip(railButton6, help[i]);
 		};
 		action("CAREER HUB");
 		int[] array = new int[4] { 9, 13, 10, 8 };
@@ -6545,12 +5936,10 @@ public class EditorForm : Form
 		}
 		Action layoutRail = delegate
 		{
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Expected O, but got Unknown
-			((Control)rail).SuspendLayout();
+			rail.SuspendLayout();
 			try
 			{
-				int height = ((Control)rail).ClientSize.Height;
+				int height = rail.ClientSize.Height;
 				int num2 = Math.Max(23, Math.Min(48, (height - 226) / 18));
 				foreach (Control item in (ArrangedElementCollection)rail.Controls)
 				{
@@ -6563,67 +5952,67 @@ public class EditorForm : Form
 			}
 			finally
 			{
-				((Control)rail).ResumeLayout(true);
+				rail.ResumeLayout(true);
 			}
 		};
 		Action<Control, int> action3 = add;
 		Panel val5 = new Panel();
-		((Control)val5).BackColor = Ink.Black;
-		action3((Control)(object)val5, 0);
+		val5.BackColor = Ink.Black;
+		action3(val5, 0);
 		action("SYSTEM");
-		((Control)rail).SizeChanged += delegate
+		rail.SizeChanged += delegate
 		{
 			layoutRail();
 		};
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)hints).Dispose();
+			(hints).Dispose();
 		};
 		RailButton railButton = new RailButton("Overlay    Ctrl ⇧ U", "\ue7f4");
-		((Control)railButton).Click += delegate
+		railButton.Click += delegate
 		{
 			Toggle09();
 		};
-		add((Control)(object)railButton, 36);
+		add(railButton, 36);
 		Install09(railButton);
 		RailButton railButton2 = new RailButton("Reload saves", "\ue72c");
-		((Control)railButton2).Click += delegate
+		railButton2.Click += delegate
 		{
 			Guard(delegate
 			{
 				if (Discard())
 				{
-					LoadRoot(((Control)rootBox).Text);
+					LoadRoot(rootBox.Text);
 				}
 			});
 		};
-		add((Control)(object)railButton2, 34);
+		add(railButton2, 34);
 		RailButton railButton3 = new RailButton("Restore backup", "\ue777");
-		((Control)railButton3).Click += Restore;
-		add((Control)(object)railButton3, 34);
+		railButton3.Click += Restore;
+		add(railButton3, 34);
 		RailButton folder = new RailButton("Recomp folder", "\ue8b7");
-		((Control)folder).Click += Browse;
-		add((Control)(object)folder, 34);
+		folder.Click += Browse;
+		add(folder, 34);
 		Action<Control, int> action4 = add;
 		Label val6 = new Label();
-		((Control)val6).Text = "COMPANION    V1.0.5";
-		((Control)val6).Dock = (DockStyle)5;
+		val6.Text = "COMPANION    V1.0.5";
+		val6.Dock = (DockStyle)5;
 		val6.TextAlign = (ContentAlignment)16;
-		((Control)val6).Padding = new Padding(18, 0, 0, 0);
-		((Control)val6).Font = new Font("Segoe UI", 8f, (FontStyle)1);
-		((Control)val6).ForeColor = Ink.Dim;
-		action4((Control)(object)(edition = val6), 34);
+		val6.Padding = new Padding(18, 0, 0, 0);
+		val6.Font = new Font("Segoe UI", 8f, (FontStyle)1);
+		val6.ForeColor = Ink.Dim;
+		action4((edition = val6), 34);
 		TableLayoutPanel val7 = new TableLayoutPanel();
-		((Control)val7).Dock = (DockStyle)5;
+		val7.Dock = (DockStyle)5;
 		val7.RowCount = 3;
 		val7.ColumnCount = 1;
-		((Control)val7).Margin = Padding.Empty;
+		val7.Margin = Padding.Empty;
 		TableLayoutPanel val8 = val7;
 		val8.RowStyles.Add(new RowStyle((SizeType)1, 138f));
 		val8.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		val8.RowStyles.Add(new RowStyle((SizeType)1, 36f));
-		val2.Controls.Add((Control)(object)val8, 1, 0);
-		val8.Controls.Add((Control)(object)banner, 0, 0);
+		val2.Controls.Add(val8, 1, 0);
+		val8.Controls.Add(banner, 0, 0);
 		fighters.SelectedIndexChanged += delegate
 		{
 			if (!loading)
@@ -6633,64 +6022,52 @@ public class EditorForm : Form
 		};
 		Button val9 = Btn("Switch fighter     ▾", delegate
 		{
-			//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Expected O, but got Unknown
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Expected O, but got Unknown
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020c: Expected O, but got Unknown
-			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Expected O, but got Unknown
 			ContextMenuStrip val14 = new ContextMenuStrip();
-			((ToolStrip)val14).BackColor = Ink.Card;
-			((ToolStrip)val14).ForeColor = Ink.Light;
-			((ToolStripDropDownMenu)val14).ShowImageMargin = true;
-			((ToolStrip)val14).ImageScalingSize = new Size(36, 36);
-			((ToolStrip)val14).Renderer = (ToolStripRenderer)new ToolStripProfessionalRenderer((ProfessionalColorTable)(object)new PopupColors());
+			val14.BackColor = Ink.Card;
+			val14.ForeColor = Ink.Light;
+			val14.ShowImageMargin = true;
+			val14.ImageScalingSize = new Size(36, 36);
+			val14.Renderer = new ToolStripProfessionalRenderer(new PopupColors());
 			ContextMenuStrip menu = val14;
 			foreach (Fighter item2 in fighters.Items)
 			{
 				Fighter f = item2;
 				Bitmap face = Portrait.For(f);
-				ToolStripItem val15 = ((ToolStrip)menu).Items.Add(f.ToString(), (Image)(object)face, (EventHandler)delegate
+				ToolStripItem val15 = menu.Items.Add(f.ToString(), face, delegate
 				{
 					fighters.SelectedItem = f;
 				});
 				if (face != null)
 				{
-					((Component)(object)val15).Disposed += delegate
+					(val15).Disposed += delegate
 					{
-						((Image)face).Dispose();
+						face.Dispose();
 					};
 				}
 			}
-			((ToolStrip)menu).Items.Add("All fighters and roster careers…", (Image)null, (EventHandler)delegate
+			menu.Items.Add("All fighters and roster careers…", null, delegate
 			{
 				tabs.SelectedIndex = 13;
 			});
 			if (fighter != null && fighter.PhotoFile != null)
 			{
-				((ToolStrip)menu).Items.Add((ToolStripItem)new ToolStripSeparator());
+				menu.Items.Add(new ToolStripSeparator());
 				Fighter selected = fighter;
-				((ToolStrip)menu).Items.Add("Choose photo for " + selected.Name + "…", (Image)null, (EventHandler)delegate
+				menu.Items.Add("Choose photo for " + selected.Name + "…", null, delegate
 				{
 					Guard(delegate
 					{
-						//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0006: Expected O, but got Unknown
-						//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0030: Invalid comparison between Unknown and I4
 						OpenFileDialog val16 = new OpenFileDialog();
-						((FileDialog)val16).Title = "Choose a Companion profile photo";
-						((FileDialog)val16).Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp";
+						val16.Title = "Choose a Companion profile photo";
+						val16.Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp";
 						OpenFileDialog val17 = val16;
 						try
 						{
-							if ((int)((CommonDialog)val17).ShowDialog((IWin32Window)(object)this) == 1 && Portrait.SelectFace((Form)(object)this, ((FileDialog)val17).FileName, selected.PhotoFile))
+							if ((int)val17.ShowDialog(this) == 1 && Portrait.SelectFace(this, val17.FileName, selected.PhotoFile))
 							{
 								banner.Current = null;
 								RefreshHome();
-								((Control)status).Text = "Profile photo saved in Companion settings.";
+								status.Text = "Profile photo saved in Companion settings.";
 							}
 						}
 						finally
@@ -6701,7 +6078,7 @@ public class EditorForm : Form
 				});
 				if (File.Exists(selected.PhotoFile))
 				{
-					((ToolStrip)menu).Items.Add("Reset profile photo", (Image)null, (EventHandler)delegate
+					menu.Items.Add("Reset profile photo", null, delegate
 					{
 						Guard(delegate
 						{
@@ -6712,29 +6089,29 @@ public class EditorForm : Form
 					});
 				}
 			}
-			((ToolStripDropDown)menu).Closed += (ToolStripDropDownClosedEventHandler)delegate
+			menu.Closed += delegate
 			{
-				((Control)this).BeginInvoke((Delegate)(Action)delegate
+				this.BeginInvoke((Action)delegate
 				{
-					((Component)(object)menu).Dispose();
+					(menu).Dispose();
 				});
 			};
-			((ToolStripDropDown)menu).Show((Control)(object)banner, ((Control)banner).Controls[0].Left, 128);
+			menu.Show(banner, banner.Controls[0].Left, 128);
 		});
-		((Control)val9).Dock = (DockStyle)0;
-		((Control)val9).SetBounds(27, 92, 143, 31);
-		((Control)val9).BackColor = Ink.Line;
-		((Control)banner).Controls.Add((Control)(object)val9);
+		val9.Dock = 0;
+		val9.SetBounds(27, 92, 143, 31);
+		val9.BackColor = Ink.Line;
+		banner.Controls.Add(val9);
 		Button val10 = Btn("▶   Launch game", delegate
 		{
 			Guard(LaunchArena);
 		});
-		((Control)val10).Tag = 151;
-		((Control)val10).Dock = (DockStyle)0;
-		((Control)val10).SetBounds(178, 92, 136, 31);
-		((Control)val10).BackColor = Ink.Red;
-		((Control)val10).ForeColor = Color.White;
-		((Control)banner).Controls.Add((Control)(object)val10);
+		val10.Tag = 151;
+		val10.Dock = 0;
+		val10.SetBounds(178, 92, 136, 31);
+		val10.BackColor = Ink.Red;
+		val10.ForeColor = Color.White;
+		banner.Controls.Add(val10);
 		Button val11 = Btn("Companion options", delegate
 		{
 			Guard(delegate
@@ -6742,13 +6119,13 @@ public class EditorForm : Form
 				LaunchPanel(null, null);
 			});
 		});
-		((Control)val11).Tag = 295;
-		((Control)val11).Dock = (DockStyle)0;
-		((Control)val11).SetBounds(322, 92, 148, 31);
-		((Control)banner).Controls.Add((Control)(object)val11);
-		hints.SetToolTip((Control)(object)val10, "Use the applied promotion to choose the correct game automatically");
-		((Control)tabs).Dock = (DockStyle)5;
-		val8.Controls.Add((Control)(object)tabs, 0, 1);
+		val11.Tag = 295;
+		val11.Dock = 0;
+		val11.SetBounds(322, 92, 148, 31);
+		banner.Controls.Add(val11);
+		hints.SetToolTip(val10, "Use the applied promotion to choose the correct game automatically");
+		tabs.Dock = (DockStyle)5;
+		val8.Controls.Add(tabs, 0, 1);
 		BuildStats();
 		BuildRoster();
 		BuildTechniques();
@@ -6768,7 +6145,7 @@ public class EditorForm : Form
 			for (int num = 0; num < nav.Length; num++)
 			{
 				nav[num].Active = tabs.SelectedIndex == num;
-				((Control)nav[num]).Invalidate();
+				nav[num].Invalidate();
 			}
 			layoutRail();
 		};
@@ -6778,15 +6155,9 @@ public class EditorForm : Form
 		{
 			route();
 		};
-		((Form)this).KeyPreview = true;
-		((Control)this).KeyDown += (KeyEventHandler)delegate(object sender, KeyEventArgs e)
+		this.KeyPreview = true;
+		this.KeyDown += delegate (object sender, KeyEventArgs e)
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0020: Invalid comparison between Unknown and I4
-			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002a: Invalid comparison between Unknown and I4
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 			if (e.Control && !e.Shift && !e.Alt && (int)e.KeyCode >= 49 && (int)e.KeyCode <= 52)
 			{
 				tabs.SelectedIndex = (new int[4] { 9, 13, 10, 8 })[(int)e.KeyCode - 49];
@@ -6796,28 +6167,28 @@ public class EditorForm : Form
 		for (int m = 0; m < 4; m++)
 		{
 			RailButton railButton4 = nav[(new int[4] { 9, 13, 10, 8 })[m]];
-			hints.SetToolTip((Control)(object)railButton4, ((Control)railButton4).Text + "   Ctrl + " + (m + 1));
+			hints.SetToolTip(railButton4, railButton4.Text + "   Ctrl + " + (m + 1));
 		}
-		hints.SetToolTip((Control)(object)railButton2, "Rescan created fighters and roster careers");
-		hints.SetToolTip((Control)(object)railButton3, "Review backups and restore an earlier edit");
-		((Control)status).Dock = (DockStyle)5;
-		((Control)status).BackColor = Ink.Black;
-		((Control)status).Margin = Padding.Empty;
+		hints.SetToolTip(railButton2, "Rescan created fighters and roster careers");
+		hints.SetToolTip(railButton3, "Review backups and restore an earlier edit");
+		status.Dock = (DockStyle)5;
+		status.BackColor = Ink.Black;
+		status.Margin = Padding.Empty;
 		status.AutoEllipsis = true;
-		((Control)status).Padding = new Padding(23, 0, 8, 0);
+		status.Padding = new Padding(23, 0, 8, 0);
 		status.TextAlign = (ContentAlignment)16;
-		((Control)status).Font = new Font("Segoe UI", 9f);
-		((Control)status).ForeColor = Ink.Dim;
-		((Control)status).Text = "Choose your game folder to begin.";
-		val8.Controls.Add((Control)(object)status, 0, 2);
+		status.Font = new Font("Segoe UI", 9f);
+		status.ForeColor = Ink.Dim;
+		status.Text = "Choose your game folder to begin.";
+		val8.Controls.Add(status, 0, 2);
 		ToolTip tip = new ToolTip();
-		((Control)status).MouseEnter += delegate
+		status.MouseEnter += delegate
 		{
-			tip.SetToolTip((Control)(object)status, ((Control)status).Text);
+			tip.SetToolTip(status, status.Text);
 		};
-		((Control)folder).MouseEnter += delegate
+		folder.MouseEnter += delegate
 		{
-			tip.SetToolTip((Control)(object)folder, ((Control)rootBox).Text);
+			tip.SetToolTip(folder, rootBox.Text);
 		};
 		Timer val12 = new Timer();
 		val12.Interval = 200;
@@ -6828,23 +6199,23 @@ public class EditorForm : Form
 			{
 				banner.Current = fighter;
 				banner.Pending = dirty;
-				((Control)banner).Invalidate();
+				banner.Invalidate();
 			}
 		};
 		timer.Start();
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)timer).Dispose();
-			((Component)(object)tip).Dispose();
+			(timer).Dispose();
+			(tip).Dispose();
 		};
-		NumericUpDown[] array4 = (NumericUpDown[])(object)new NumericUpDown[2] { cap, actions };
+		NumericUpDown[] array4 = new NumericUpDown[2] { cap, actions };
 		foreach (NumericUpDown val13 in array4)
 		{
-			((Control)val13).BackColor = Ink.Line;
-			((Control)val13).ForeColor = Color.White;
-			((UpDownBase)val13).BorderStyle = (BorderStyle)1;
-			((Control)val13).Font = new Font("Segoe UI", 11f, (FontStyle)1);
-			((UpDownBase)val13).TextAlign = (HorizontalAlignment)2;
+			val13.BackColor = Ink.Line;
+			val13.ForeColor = Color.White;
+			val13.BorderStyle = (BorderStyle)1;
+			val13.Font = new Font("Segoe UI", 11f, (FontStyle)1);
+			val13.TextAlign = (HorizontalAlignment)2;
 		}
 	}
 
@@ -6855,9 +6226,9 @@ public class EditorForm : Form
 		{
 			for (int i = 0; i < 22; i++)
 			{
-				((Control)values[i]).Enabled = stats.Rows.Count == 22;
-				((Control)values[i]).Text = (((Control)values[i]).Enabled ? Convert.ToString(stats.Rows[i].Cells[1].Value) : "");
-				((Control)values[i]).Parent.Invalidate();
+				values[i].Enabled = stats.Rows.Count == 22;
+				values[i].Text = (values[i].Enabled ? Convert.ToString(stats.Rows[i].Cells[1].Value) : "");
+				values[i].Parent.Invalidate();
 			}
 		}
 		finally
@@ -6865,62 +6236,52 @@ public class EditorForm : Form
 			syncing = false;
 		}
 		banner.Current = fighter;
-		((Control)banner).Invalidate();
+		banner.Invalidate();
 	}
 
 	private Control Rating(int id)
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Expected O, but got Unknown
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Expected O, but got Unknown
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Expected O, but got Unknown
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Expected O, but got Unknown
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 		TextBox val = new TextBox();
-		((TextBoxBase)val).BorderStyle = (BorderStyle)0;
-		((Control)val).BackColor = Ink.Line;
-		((Control)val).ForeColor = Color.White;
+		val.BorderStyle = 0;
+		val.BackColor = Ink.Line;
+		val.ForeColor = Color.White;
 		val.TextAlign = (HorizontalAlignment)2;
-		((TextBoxBase)val).MaxLength = 3;
-		((Control)val).Font = new Font("Segoe UI", (float)((id < 4) ? 16 : 11), (FontStyle)1);
-		((Control)val).AccessibleName = Labels[id];
-		((Control)val).TabIndex = id;
+		val.MaxLength = 3;
+		val.Font = new Font("Segoe UI", (id < 4) ? 16 : 11, (FontStyle)1);
+		val.AccessibleName = Labels[id];
+		val.TabIndex = id;
 		TextBox box = val;
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).Margin = (Padding)((id < 4) ? new Padding(0, 0, (id != 3) ? 10 : 0, 10) : Padding.Empty);
-		((Control)smoothPanel).BackColor = Ink.Card;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.Margin = (id < 4) ? new Padding(0, 0, (id != 3) ? 10 : 0, 10) : Padding.Empty;
+		smoothPanel.BackColor = Ink.Card;
 		SmoothPanel host = smoothPanel;
 		values[id] = box;
-		((Control)host).Controls.Add((Control)(object)box);
-		((Control)host).Resize += delegate
+		host.Controls.Add(box);
+		host.Resize += delegate
 		{
-			int width2 = ((Control)host).Width;
-			int height2 = ((Control)host).Height;
-			((Control)box).SetBounds((id < 4) ? (width2 - 79) : ((id % 2 == 0) ? 13 : (width2 - 65)), Math.Max(0, (height2 - ((TextBoxBase)box).PreferredHeight) / 2), (id < 4) ? 64 : 51, ((TextBoxBase)box).PreferredHeight);
+			int width2 = host.Width;
+			int height2 = host.Height;
+			box.SetBounds((id < 4) ? (width2 - 79) : ((id % 2 == 0) ? 13 : (width2 - 65)), Math.Max(0, (height2 - box.PreferredHeight) / 2), (id < 4) ? 64 : 51, box.PreferredHeight);
 		};
-		((Control)host).Paint += (PaintEventHandler)delegate(object s, PaintEventArgs e)
+		host.Paint += delegate (object s, PaintEventArgs e)
 		{
 			Graphics graphics = e.Graphics;
-			int width = ((Control)host).Width;
-			int height = ((Control)host).Height;
+			int width = host.Width;
+			int height = host.Height;
 			int result;
-			bool flag = int.TryParse(((Control)box).Text, out result) && result >= 0 && result <= 255;
+			bool flag = int.TryParse(box.Text, out result) && result >= 0 && result <= 255;
 			int num = ((id < 4) ? 15 : ((id % 2 == 0) ? 79 : 10));
 			int num2 = ((id < 4) ? (width - 95) : ((id % 2 == 0) ? (width - 10) : (width - 79)));
 			int y = ((id < 4) ? (height / 2 + 10) : (height / 2 - 3));
 			if (id < 4)
 			{
-				Studio.Fade(graphics, ((Control)host).ClientRectangle, Color.FromArgb(40, 45, 56), Ink.Card, 25f);
+				Studio.Fade(graphics, host.ClientRectangle, Color.FromArgb(40, 45, 56), Ink.Card, 25f);
 				Ink.Fill(graphics, Studio.Hot, 0, 0, 30, 3);
 			}
 			if (id < 4)
 			{
-				Ink.Type(graphics, Labels[id].ToUpperInvariant(), "Segoe UI", 12f, Ink.Light, new Rectangle(15, height / 2 - 20, width - 100, 22), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, Labels[id].ToUpperInvariant(), "Segoe UI", 12f, Ink.Light, new Rectangle(15, height / 2 - 20, width - 100, 22), (FontStyle)1, 0);
 			}
 			int num3 = Math.Max(0, num2 - num);
 			int num4 = (flag ? (num3 * result / 255) : 0);
@@ -6930,37 +6291,35 @@ public class EditorForm : Form
 			{
 				Ink.Fill(graphics, Ink.Card, num + i * num3 / 10, y, 2, 6);
 			}
-			Ink.Fill(graphics, (!flag) ? Ink.Red : (((Control)box).Focused ? Ink.Gold : Ink.Line), ((Control)box).Left, ((Control)box).Bottom, ((Control)box).Width, 2);
+			Ink.Fill(graphics, (!flag) ? Ink.Red : (box.Focused ? Ink.Gold : Ink.Line), box.Left, box.Bottom, box.Width, 2);
 		};
-		((Control)box).Enter += delegate
+		box.Enter += delegate
 		{
-			((TextBoxBase)box).SelectAll();
-			((Control)host).Invalidate();
+			box.SelectAll();
+			host.Invalidate();
 		};
-		((Control)box).Leave += delegate
+		box.Leave += delegate
 		{
-			((Control)host).Invalidate();
+			host.Invalidate();
 		};
-		((Control)box).KeyDown += (KeyEventHandler)delegate(object s, KeyEventArgs e)
+		box.KeyDown += delegate (object s, KeyEventArgs e)
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0008: Invalid comparison between Unknown and I4
 			if ((int)e.KeyCode == 13)
 			{
-				((Control)this).SelectNextControl((Control)(object)box, true, true, true, true);
+				this.SelectNextControl(box, true, true, true, true);
 				e.SuppressKeyPress = true;
 			}
 		};
-		((Control)box).TextChanged += delegate
+		box.TextChanged += delegate
 		{
-			((Control)host).Invalidate();
+			host.Invalidate();
 			if (!syncing && !loading && stats.Rows.Count == 22)
 			{
-				stats.Rows[id].Cells[1].Value = ((Control)box).Text;
+				stats.Rows[id].Cells[1].Value = box.Text;
 				fighterDirty = true;
 			}
 		};
-		return (Control)(object)host;
+		return host;
 	}
 
 	private static string KeyOf(string text)
@@ -6999,38 +6358,19 @@ public class EditorForm : Form
 
 	private void PickRoster(object sender, EventArgs args)
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Expected O, but got Unknown
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Expected O, but got Unknown
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Expected O, but got Unknown
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Expected O, but got Unknown
-		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Expected O, but got Unknown
-		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020a: Expected O, but got Unknown
-		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027f: Expected O, but got Unknown
-		//IL_031c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0322: Expected O, but got Unknown
-		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b9: Expected O, but got Unknown
 		if (roster == null)
 		{
 			return;
 		}
 		KeyEventHandler val = null;
 		Form val2 = new Form();
-		((Control)val2).Text = "UFC Undisputed 3   /   Roster";
+		val2.Text = "UFC Undisputed 3   /   Roster";
 		val2.ClientSize = new Size(515, 520);
 		val2.StartPosition = (FormStartPosition)4;
-		((Control)val2).BackColor = Ink.Page;
-		((Control)val2).ForeColor = Ink.Light;
-		((Control)val2).Font = ((Control)this).Font;
-		val2.Icon = ((Form)this).Icon;
+		val2.BackColor = Ink.Page;
+		val2.ForeColor = Ink.Light;
+		val2.Font = this.Font;
+		val2.Icon = this.Icon;
 		val2.MinimizeBox = false;
 		val2.MaximizeBox = false;
 		val2.FormBorderStyle = (FormBorderStyle)3;
@@ -7038,42 +6378,38 @@ public class EditorForm : Form
 		try
 		{
 			TextBox val3 = new TextBox();
-			((Control)val3).Left = 20;
-			((Control)val3).Top = 51;
-			((Control)val3).Width = 475;
-			((Control)val3).BackColor = Ink.Line;
-			((Control)val3).ForeColor = Ink.Light;
-			((TextBoxBase)val3).BorderStyle = (BorderStyle)1;
-			((Control)val3).Font = new Font("Segoe UI", 13f);
+			val3.Left = 20;
+			val3.Top = 51;
+			val3.Width = 475;
+			val3.BackColor = Ink.Line;
+			val3.ForeColor = Ink.Light;
+			val3.BorderStyle = (BorderStyle)1;
+			val3.Font = new Font("Segoe UI", 13f);
 			TextBox query = val3;
 			ListBox val4 = new ListBox();
-			((Control)val4).Left = 20;
-			((Control)val4).Top = 94;
-			((Control)val4).Width = 475;
-			((Control)val4).Height = 360;
-			((Control)val4).BackColor = Ink.Card;
-			((Control)val4).ForeColor = Ink.Light;
-			val4.BorderStyle = (BorderStyle)0;
+			val4.Left = 20;
+			val4.Top = 94;
+			val4.Width = 475;
+			val4.Height = 360;
+			val4.BackColor = Ink.Card;
+			val4.ForeColor = Ink.Light;
+			val4.BorderStyle = 0;
 			val4.DrawMode = (DrawMode)1;
 			val4.ItemHeight = 51;
 			ListBox list = val4;
 			Dictionary<int, Bitmap> thumbs = new Dictionary<int, Bitmap>();
-			((Component)(object)window).Disposed += delegate
+			(window).Disposed += delegate
 			{
 				foreach (Bitmap value2 in thumbs.Values)
 				{
 					if (value2 != null)
 					{
-						((Image)value2).Dispose();
+						value2.Dispose();
 					}
 				}
 			};
-			list.DrawItem += (DrawItemEventHandler)delegate(object s, DrawItemEventArgs e)
+			list.DrawItem += delegate (object s, DrawItemEventArgs e)
 			{
-				//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-				//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00a2: Expected O, but got Unknown
 				if (e.Index >= 0)
 				{
 					Donor donor = (Donor)list.Items[e.Index];
@@ -7087,11 +6423,11 @@ public class EditorForm : Form
 							if (val7 != null)
 							{
 								value = new Bitmap(90, 90);
-								Graphics val8 = Graphics.FromImage((Image)(object)value);
+								Graphics val8 = Graphics.FromImage(value);
 								try
 								{
 									val8.InterpolationMode = (InterpolationMode)7;
-									val8.DrawImage((Image)(object)val7, new Rectangle(0, 0, 90, 90));
+									val8.DrawImage(val7, new Rectangle(0, 0, 90, 90));
 								}
 								finally
 								{
@@ -7107,10 +6443,10 @@ public class EditorForm : Form
 					}
 					if (value != null)
 					{
-						e.Graphics.DrawImage((Image)(object)value, new Rectangle(5, top + 3, 45, 45));
+						e.Graphics.DrawImage(value, new Rectangle(5, top + 3, 45, 45));
 					}
-					Ink.Type(e.Graphics, donor.Name, "Segoe UI", 15f, Color.White, new Rectangle(57, top, e.Bounds.Width - 213, list.ItemHeight), (FontStyle)1, (TextFormatFlags)0);
-					Ink.Type(e.Graphics, "#" + donor.Id.ToString("D3") + "     /     " + donor.Levels.Count + " moves", "Segoe UI", 13f, Ink.Light, new Rectangle(e.Bounds.Width - 152, top, 150, list.ItemHeight), (FontStyle)0, (TextFormatFlags)0);
+					Ink.Type(e.Graphics, donor.Name, "Segoe UI", 15f, Color.White, new Rectangle(57, top, e.Bounds.Width - 213, list.ItemHeight), (FontStyle)1, 0);
+					Ink.Type(e.Graphics, "#" + donor.Id.ToString("D3") + "     /     " + donor.Levels.Count + " moves", "Segoe UI", 13f, Ink.Light, new Rectangle(e.Bounds.Width - 152, top, 150, list.ItemHeight), 0, 0);
 				}
 			};
 			Button accept = Btn("Preview moves", delegate
@@ -7121,86 +6457,82 @@ public class EditorForm : Form
 					window.Close();
 				}
 			});
-			((Control)accept).Dock = (DockStyle)0;
-			((Control)accept).BackColor = Red;
-			((Control)accept).SetBounds(335, 467, 160, 36);
+			accept.Dock = 0;
+			accept.BackColor = Red;
+			accept.SetBounds(335, 467, 160, 36);
 			Label val5 = new Label();
-			((Control)val5).Left = 20;
-			((Control)val5).Top = 475;
-			((Control)val5).Width = 300;
-			((Control)val5).ForeColor = Ink.Dim;
+			val5.Left = 20;
+			val5.Top = 475;
+			val5.Width = 300;
+			val5.ForeColor = Ink.Dim;
 			Label count = val5;
 			Action filter = delegate
 			{
 				list.BeginUpdate();
 				list.Items.Clear();
-				foreach (Donor item in from Donor x in (IEnumerable)donors.Items
-					where Matches(x.Name, ((Control)query).Text)
+				foreach (Donor item in from Donor x in donors.Items
+									   where Matches(x.Name, query.Text)
 					select x)
 				{
-					list.Items.Add((object)item);
+					list.Items.Add(item);
 				}
 				if (list.Items.Count > 0)
 				{
-					((ListControl)list).SelectedIndex = 0;
+					list.SelectedIndex = 0;
 				}
 				list.EndUpdate();
-				((Control)accept).Enabled = list.Items.Count > 0;
-				((Control)count).Text = ((list.Items.Count == 0) ? "No matching fighters" : (list.Items.Count + " matches"));
+				accept.Enabled = list.Items.Count > 0;
+				count.Text = ((list.Items.Count == 0) ? "No matching fighters" : (list.Items.Count + " matches"));
 			};
-			((Control)query).TextChanged += delegate
+			query.TextChanged += delegate
 			{
 				filter();
 			};
-			((Control)query).KeyDown += (KeyEventHandler)delegate(object s, KeyEventArgs e)
+			query.KeyDown += delegate (object s, KeyEventArgs e)
 			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0008: Invalid comparison between Unknown and I4
 				if ((int)e.KeyCode == 40)
 				{
-					((Control)list).Focus();
+					list.Focus();
 					e.SuppressKeyPress = true;
 				}
 			};
-			window.AcceptButton = (IButtonControl)(object)accept;
+			window.AcceptButton = accept;
 			window.KeyPreview = true;
 			Form obj = window;
 			if (val == null)
 			{
-				val = (KeyEventHandler)delegate(object s, KeyEventArgs e)
+				val = delegate (object s, KeyEventArgs e)
 				{
-					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0008: Invalid comparison between Unknown and I4
 					if ((int)e.KeyCode == 27)
 					{
 						window.Close();
 					}
 				};
 			}
-			((Control)obj).KeyDown += val;
-			((Control)list).DoubleClick += delegate
+			obj.KeyDown += val;
+			list.DoubleClick += delegate
 			{
 				accept.PerformClick();
 			};
-			Control.ControlCollection controls = ((Control)window).Controls;
-			Control[] array = (Control[])(object)new Control[5]
+			Control.ControlCollection controls = window.Controls;
+			Control[] array = new Control[5]
 			{
-				(Control)query,
-				(Control)list,
-				(Control)accept,
-				(Control)count,
+				query,
+				list,
+				accept,
+				count,
 				default(Control)
 			};
 			Label val6 = new Label();
-			((Control)val6).Left = 20;
-			((Control)val6).Top = 19;
-			((Control)val6).Width = 470;
-			((Control)val6).Text = "Search by name or initials, such as GSP";
-			((Control)val6).ForeColor = Ink.Light;
-			array[4] = (Control)(object)val6;
+			val6.Left = 20;
+			val6.Top = 19;
+			val6.Width = 470;
+			val6.Text = "Search by name or initials, such as GSP";
+			val6.ForeColor = Ink.Light;
+			array[4] = val6;
 			controls.AddRange(array);
 			filter();
-			window.ShowDialog((IWin32Window)(object)this);
+			window.ShowDialog(this);
 		}
 		finally
 		{
@@ -7219,27 +6551,27 @@ public class EditorForm : Form
 			e.PaintBackground(e.CellBounds, true);
 			Graphics graphics = e.Graphics;
 			Rectangle cellBounds = e.CellBounds;
-			Ink.Type(graphics, result.ToString(), "Segoe UI", 14f, Ink.Light, new Rectangle(cellBounds.Left + 12, cellBounds.Top, 20, cellBounds.Height), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, result.ToString(), "Segoe UI", 14f, Ink.Light, new Rectangle(cellBounds.Left + 12, cellBounds.Top, 20, cellBounds.Height), (FontStyle)1, 0);
 			for (int i = 0; i < 3; i++)
 			{
 				Ink.Fill(graphics, (i < result) ? ((result == 3) ? Ink.Gold : Ink.Light) : Ink.Line, cellBounds.Left + 31 + i * 12, cellBounds.Top + cellBounds.Height / 2 - 3, 10, 6);
 			}
 			if (flag)
 			{
-				Ink.Type(graphics, "▾", "Segoe UI", 15f, Ink.Dim, new Rectangle(cellBounds.Right - 22, cellBounds.Top, 20, cellBounds.Height), (FontStyle)0, (TextFormatFlags)0);
+				Ink.Type(graphics, "▾", "Segoe UI", 15f, Ink.Dim, new Rectangle(cellBounds.Right - 22, cellBounds.Top, 20, cellBounds.Height), 0, 0);
 			}
-			((HandledEventArgs)(object)e).Handled = true;
+			(e).Handled = true;
 		}
 	}
 
 	private void DrawCamps(object sender, PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
-		int width = ((Control)campBoard).Width;
-		int height = ((Control)campBoard).Height;
+		int width = campBoard.Width;
+		int height = campBoard.Height;
 		if (campGrid.Rows.Count < 6)
 		{
-			Ink.Type(graphics, "Select a career fighter to view camps.", "Segoe UI", 16f, Ink.Dim, new Rectangle(0, 0, width, height), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, "Select a career fighter to view camps.", "Segoe UI", 16f, Ink.Dim, new Rectangle(0, 0, width, height), 0, 0);
 			return;
 		}
 		int num = (width - 24) / 3;
@@ -7254,65 +6586,28 @@ public class EditorForm : Form
 			Color color = ((num5 == 0) ? Ink.Dim : ((num6 == num5) ? Ink.Gold : Ink.Light));
 			Ink.Fill(graphics, Ink.Card, num3, num4, num, num2);
 			Ink.Fill(graphics, color, num3 + 16, num4 + 17, 16, 3);
-			Ink.Type(graphics, Convert.ToString(cells[4].Value).ToUpperInvariant(), "Segoe UI", 12f, color, new Rectangle(num3 + 41, num4 + 5, num - 51, 27), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, Convert.ToString(cells[0].Value), "Arial Narrow", (num < 290) ? 20 : 23, Color.White, new Rectangle(num3 + 15, num4 + num2 / 3 - 12, num - 24, 36), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, num5 + " learned     /     " + num6 + " at level 3", "Segoe UI", 14f, Ink.Light, new Rectangle(num3 + 16, num4 + num2 - 74, num - 32, 23), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, Convert.ToString(cells[4].Value).ToUpperInvariant(), "Segoe UI", 12f, color, new Rectangle(num3 + 41, num4 + 5, num - 51, 27), (FontStyle)1, 0);
+			Ink.Type(graphics, Convert.ToString(cells[0].Value), "Arial Narrow", (num < 290) ? 20 : 23, Color.White, new Rectangle(num3 + 15, num4 + num2 / 3 - 12, num - 24, 36), (FontStyle)1, 0);
+			Ink.Type(graphics, num5 + " learned     /     " + num6 + " at level 3", "Segoe UI", 14f, Ink.Light, new Rectangle(num3 + 16, num4 + num2 - 74, num - 32, 23), 0, 0);
 			Ink.Fill(graphics, Ink.Line, num3 + 16, num4 + num2 - 45, num - 32, 5);
 			if (num5 > 0)
 			{
 				Ink.Fill(graphics, color, num3 + 16, num4 + num2 - 45, (num - 32) * num6 / num5, 5);
 			}
-			Ink.Type(graphics, num5 - num6 + " available to upgrade", "Segoe UI", 13f, Ink.Dim, new Rectangle(num3 + 16, num4 + num2 - 35, num - 32, 26), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, num5 - num6 + " available to upgrade", "Segoe UI", 13f, Ink.Dim, new Rectangle(num3 + 16, num4 + num2 - 35, num - 32, 26), 0, 0);
 		}
-		string text = string.Join("      /      ", from r in ((IEnumerable)campGrid.Rows).Cast<DataGridViewRow>().Skip(6)
+		string text = string.Join("      /      ", from r in campGrid.Rows.Cast<DataGridViewRow>().Skip(6)
 			select string.Concat(r.Cells[0].Value, "  ", r.Cells[1].Value));
-		Ink.Type(graphics, text, "Segoe UI", 14f, Ink.Dim, new Rectangle(0, height - 38, width, 38), (FontStyle)0, (TextFormatFlags)0);
+		Ink.Type(graphics, text, "Segoe UI", 14f, Ink.Dim, new Rectangle(0, height - 38, width, 38), 0, 0);
 	}
 
 	private Control Board()
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Expected O, but got Unknown
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Expected O, but got Unknown
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Expected O, but got Unknown
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Expected O, but got Unknown
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Expected O, but got Unknown
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Expected O, but got Unknown
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Expected O, but got Unknown
-		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Expected O, but got Unknown
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fa: Expected O, but got Unknown
-		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0212: Expected O, but got Unknown
-		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022a: Expected O, but got Unknown
-		//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024a: Expected O, but got Unknown
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0274: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a2: Expected O, but got Unknown
-		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d5: Expected O, but got Unknown
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = new TableLayoutPanel();
 		val.ColumnCount = 1;
 		val.RowCount = 3;
-		((Control)val).Dock = (DockStyle)5;
-		((Control)val).Margin = Padding.Empty;
+		val.Dock = (DockStyle)5;
+		val.Margin = Padding.Empty;
 		TableLayoutPanel val2 = val;
 		val2.RowStyles.Add(new RowStyle((SizeType)1, 82f));
 		val2.RowStyles.Add(new RowStyle((SizeType)1, 32f));
@@ -7320,35 +6615,35 @@ public class EditorForm : Form
 		TableLayoutPanel val3 = new TableLayoutPanel();
 		val3.ColumnCount = 4;
 		val3.RowCount = 1;
-		((Control)val3).Dock = (DockStyle)5;
-		((Control)val3).Margin = Padding.Empty;
+		val3.Dock = (DockStyle)5;
+		val3.Margin = Padding.Empty;
 		TableLayoutPanel val4 = val3;
 		for (int i = 0; i < 4; i++)
 		{
 			val4.ColumnStyles.Add(new ColumnStyle((SizeType)2, 25f));
 			val4.Controls.Add(Rating(i), i, 0);
 		}
-		val2.Controls.Add((Control)(object)val4, 0, 0);
+		val2.Controls.Add(val4, 0, 0);
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).Margin = Padding.Empty;
-		((Control)smoothPanel).BackColor = Ink.Black;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.Margin = Padding.Empty;
+		smoothPanel.BackColor = Ink.Black;
 		SmoothPanel header = smoothPanel;
-		((Control)header).Paint += (PaintEventHandler)delegate(object s, PaintEventArgs e)
+		header.Paint += delegate (object s, PaintEventArgs e)
 		{
-			int width = ((Control)header).Width;
-			Ink.Type(e.Graphics, "OFFENSE", "Segoe UI", 12f, Color.FromArgb(255, 87, 99), new Rectangle(14, 0, 120, 32), (FontStyle)1, (TextFormatFlags)0);
+			int width = header.Width;
+			Ink.Type(e.Graphics, "OFFENSE", "Segoe UI", 12f, Color.FromArgb(255, 87, 99), new Rectangle(14, 0, 120, 32), (FontStyle)1, 0);
 			Ink.Type(e.Graphics, "SKILL", "Segoe UI", 12f, Ink.Dim, new Rectangle(0, 0, width, 32), (FontStyle)1, (TextFormatFlags)1);
 			Ink.Type(e.Graphics, "DEFENSE", "Segoe UI", 12f, Color.FromArgb(193, 207, 223), new Rectangle(width - 134, 0, 120, 32), (FontStyle)1, (TextFormatFlags)2);
 		};
-		val2.Controls.Add((Control)(object)header, 0, 1);
+		val2.Controls.Add(header, 0, 1);
 		string[] array = new string[9] { "Standing strikes", "Standing kicks", "Ground strikes", "Clinch strikes", "Clinch grappling", "Takedowns", "Ground grappling · Top", "Ground grappling · Bottom", "Submissions" };
 		TableLayoutPanel val5 = new TableLayoutPanel();
 		val5.ColumnCount = 3;
 		val5.RowCount = 9;
-		((Control)val5).Dock = (DockStyle)5;
-		((Control)val5).Margin = Padding.Empty;
-		((Control)val5).BackColor = Ink.Page;
+		val5.Dock = (DockStyle)5;
+		val5.Margin = Padding.Empty;
+		val5.BackColor = Ink.Page;
 		TableLayoutPanel val6 = val5;
 		val6.ColumnStyles.Add(new ColumnStyle((SizeType)2, 50f));
 		val6.ColumnStyles.Add(new ColumnStyle((SizeType)1, 210f));
@@ -7363,17 +6658,17 @@ public class EditorForm : Form
 			val6.Controls.Add(val7, 0, j);
 			TableLayoutControlCollection controls = val6.Controls;
 			Label val10 = new Label();
-			((Control)val10).Text = array[j];
-			((Control)val10).Dock = (DockStyle)5;
+			val10.Text = array[j];
+			val10.Dock = (DockStyle)5;
 			val10.TextAlign = (ContentAlignment)32;
-			((Control)val10).Font = new Font("Segoe UI", 10f, (FontStyle)0);
-			((Control)val10).Margin = val7.Margin;
-			((Control)val10).BackColor = Ink.Card;
-			controls.Add((Control)(object)val10, 1, j);
+			val10.Font = new Font("Segoe UI", 10f, (FontStyle)0);
+			val10.Margin = val7.Margin;
+			val10.BackColor = Ink.Card;
+			controls.Add(val10, 1, j);
 			val6.Controls.Add(val8, 2, j);
 		}
-		val2.Controls.Add((Control)(object)val6, 0, 2);
-		return (Control)(object)val2;
+		val2.Controls.Add(val6, 0, 2);
+		return val2;
 	}
 
 	private string Pick100()
@@ -7392,92 +6687,13 @@ public class EditorForm : Form
 
 	private void BuildHome()
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Expected O, but got Unknown
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Expected O, but got Unknown
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Expected O, but got Unknown
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Expected O, but got Unknown
-		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Expected O, but got Unknown
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Expected O, but got Unknown
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Expected O, but got Unknown
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Expected O, but got Unknown
-		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Expected O, but got Unknown
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ab: Expected O, but got Unknown
-		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Expected O, but got Unknown
-		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Expected O, but got Unknown
-		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e6: Expected O, but got Unknown
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0302: Expected O, but got Unknown
-		//IL_0320: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0359: Expected O, but got Unknown
-		//IL_036c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0376: Expected O, but got Unknown
-		//IL_037f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0389: Expected O, but got Unknown
-		//IL_03b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03be: Expected O, but got Unknown
-		//IL_03e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ec: Expected O, but got Unknown
-		//IL_0405: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040f: Expected O, but got Unknown
-		//IL_0416: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0467: Expected O, but got Unknown
-		//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ac: Expected O, but got Unknown
-		//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Expected O, but got Unknown
-		//IL_059b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05a2: Expected O, but got Unknown
-		//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0619: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0623: Expected O, but got Unknown
-		//IL_0639: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0640: Expected O, but got Unknown
-		//IL_0667: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0686: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0690: Expected O, but got Unknown
-		//IL_0692: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0702: Expected O, but got Unknown
-		//IL_077a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_077f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0780: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0787: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0833: Unknown result type (might be due to invalid IL or missing references)
-		//IL_083d: Expected O, but got Unknown
-		//IL_085c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0866: Expected O, but got Unknown
-		//IL_0868: Unknown result type (might be due to invalid IL or missing references)
-		//IL_086f: Expected O, but got Unknown
-		//IL_08c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08d0: Expected O, but got Unknown
 		TabPage val = new TabPage("Dashboard");
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).Padding = new Padding(19, 0, 19, 0);
+		val.BackColor = Ink.Page;
+		val.Padding = new Padding(19, 0, 19, 0);
 		TabPage val2 = val;
 		tabs.TabPages.Add(val2);
 		TableLayoutPanel val3 = new TableLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
+		val3.Dock = (DockStyle)5;
 		val3.ColumnCount = 2;
 		val3.RowCount = 4;
 		TableLayoutPanel val4 = val3;
@@ -7486,67 +6702,67 @@ public class EditorForm : Form
 		int[] array = new int[4] { 45, 96, 0, 54 };
 		foreach (int num in array)
 		{
-			val4.RowStyles.Add(new RowStyle((SizeType)((num != 0) ? 1 : 2), (float)((num == 0) ? 100 : num)));
+			val4.RowStyles.Add(new RowStyle((SizeType)((num != 0) ? 1 : 2), (num == 0) ? 100 : num));
 		}
-		((Control)val2).Controls.Add((Control)(object)val4);
+		val2.Controls.Add(val4);
 		Label val5 = new Label();
-		((Control)val5).Text = "CAREER DASHBOARD";
-		((Control)val5).ForeColor = Ink.Light;
-		((Control)val5).Font = new Font("Impact", 17f);
-		((Control)val5).Dock = (DockStyle)5;
+		val5.Text = "CAREER DASHBOARD";
+		val5.ForeColor = Ink.Light;
+		val5.Font = new Font("Impact", 17f);
+		val5.Dock = (DockStyle)5;
 		val5.TextAlign = (ContentAlignment)16;
 		Label val6 = val5;
-		val4.Controls.Add((Control)(object)val6, 0, 0);
+		val4.Controls.Add(val6, 0, 0);
 		Panel val7 = new Panel();
-		((Control)val7).Dock = (DockStyle)5;
+		val7.Dock = (DockStyle)5;
 		Panel val8 = val7;
 		Label val9 = new Label();
-		((Control)val9).Dock = (DockStyle)5;
-		((Control)val9).ForeColor = Mint07;
+		val9.Dock = (DockStyle)5;
+		val9.ForeColor = Mint07;
 		val9.TextAlign = (ContentAlignment)64;
-		((Control)val9).Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		val9.Font = new Font("Segoe UI", 9f, (FontStyle)1);
 		tracking07 = val9;
 		CheckBox val10 = new CheckBox();
-		((Control)val10).Text = "Auto track";
-		((Control)val10).Width = 104;
-		((Control)val10).Dock = (DockStyle)4;
+		val10.Text = "Auto track";
+		val10.Width = 104;
+		val10.Dock = (DockStyle)4;
 		val10.Checked = true;
-		((Control)val10).Padding = new Padding(10, 0, 0, 0);
-		((Control)val10).ForeColor = Ink.Light;
-		((Control)val10).Font = new Font("Segoe UI", 9f);
+		val10.Padding = new Padding(10, 0, 0, 0);
+		val10.ForeColor = Ink.Light;
+		val10.Font = new Font("Segoe UI", 9f);
 		auto07 = val10;
-		((Control)val8).Controls.Add((Control)(object)tracking07);
-		((Control)val8).Controls.Add((Control)(object)auto07);
-		val4.Controls.Add((Control)(object)val8, 1, 0);
+		val8.Controls.Add(tracking07);
+		val8.Controls.Add(auto07);
+		val4.Controls.Add(val8, 1, 0);
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).Margin = new Padding(3, 0, 3, 9);
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.Margin = new Padding(3, 0, 3, 9);
 		metrics07 = smoothPanel;
-		((Control)metrics07).Paint += new PaintEventHandler(DrawMetrics07);
-		val4.Controls.Add((Control)(object)metrics07, 0, 1);
-		val4.SetColumnSpan((Control)(object)metrics07, 2);
+		metrics07.Paint += new PaintEventHandler(DrawMetrics07);
+		val4.Controls.Add(metrics07, 0, 1);
+		val4.SetColumnSpan(metrics07, 2);
 		SmoothPanel smoothPanel2 = new SmoothPanel();
-		((Control)smoothPanel2).Dock = (DockStyle)5;
-		((Control)smoothPanel2).BackColor = Ink.Card;
-		((Control)smoothPanel2).Margin = new Padding(3, 0, 7, 0);
+		smoothPanel2.Dock = (DockStyle)5;
+		smoothPanel2.BackColor = Ink.Card;
+		smoothPanel2.Margin = new Padding(3, 0, 7, 0);
 		bio07 = smoothPanel2;
-		((Control)bio07).Paint += new PaintEventHandler(DrawBio07);
-		val4.Controls.Add((Control)(object)bio07, 0, 2);
+		bio07.Paint += new PaintEventHandler(DrawBio07);
+		val4.Controls.Add(bio07, 0, 2);
 		TableLayoutPanel val11 = new TableLayoutPanel();
-		((Control)val11).Dock = (DockStyle)5;
+		val11.Dock = (DockStyle)5;
 		val11.RowCount = 4;
 		val11.ColumnCount = 1;
-		((Control)val11).Margin = new Padding(3, 0, 3, 0);
-		((Control)val11).BackColor = Ink.Card;
+		val11.Margin = new Padding(3, 0, 3, 0);
+		val11.BackColor = Ink.Card;
 		TableLayoutPanel results = val11;
 		results.RowStyles.Add(new RowStyle((SizeType)1, 35f));
 		results.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		RowStyle chartHeight = new RowStyle((SizeType)1, 108f);
 		results.RowStyles.Add(chartHeight);
 		results.RowStyles.Add(new RowStyle((SizeType)1, 50f));
-		((Control)results).Resize += delegate
+		results.Resize += delegate
 		{
-			float num6 = ((((Control)results).Height >= 405) ? 174 : ((((Control)results).Height >= 340) ? 119 : ((((Control)results).Height >= 240) ? 80 : 0)));
+			float num6 = ((results.Height >= 405) ? 174 : ((results.Height >= 340) ? 119 : ((results.Height >= 240) ? 80 : 0)));
 			if (chartHeight.Height != num6)
 			{
 				chartHeight.Height = num6;
@@ -7554,24 +6770,16 @@ public class EditorForm : Form
 		};
 		TableLayoutControlCollection controls = results.Controls;
 		Label val12 = new Label();
-		((Control)val12).Text = "FIGHT HISTORY      /      Right-click a win to edit";
-		((Control)val12).Font = new Font("Segoe UI", 9f, (FontStyle)1);
-		((Control)val12).Padding = new Padding(10, 0, 0, 0);
-		((Control)val12).Dock = (DockStyle)5;
+		val12.Text = "FIGHT HISTORY      /      Right-click a win to edit";
+		val12.Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		val12.Padding = new Padding(10, 0, 0, 0);
+		val12.Dock = (DockStyle)5;
 		val12.TextAlign = (ContentAlignment)16;
-		((Control)val12).ForeColor = Ink.Light;
-		controls.Add((Control)(object)(historyTitle100 = val12), 0, 0);
-		history07.CellMouseClick += (DataGridViewCellMouseEventHandler)delegate(object sender, DataGridViewCellMouseEventArgs e)
+		val12.ForeColor = Ink.Light;
+		controls.Add((historyTitle100 = val12), 0, 0);
+		history07.CellMouseClick += delegate (object sender, DataGridViewCellMouseEventArgs e)
 		{
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001a: Invalid comparison between Unknown and I4
-			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Expected O, but got Unknown
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Expected O, but got Unknown
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Expected O, but got Unknown
-			if ((int)((MouseEventArgs)e).Button == 2097152 && e.RowIndex >= 0 && season07 != null && ruleFile != null)
+			if ((int)e.Button == 2097152 && e.RowIndex >= 0 && season07 != null && ruleFile != null)
 			{
 				int num3 = season07.n - 1 - e.RowIndex;
 				int num4 = 119868 + num3 * 28;
@@ -7585,7 +6793,7 @@ public class EditorForm : Form
 						int choice = num5;
 						ToolStripMenuItem val19 = new ToolStripMenuItem((choice == 0) ? ("Use game result (" + Method07(fighter.Caf[num4 + 9]) + ")") : Method07(choice));
 						val19.Checked = choice != 0 && Method07(choice) == Method07(season07.methods[num3]);
-						((ToolStripItem)val19).Click += delegate
+						val19.Click += delegate
 						{
 							Guard(delegate
 							{
@@ -7602,27 +6810,27 @@ public class EditorForm : Form
 								}
 								Preview65();
 								RefreshHome();
-								((Control)status).Text = "Win method updated in the editor only. Game save unchanged.";
+								status.Text = "Win method updated in the editor only. Game save unchanged.";
 							});
 						};
-						((ToolStrip)menu).Items.Add((ToolStripItem)(object)val19);
+						menu.Items.Add(val19);
 					}
-					((ToolStripDropDown)menu).Closed += (ToolStripDropDownClosedEventHandler)delegate
+					menu.Closed += delegate
 					{
-						((Control)this).BeginInvoke((Delegate)(Action)delegate
+						this.BeginInvoke((Action)delegate
 						{
-							((Component)(object)menu).Dispose();
+							(menu).Dispose();
 						});
 					};
-					((ToolStripDropDown)menu).Show(Cursor.Position);
+					menu.Show(Cursor.Position);
 				}
 			}
 		};
 		history07.ReadOnly = true;
 		history07.RowTemplate.Height = 42;
 		history07.ColumnHeadersHeight = 29;
-		((Control)history07).Font = new Font("Segoe UI", 10f);
-		((Control)history07).Margin = Padding.Empty;
+		history07.Font = new Font("Segoe UI", 10f);
+		history07.Margin = Padding.Empty;
 		history07.SelectionMode = (DataGridViewSelectionMode)1;
 		string[] array2 = new string[5] { "Result", "Opponent", "Method", "Rd", "Time" };
 		foreach (string text in array2)
@@ -7641,23 +6849,21 @@ public class EditorForm : Form
 			};
 		}
 		Panel val13 = new Panel();
-		((Control)val13).Dock = (DockStyle)5;
-		((Control)val13).Margin = Padding.Empty;
+		val13.Dock = (DockStyle)5;
+		val13.Margin = Padding.Empty;
 		Panel val14 = val13;
-		((Control)val14).Controls.Add((Control)(object)history07);
+		val14.Controls.Add(history07);
 		SmoothPanel smoothPanel3 = new SmoothPanel();
-		((Control)smoothPanel3).Dock = (DockStyle)5;
-		((Control)smoothPanel3).BackColor = Ink.Page;
+		smoothPanel3.Dock = (DockStyle)5;
+		smoothPanel3.BackColor = Ink.Page;
 		debut100 = smoothPanel3;
-		((Control)val14).Controls.Add((Control)(object)debut100);
-		((Control)debut100).BringToFront();
-		((Control)debut100).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		val14.Controls.Add(debut100);
+		debut100.BringToFront();
+		debut100.Paint += delegate (object sender, PaintEventArgs e)
 		{
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Expected O, but got Unknown
 			Graphics graphics = e.Graphics;
-			int width = ((Control)debut100).Width;
-			int height = ((Control)debut100).Height;
+			int width = debut100.Width;
+			int height = debut100.Height;
 			if (width < 120 || height < 45 || fighter == null)
 			{
 				return;
@@ -7672,32 +6878,32 @@ public class EditorForm : Form
 			Font val18 = new Font("Segoe UI", 10f);
 			try
 			{
-				TextRenderer.DrawText((IDeviceContext)(object)graphics, storyText, val18, new Rectangle(19, num2, width - 36, height - num2 - 4), Ink.Dim, (TextFormatFlags)268470288);
+				TextRenderer.DrawText(graphics, storyText, val18, new Rectangle(19, num2, width - 36, height - num2 - 4), Ink.Dim, (TextFormatFlags)268470288);
 			}
 			finally
 			{
 				((IDisposable)val18)?.Dispose();
 			}
 		};
-		results.Controls.Add((Control)(object)val14, 0, 1);
+		results.Controls.Add(val14, 0, 1);
 		Label val15 = new Label();
-		((Control)val15).Dock = (DockStyle)5;
-		((Control)val15).ForeColor = Ink.Gold;
-		((Control)val15).BackColor = Ink.Black;
-		((Control)val15).Padding = new Padding(10, 0, 8, 0);
+		val15.Dock = (DockStyle)5;
+		val15.ForeColor = Ink.Gold;
+		val15.BackColor = Ink.Black;
+		val15.Padding = new Padding(10, 0, 8, 0);
 		val15.TextAlign = (ContentAlignment)16;
-		((Control)val15).Font = new Font("Segoe UI", 9f);
-		((Control)val15).Margin = Padding.Empty;
+		val15.Font = new Font("Segoe UI", 9f);
+		val15.Margin = Padding.Empty;
 		note07 = val15;
-		results.Controls.Add((Control)(object)note07, 0, 3);
+		results.Controls.Add(note07, 0, 3);
 		SmoothPanel smoothPanel4 = new SmoothPanel();
-		((Control)smoothPanel4).Dock = (DockStyle)5;
-		((Control)smoothPanel4).Margin = Padding.Empty;
-		((Control)smoothPanel4).BackColor = Ink.Card;
+		smoothPanel4.Dock = (DockStyle)5;
+		smoothPanel4.Margin = Padding.Empty;
+		smoothPanel4.BackColor = Ink.Card;
 		breakdown07 = smoothPanel4;
-		((Control)breakdown07).Paint += new PaintEventHandler(DrawWins07);
-		results.Controls.Add((Control)(object)breakdown07, 0, 2);
-		val4.Controls.Add((Control)(object)results, 1, 2);
+		breakdown07.Paint += new PaintEventHandler(DrawWins07);
+		results.Controls.Add(breakdown07, 0, 2);
+		val4.Controls.Add(results, 1, 2);
 		story07 = Btn("Edit backstory", delegate
 		{
 			Guard(EditStory07);
@@ -7707,9 +6913,9 @@ public class EditorForm : Form
 			tabs.SelectedIndex = 8;
 		});
 		Button obj = story07;
-		Padding margin = (((Control)review07).Margin = new Padding(3, 9, 4, 6));
-		((Control)obj).Margin = margin;
-		((Control)review07).BackColor = Ink.Red;
+		Padding margin = (review07.Margin = new Padding(3, 9, 4, 6));
+		obj.Margin = margin;
+		review07.BackColor = Ink.Red;
 		val4.Controls.Add(Pair10(view10 = Btn("Fight card", delegate
 		{
 			ShowCard10(!card10);
@@ -7718,11 +6924,11 @@ public class EditorForm : Form
 		{
 			Guard(Press10);
 		}), review07), 1, 3);
-		((Form)this).Shown += delegate
+		this.Shown += delegate
 		{
 			Animate10();
 		};
-		history07.CellClick += (DataGridViewCellEventHandler)delegate(object o, DataGridViewCellEventArgs e)
+		history07.CellClick += delegate (object o, DataGridViewCellEventArgs e)
 		{
 			if (e.RowIndex >= 0)
 			{
@@ -7737,13 +6943,13 @@ public class EditorForm : Form
 				Animate10();
 			}
 		};
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
 			if (guest10 != null)
 			{
-				((Image)guest10).Dispose();
+				guest10.Dispose();
 			}
-			((Component)(object)motion10).Dispose();
+			(motion10).Dispose();
 		};
 		Timer val17 = new Timer();
 		val17.Interval = 2200;
@@ -7758,25 +6964,25 @@ public class EditorForm : Form
 			Tick07();
 		};
 		timer.Start();
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)timer).Dispose();
+			(timer).Dispose();
 			if (face07 != null)
 			{
-				((Image)face07).Dispose();
+				face07.Dispose();
 			}
 		};
 	}
 
 	private void Track07(string text, bool ok)
 	{
-		((Control)tracking07).Text = text;
-		((Control)tracking07).ForeColor = (ok ? Mint07 : Ink.Gold);
+		tracking07.Text = text;
+		tracking07.ForeColor = (ok ? Mint07 : Ink.Gold);
 	}
 
 	private void Tick07()
 	{
-		if (!((Control)this).Enabled || loading || !((Control)this).Visible || ((Control)this).IsDisposed)
+		if (!this.Enabled || loading || !this.Visible || this.IsDisposed)
 		{
 			return;
 		}
@@ -7790,7 +6996,7 @@ public class EditorForm : Form
 			Track07("Tracking off", ok: false);
 			return;
 		}
-		bool flag = dirty || ((Control)save65).Enabled || stats.IsCurrentCellInEditMode || tech.IsCurrentCellInEditMode || background.IsCurrentCellInEditMode;
+		bool flag = dirty || save65.Enabled || stats.IsCurrentCellInEditMode || tech.IsCurrentCellInEditMode || background.IsCurrentCellInEditMode;
 		try
 		{
 			Fighter fighter = watch07.Poll(this.fighter, flag);
@@ -7821,7 +7027,7 @@ public class EditorForm : Form
 					Flash10();
 				}
 				watchText = (flag2 ? "History updated  " : "Save synced  ") + DateTime.Now.ToString("HH:mm");
-				((Control)status).Text = (flag2 ? "Fight history changed. Review the latest result in Dashboard. No edits applied." : "Career save refreshed. No edits applied.");
+				status.Text = (flag2 ? "Fight history changed. Review the latest result in Dashboard. No edits applied." : "Career save refreshed. No edits applied.");
 			}
 			Track07((watchText.Length > 0) ? watchText : "●   Watching save", ok: true);
 		}
@@ -7884,7 +7090,7 @@ public class EditorForm : Form
 	private void RefreshHome()
 	{
 		banner.Record = null;
-		((Control)banner).Invalidate();
+		banner.Invalidate();
 		if (bio07 == null)
 		{
 			return;
@@ -7897,14 +7103,14 @@ public class EditorForm : Form
 		history07.Rows.Clear();
 		if (face07 != null)
 		{
-			((Image)face07).Dispose();
+			face07.Dispose();
 		}
 		face07 = ((fighter == null) ? null : Portrait.For(fighter, large: true));
 		dan07 = fighter != null && fighter.Name.Equals("Dan Leblanc", StringComparison.OrdinalIgnoreCase);
 		limit07 = CareerLength.Count(paramSource);
 		age07 = (int)startAge.Value;
 		storyText = Default07();
-		((Control)note07).Text = ((fighter != null && fighter.Pending) ? "Finish career setup in-game, save, then choose Reload saves." : "Select a career to track saved fights.");
+		note07.Text = ((fighter != null && fighter.Pending) ? "Finish career setup in-game, save, then choose Reload saves." : "Select a career to track saved fights.");
 		if (fighter != null)
 		{
 			string text = Binary.Identity(root, fighter);
@@ -7931,7 +7137,7 @@ public class EditorForm : Form
 			{
 				Season season = (season07 = Current65());
 				banner.Record = season;
-				((Control)banner).Invalidate();
+				banner.Invalidate();
 				byte[] ranking = null;
 				byte[] extra = Extra07.Read(root, fighter.Caf);
 				try
@@ -7978,44 +7184,40 @@ public class EditorForm : Form
 					val.Cells[1].ToolTipText = string.Concat(val.Cells[1].Value, "   /   Career entry ", num3);
 				}
 				history07.ClearSelection();
-				((Control)note07).Text = ((!switches[0].Checked) ? "Realism off    /    No automatic changes to your fighter." : ((season.changed ? "REVIEW    /    " : "REALISM    /    ") + season.effects.Trim().Replace("\n", "    •    ")));
+				note07.Text = ((!switches[0].Checked) ? "Realism off    /    No automatic changes to your fighter." : ((season.changed ? "REVIEW    /    " : "REALISM    /    ") + season.effects.Trim().Replace("\n", "    •    ")));
 			}
 			catch (InvalidDataException ex5)
 			{
-				((Control)note07).Text = ex5.Message;
+				note07.Text = ex5.Message;
 			}
 		}
 		if (booking != null && season07 != null && !switches[0].Checked)
 		{
-			((Control)note07).Text = "Up next    /    " + booking.name + "      •      Realism off";
+			note07.Text = "Up next    /    " + booking.name + "      •      Realism off";
 		}
-		((Control)story07).Enabled = storyFile != null;
-		((Control)review07).Enabled = fighter != null && fighter.Career;
-		((Control)review07).Text = ((season07 != null && season07.changed) ? "Review pending effects" : "Review realism");
+		story07.Enabled = storyFile != null;
+		review07.Enabled = fighter != null && fighter.Career;
+		review07.Text = ((season07 != null && season07.changed) ? "Review pending effects" : "Review realism");
 		Track07((season07 == null) ? "No career data" : (auto07.Checked ? "●   Watching save" : "Tracking off"), season07 != null && auto07.Checked);
-		((Control)metrics07).Invalidate();
-		((Control)bio07).Invalidate();
-		((Control)breakdown07).Invalidate();
+		metrics07.Invalidate();
+		bio07.Invalidate();
+		breakdown07.Invalidate();
 		RefreshSocial();
 		row10 = ((booking != null) ? (-1) : 0);
-		((Control)view10).Enabled = booking != null || history07.Rows.Count > 0;
-		((Control)press10).Enabled = season07 != null;
+		view10.Enabled = booking != null || history07.Rows.Count > 0;
+		press10.Enabled = season07 != null;
 		bool flag = fighter != null && season07 != null && season07.n == 0;
-		((Control)history07).Visible = !flag;
-		((Control)debut100).Visible = flag;
-		((Control)historyTitle100).Text = ((fighter != null && season07 != null && season07.n == 0) ? "BEFORE THE DEBUT     /     FIGHTER PROFILE" : "FIGHT HISTORY      /      Right-click a win to edit");
-		((Control)debut100).Invalidate();
-		ShowCard10(((Control)view10).Enabled);
+		history07.Visible = !flag;
+		debut100.Visible = flag;
+		historyTitle100.Text = ((fighter != null && season07 != null && season07.n == 0) ? "BEFORE THE DEBUT     /     FIGHTER PROFILE" : "FIGHT HISTORY      /      Right-click a win to edit");
+		debut100.Invalidate();
+		ShowCard10(view10.Enabled);
 	}
 
 	private void DrawWins07(object sender, PaintEventArgs e)
 	{
-		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0355: Expected O, but got Unknown
-		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c3: Expected O, but got Unknown
-		int width = ((Control)breakdown07).Width;
-		int height = ((Control)breakdown07).Height;
+		int width = breakdown07.Width;
+		int height = breakdown07.Height;
 		if (height < 50 || width < 40 || season07 == null)
 		{
 			return;
@@ -8063,7 +7265,7 @@ public class EditorForm : Form
 		if (season07.n == 0)
 		{
 			Studio.Fade(graphics, new Rectangle(0, 0, width, height), Ink.Black, Ink.Card, 0f);
-			Ink.Type(graphics, "CAMP REPORT     /     STRONGEST ATTRIBUTES", "Segoe UI", 11f, Ink.Gold, new Rectangle(18, 4, width - 28, 23), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, "CAMP REPORT     /     STRONGEST ATTRIBUTES", "Segoe UI", 11f, Ink.Gold, new Rectangle(18, 4, width - 28, 23), (FontStyle)1, 0);
 			int num3 = Math.Min(4, (height - 26) / 26);
 			int num4 = 0;
 			{
@@ -8073,10 +7275,10 @@ public class EditorForm : Form
 				{
 					int num5 = 26 + num4++ * ((height - 26) / num3);
 					int num6 = season07.ratings[item];
-					Ink.Type(graphics, Labels[item], "Segoe UI", 13f, Ink.Light, new Rectangle(18, num5, width / 2 - 14, 24), (FontStyle)1, (TextFormatFlags)0);
+					Ink.Type(graphics, Labels[item], "Segoe UI", 13f, Ink.Light, new Rectangle(18, num5, width / 2 - 14, 24), (FontStyle)1, 0);
 					Ink.Fill(graphics, Ink.Line, width / 2, num5 + 10, width / 2 - 66, 5);
-					Ink.Fill(graphics, Mint07, width / 2, num5 + 10, (int)((float)(width / 2 - 66) * Math.Min(1f, (float)num6 / 100f) * phase10), 5);
-					Ink.Type(graphics, num6.ToString(), "Segoe UI", 14f, Ink.Light, new Rectangle(width - 50, num5, 48, 24), (FontStyle)1, (TextFormatFlags)0);
+					Ink.Fill(graphics, Mint07, width / 2, num5 + 10, (int)((width / 2 - 66) * Math.Min(1f, num6 / 100f) * phase10), 5);
+					Ink.Type(graphics, num6.ToString(), "Segoe UI", 14f, Ink.Light, new Rectangle(width - 50, num5, 48, 24), (FontStyle)1, 0);
 				}
 				return;
 			}
@@ -8088,7 +7290,7 @@ public class EditorForm : Form
 		int num10 = (height - num8) / 2;
 		Studio.Fade(graphics, new Rectangle(0, 0, width, height), Color.FromArgb(35, 40, 51), Ink.Card, 8f);
 		int num11 = Math.Max(5, num8 / 11);
-		Pen val = new Pen(Ink.Line, (float)num11);
+		Pen val = new Pen(Ink.Line, num11);
 		try
 		{
 			graphics.DrawEllipse(val, num9, num10, num8, num8);
@@ -8102,11 +7304,11 @@ public class EditorForm : Form
 		{
 			if (array[j] != 0)
 			{
-				float num13 = 360f * (float)array[j] / (float)Math.Max(1, season07.w);
-				Pen val2 = new Pen(array3[j], (float)num11);
+				float num13 = 360f * array[j] / Math.Max(1, season07.w);
+				Pen val2 = new Pen(array3[j], num11);
 				try
 				{
-					graphics.DrawArc(val2, (float)num9, (float)num10, (float)num8, (float)num8, num12, ((num13 == 360f) ? 360f : (num13 - 2f)) * phase10);
+					graphics.DrawArc(val2, num9, num10, num8, num8, num12, ((num13 == 360f) ? 360f : (num13 - 2f)) * phase10);
 				}
 				finally
 				{
@@ -8115,28 +7317,28 @@ public class EditorForm : Form
 				num12 += num13;
 			}
 		}
-		int num14 = ((season07.w != 0) ? ((int)Math.Round(100.0 * (double)(array[0] + array[1]) / (double)season07.w)) : 0);
-		Ink.Type(graphics, (season07.w == 0) ? "—" : (num14 + "%"), "Impact", (num8 >= 80) ? 23 : 15, Ink.Light, new Rectangle(num9, num10 - ((num8 >= 80) ? 8 : 0), num8, num8), (FontStyle)0, (TextFormatFlags)1);
+		int num14 = ((season07.w != 0) ? ((int)Math.Round(100.0 * (array[0] + array[1]) / season07.w)) : 0);
+		Ink.Type(graphics, (season07.w == 0) ? "—" : (num14 + "%"), "Impact", (num8 >= 80) ? 23 : 15, Ink.Light, new Rectangle(num9, num10 - ((num8 >= 80) ? 8 : 0), num8, num8), 0, (TextFormatFlags)1);
 		if (num8 >= 80)
 		{
 			Ink.Type(graphics, "FINISH", "Segoe UI", 10f, Ink.Dim, new Rectangle(num9, height / 2 + 8, num8, 20), (FontStyle)1, (TextFormatFlags)1);
 		}
 		int num15 = num8 + 50;
 		int num16 = (width - num15 - 8) / num7;
-		Ink.Type(graphics, "WINS BY METHOD", "Segoe UI", 11f, Ink.Dim, new Rectangle(num15, height / 2 - ((height > 95) ? 48 : 36), width - num15, 18), (FontStyle)1, (TextFormatFlags)0);
+		Ink.Type(graphics, "WINS BY METHOD", "Segoe UI", 11f, Ink.Dim, new Rectangle(num15, height / 2 - ((height > 95) ? 48 : 36), width - num15, 18), (FontStyle)1, 0);
 		for (int k = 0; k < num7; k++)
 		{
 			int x = num15 + k * num16;
-			Ink.Type(graphics, array[k].ToString(), "Impact", (height > 95) ? 28 : 20, array3[k], new Rectangle(x, height / 2 - 14, num16, 31), (FontStyle)0, (TextFormatFlags)0);
-			Ink.Type(graphics, (num16 < 95 && k == 0) ? "KO / TKO" : array2[k], "Segoe UI", (num16 < 92) ? 11 : 13, Ink.Light, new Rectangle(x, height / 2 + 15, num16, 20), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, array[k].ToString(), "Impact", (height > 95) ? 28 : 20, array3[k], new Rectangle(x, height / 2 - 14, num16, 31), 0, 0);
+			Ink.Type(graphics, (num16 < 95 && k == 0) ? "KO / TKO" : array2[k], "Segoe UI", (num16 < 92) ? 11 : 13, Ink.Light, new Rectangle(x, height / 2 + 15, num16, 20), 0, 0);
 		}
 	}
 
 	private void DrawMetrics07(object sender, PaintEventArgs e)
 	{
 		Graphics graphics = e.Graphics;
-		int width = ((Control)metrics07).Width;
-		int height = ((Control)metrics07).Height;
+		int width = metrics07.Width;
+		int height = metrics07.Height;
 		Season season = season07;
 		string[] array = new string[5]
 		{
@@ -8162,7 +7364,7 @@ public class EditorForm : Form
 			string[] array3 = new string[5] { "\ue7c1", "\ue945", "\ue7ba", "\ue77b", "\ue787" };
 			if (num2 > 148)
 			{
-				Ink.Type(graphics, array3[i], "Segoe MDL2 Assets", 27f, Color.FromArgb(73, 81, 99), new Rectangle(num + num2 - 46, 31, 42, 38), (FontStyle)0, (TextFormatFlags)0);
+				Ink.Type(graphics, array3[i], "Segoe MDL2 Assets", 27f, Color.FromArgb(73, 81, 99), new Rectangle(num + num2 - 46, 31, 42, 38), 0, 0);
 			}
 			Ink.Fill(graphics, i switch
 			{
@@ -8170,25 +7372,21 @@ public class EditorForm : Form
 				0 => Studio.Hot, 
 				_ => Ink.Line, 
 			}, num, 0, 34, 3);
-			Ink.Type(graphics, array[i], "Segoe UI", 11f, Ink.Dim, new Rectangle(num + 12, 7, num2 - 17, 21), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, array2[i], "Segoe UI", 30f, (i == 1) ? Mint07 : ((i == 2 && season != null && season.ko > 0) ? Ink.Gold : Ink.Light), new Rectangle(num + 12, 26, num2 - 41, 49), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, array[i], "Segoe UI", 11f, Ink.Dim, new Rectangle(num + 12, 7, num2 - 17, 21), (FontStyle)1, 0);
+			Ink.Type(graphics, array2[i], "Segoe UI", 30f, (i == 1) ? Mint07 : ((i == 2 && season != null && season.ko > 0) ? Ink.Gold : Ink.Light), new Rectangle(num + 12, 26, num2 - 41, 49), (FontStyle)1, 0);
 			if (i == 4 && season != null && limit07 > 0)
 			{
 				Ink.Fill(graphics, Ink.Line, num, height - 4, num2, 4);
-				Ink.Fill(graphics, Ink.Red, num, height - 4, (int)(phase10 * (float)Math.Min(num2, num2 * (season.year + 1) * 4 / limit07)), 4);
+				Ink.Fill(graphics, Ink.Red, num, height - 4, (int)(phase10 * Math.Min(num2, num2 * (season.year + 1) * 4 / limit07)), 4);
 			}
 		}
 	}
 
 	private void DrawBio07(object sender, PaintEventArgs e)
 	{
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Expected O, but got Unknown
-		//IL_0404: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040b: Expected O, but got Unknown
 		Graphics graphics = e.Graphics;
-		int width = ((Control)bio07).Width;
-		int height = ((Control)bio07).Height;
+		int width = bio07.Width;
+		int height = bio07.Height;
 		if (width < 10 || height < 10)
 		{
 			return;
@@ -8221,9 +7419,9 @@ public class EditorForm : Form
 		}
 		if (face07 != null)
 		{
-			int num3 = ((((Image)face07).Width == 128) ? Math.Min(num, width / 2) : Math.Min((int)((double)num * 1.65), width * 11 / 10));
+			int num3 = ((face07.Width == 128) ? Math.Min(num, width / 2) : Math.Min((int)(num * 1.65), width * 11 / 10));
 			graphics.InterpolationMode = (InterpolationMode)7;
-			graphics.DrawImage((Image)(object)face07, new Rectangle(width * 73 / 100 - num3 / 2, 2, num3, num3));
+			graphics.DrawImage(face07, new Rectangle(width * 73 / 100 - num3 / 2, 2, num3, num3));
 		}
 		Studio.Fade(graphics, new Rectangle(0, num * 2 / 3, width, num / 3 + 1), Color.Transparent, Color.FromArgb(215, Ink.Black), 90f);
 		int num4 = num / 2;
@@ -8237,21 +7435,21 @@ public class EditorForm : Form
 		{
 			Studio.Display(graphics, "PROFILE", new Rectangle(x, num4 - 34, width * 42 / 100, 32), Ink.Light);
 		}
-		Ink.Type(graphics, dan07 ? "MIDDLEWEIGHT" : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, (TextFormatFlags)0);
-		Ink.Type(graphics, dan07 ? "Sydney, Australia" : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), (FontStyle)0, (TextFormatFlags)0);
+		Ink.Type(graphics, dan07 ? "MIDDLEWEIGHT" : ((fighter == null) ? "NO FIGHTER" : (fighter.Career ? "CAREER" : "CREATED FIGHTER")), "Segoe UI", 12f, Ink.Gold, new Rectangle(x, num4 + 13, width / 2, 20), (FontStyle)1, 0);
+		Ink.Type(graphics, dan07 ? "Sydney, Australia" : ((fighter != null && fighter.Record != null) ? "Roster career" : "Undisputed 3"), "Segoe UI", 13f, Ink.Light, new Rectangle(x, num4 + 33, width / 2, 21), 0, 0);
 		if (booking != null && num > 211)
 		{
 			Ink.Fill(graphics, Ink.Black, 0, num - 39, width, 39);
-			Ink.Type(graphics, "UP NEXT", "Segoe UI", 11f, Studio.Hot, new Rectangle(x, num - 38, 74, 36), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, booking.name, "Segoe UI", 15f, Ink.Light, new Rectangle(94, num - 38, width - 106, 36), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, "UP NEXT", "Segoe UI", 11f, Studio.Hot, new Rectangle(x, num - 38, 74, 36), (FontStyle)1, 0);
+			Ink.Type(graphics, booking.name, "Segoe UI", 15f, Ink.Light, new Rectangle(94, num - 38, width - 106, 36), (FontStyle)1, 0);
 		}
 		graphics.Restore(val);
 		Ink.Fill(graphics, Studio.Hot, 15, num + 17, 15, 2);
-		Ink.Type(graphics, (fighter != null && fighter.Record != null && storyText == Default07()) ? "FIGHTER BIO" : "BACKSTORY", "Segoe UI", 12f, Ink.Light, new Rectangle(38, num + 8, width - 50, 20), (FontStyle)1, (TextFormatFlags)0);
+		Ink.Type(graphics, (fighter != null && fighter.Record != null && storyText == Default07()) ? "FIGHTER BIO" : "BACKSTORY", "Segoe UI", 12f, Ink.Light, new Rectangle(38, num + 8, width - 50, 20), (FontStyle)1, 0);
 		Font val3 = new Font("Segoe UI", (width > 395) ? 10.5f : 9.5f);
 		try
 		{
-			TextRenderer.DrawText((IDeviceContext)(object)graphics, storyText, val3, new Rectangle(15, num + 33, width - 30, Math.Max(1, height - num - 38)), Ink.Light, (TextFormatFlags)268470288);
+			TextRenderer.DrawText(graphics, storyText, val3, new Rectangle(15, num + 33, width - 30, Math.Max(1, height - num - 38)), Ink.Light, (TextFormatFlags)268470288);
 		}
 		finally
 		{
@@ -8261,26 +7459,14 @@ public class EditorForm : Form
 
 	private void EditStory07()
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Expected O, but got Unknown
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Expected O, but got Unknown
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Expected O, but got Unknown
-		//IL_0356: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035c: Invalid comparison between Unknown and I4
-		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c9: Expected O, but got Unknown
-		//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030d: Expected O, but got Unknown
 		ShowCard10(show: false);
 		Form val = new Form();
-		((Control)val).Text = fighter.Name + "  /  Backstory";
+		val.Text = fighter.Name + "  /  Backstory";
 		val.Size = new Size(560, 350);
 		val.StartPosition = (FormStartPosition)4;
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
 		val.MinimizeBox = false;
 		val.MaximizeBox = false;
 		val.FormBorderStyle = (FormBorderStyle)3;
@@ -8288,75 +7474,75 @@ public class EditorForm : Form
 		try
 		{
 			TextBox val2 = new TextBox();
-			((TextBoxBase)val2).Multiline = true;
+			val2.Multiline = true;
 			val2.ScrollBars = (ScrollBars)2;
-			((Control)val2).BackColor = Ink.Card;
-			((Control)val2).ForeColor = Ink.Light;
-			((TextBoxBase)val2).MaxLength = 1200;
-			((Control)val2).Text = storyText;
-			((TextBoxBase)val2).BorderStyle = (BorderStyle)1;
+			val2.BackColor = Ink.Card;
+			val2.ForeColor = Ink.Light;
+			val2.MaxLength = 1200;
+			val2.Text = storyText;
+			val2.BorderStyle = (BorderStyle)1;
 			TextBox field = val2;
-			((Control)field).SetBounds(18, 48, 502, 190);
+			field.SetBounds(18, 48, 502, 190);
 			Label val3 = new Label();
-			((Control)val3).Text = "Personal story stored separately from the game save.";
-			((Control)val3).AutoSize = true;
-			((Control)val3).Location = new Point(18, 16);
-			((Control)val3).ForeColor = Ink.Dim;
+			val3.Text = "Personal story stored separately from the game save.";
+			val3.AutoSize = true;
+			val3.Location = new Point(18, 16);
+			val3.ForeColor = Ink.Dim;
 			Label hint = val3;
 			Button ok = Btn("Save story", delegate
 			{
 				dlg.DialogResult = (DialogResult)1;
 			});
-			((Control)ok).Dock = (DockStyle)0;
-			((Control)ok).BackColor = Ink.Red;
-			((Control)ok).SetBounds(380, 254, 140, 36);
+			ok.Dock = 0;
+			ok.BackColor = Ink.Red;
+			ok.SetBounds(380, 254, 140, 36);
 			Button reset = Btn("Use original", delegate
 			{
-				((Control)field).Text = Default07();
+				field.Text = Default07();
 			});
-			((Control)reset).Dock = (DockStyle)0;
-			((Control)reset).SetBounds(18, 254, 140, 36);
-			((Control)dlg).Controls.AddRange((Control[])(object)new Control[4]
+			reset.Dock = 0;
+			reset.SetBounds(18, 254, 140, 36);
+			dlg.Controls.AddRange(new Control[4]
 			{
-				(Control)hint,
-				(Control)field,
-				(Control)ok,
-				(Control)reset
+				hint,
+				field,
+				ok,
+				reset
 			});
 			if (fighter.Record != null)
 			{
 				string athlete = fighter.Name;
 				Button online = Btn("Look up bio", null);
-				((Control)online).Dock = (DockStyle)0;
-				((Control)online).SetBounds(168, 254, 128, 36);
+				online.Dock = 0;
+				online.SetBounds(168, 254, 128, 36);
 				LinkLabel val4 = new LinkLabel();
-				((Control)val4).Text = "Source";
+				val4.Text = "Source";
 				val4.LinkColor = Ink.Gold;
-				((Control)val4).AutoSize = true;
-				((Control)val4).Left = 447;
-				((Control)val4).Top = 16;
+				val4.AutoSize = true;
+				val4.Left = 447;
+				val4.Top = 16;
 				LinkLabel val5 = val4;
-				val5.LinkClicked += (LinkLabelLinkClickedEventHandler)delegate
+				val5.LinkClicked += delegate
 				{
 					Guard(delegate
 					{
 						Process.Start(Bio100.Source(athlete));
 					});
 				};
-				((Control)online).Click += async delegate
+				online.Click += async delegate
 				{
-					if ((int)MessageBox.Show((IWin32Window)(object)dlg, "Look up " + athlete + " on English Wikipedia? Only the name is sent. Check the result before saving.", "Biography lookup", (MessageBoxButtons)4) != 6)
+					if ((int)MessageBox.Show(dlg, "Look up " + athlete + " on English Wikipedia? Only the name is sent. Check the result before saving.", "Biography lookup", (MessageBoxButtons)4) != 6)
 					{
 						return;
 					}
 					Button obj = online;
 					Button obj2 = ok;
 					Button obj3 = reset;
-					bool flag2 = (((Control)field).Enabled = false);
-					bool flag4 = (((Control)obj3).Enabled = flag2);
-					bool enabled = (((Control)obj2).Enabled = flag4);
-					((Control)obj).Enabled = enabled;
-					((Control)online).Text = "Searching…";
+					bool flag2 = (field.Enabled = false);
+					bool flag4 = (obj3.Enabled = flag2);
+					bool enabled = (obj2.Enabled = flag4);
+					obj.Enabled = enabled;
+					online.Text = "Searching…";
 					try
 					{
 						int num = default(int);
@@ -8365,44 +7551,44 @@ public class EditorForm : Form
 						try
 						{
 							string bio = await Task.Run(() => Bio100.Read(athlete));
-							if (!((Control)dlg).IsDisposed)
+							if (!dlg.IsDisposed)
 							{
-								((Control)field).Text = bio;
-								((Control)hint).Text = "Check identity and attribution before saving.";
+								field.Text = bio;
+								hint.Text = "Check identity and attribution before saving.";
 							}
 						}
 						catch (Exception ex)
 						{
-							if (!((Control)dlg).IsDisposed)
+							if (!dlg.IsDisposed)
 							{
-								MessageBox.Show((IWin32Window)(object)dlg, ex.Message, "Biography unavailable");
+								MessageBox.Show(dlg, ex.Message, "Biography unavailable");
 							}
 						}
 					}
 					finally
 					{
-						if (!((Control)dlg).IsDisposed)
+						if (!dlg.IsDisposed)
 						{
 							Button obj4 = online;
 							Button obj5 = ok;
 							Button obj6 = reset;
-							bool flag7 = (((Control)field).Enabled = true);
-							bool flag9 = (((Control)obj6).Enabled = flag7);
-							bool enabled2 = (((Control)obj5).Enabled = flag9);
-							((Control)obj4).Enabled = enabled2;
-							((Control)online).Text = "Look up bio";
+							bool flag7 = (field.Enabled = true);
+							bool flag9 = (obj6.Enabled = flag7);
+							bool enabled2 = (obj5.Enabled = flag9);
+							obj4.Enabled = enabled2;
+							online.Text = "Look up bio";
 						}
 					}
 				};
-				((Control)dlg).Controls.AddRange((Control[])(object)new Control[2]
+				dlg.Controls.AddRange(new Control[2]
 				{
-					(Control)online,
-					(Control)val5
+					online,
+					val5
 				});
 			}
-			if ((int)dlg.ShowDialog((IWin32Window)(object)this) == 1)
+			if ((int)dlg.ShowDialog(this) == 1)
 			{
-				string text = ((Control)field).Text.Trim();
+				string text = field.Text.Trim();
 				if (text.Length == 0)
 				{
 					text = Default07();
@@ -8419,9 +7605,9 @@ public class EditorForm : Form
 					File.Move(text2, storyFile);
 				}
 				storyText = text;
-				((Control)debut100).Invalidate();
-				((Control)bio07).Invalidate();
-				((Control)status).Text = "Backstory saved for " + fighter.Name + ".";
+				debut100.Invalidate();
+				bio07.Invalidate();
+				status.Text = "Backstory saved for " + fighter.Name + ".";
 			}
 		}
 		finally
@@ -8435,35 +7621,24 @@ public class EditorForm : Form
 
 	private Control Pair10(Button a, Button b)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Expected O, but got Unknown
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Expected O, but got Unknown
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		TableLayoutPanel val = new TableLayoutPanel();
-		((Control)val).Dock = (DockStyle)5;
+		val.Dock = (DockStyle)5;
 		val.ColumnCount = 2;
 		val.RowCount = 1;
-		((Control)val).Margin = Padding.Empty;
+		val.Margin = Padding.Empty;
 		TableLayoutPanel val2 = val;
 		val2.ColumnStyles.Add(new ColumnStyle((SizeType)2, 50f));
 		val2.ColumnStyles.Add(new ColumnStyle((SizeType)2, 50f));
-		Padding margin = (((Control)b).Margin = new Padding(3, 8, 5, 5));
-		((Control)a).Margin = margin;
-		val2.Controls.Add((Control)(object)a, 0, 0);
-		val2.Controls.Add((Control)(object)b, 1, 0);
-		return (Control)(object)val2;
+		Padding margin = (b.Margin = new Padding(3, 8, 5, 5));
+		a.Margin = margin;
+		val2.Controls.Add(a, 0, 0);
+		val2.Controls.Add(b, 1, 0);
+		return val2;
 	}
 
 	private void Animate10()
 	{
-		if (card10 && ((Control)this).Visible && tabs.SelectedIndex == 9 && SystemInformation.IsMenuAnimationEnabled && !Environment.GetCommandLineArgs().Contains("--preview"))
+		if (card10 && this.Visible && tabs.SelectedIndex == 9 && SystemInformation.IsMenuAnimationEnabled && !Environment.GetCommandLineArgs().Contains("--preview"))
 		{
 			motion10.Stop();
 			motion10.Tick -= Frame10;
@@ -8476,16 +7651,16 @@ public class EditorForm : Form
 
 	private void Frame10(object sender, EventArgs e)
 	{
-		double num = Math.Min(1.0, (double)(Stopwatch.GetTimestamp() - start10) / ((double)Stopwatch.Frequency * 0.38));
+		double num = Math.Min(1.0, (Stopwatch.GetTimestamp() - start10) / (Stopwatch.Frequency * 0.38));
 		phase10 = (float)(1.0 - Math.Pow(1.0 - num, 3.0));
 		if (num >= 1.0 || tabs.SelectedIndex != 9)
 		{
 			motion10.Stop();
 			phase10 = 1f;
 		}
-		((Control)bio07).Invalidate();
-		((Control)breakdown07).Invalidate();
-		((Control)metrics07).Invalidate();
+		bio07.Invalidate();
+		breakdown07.Invalidate();
+		metrics07.Invalidate();
 	}
 
 	private string Cell10(int col)
@@ -8499,19 +7674,19 @@ public class EditorForm : Form
 
 	private void ShowCard10(bool show)
 	{
-		card10 = show && ((Control)view10).Enabled;
-		((Control)view10).Text = (card10 ? "Fighter profile" : "Fight card");
+		card10 = show && view10.Enabled;
+		view10.Text = (card10 ? "Fighter profile" : "Fight card");
 		if (guest10 != null)
 		{
-			((Image)guest10).Dispose();
+			guest10.Dispose();
 			guest10 = null;
 		}
 		if (!card10)
 		{
 			motion10.Stop();
 			phase10 = 1f;
-			((Control)metrics07).Invalidate();
-			((Control)breakdown07).Invalidate();
+			metrics07.Invalidate();
+			breakdown07.Invalidate();
 		}
 		if (card10)
 		{
@@ -8530,17 +7705,11 @@ public class EditorForm : Form
 			}
 			Animate10();
 		}
-		((Control)bio07).Invalidate();
+		bio07.Invalidate();
 	}
 
 	private void Poster10(Graphics g, int w, int h)
 	{
-		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f6: Expected O, but got Unknown
-		//IL_0565: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = row10 < 0;
 		int num = ((h < 320) ? 86 : 113);
 		int num2 = h - num;
@@ -8552,7 +7721,7 @@ public class EditorForm : Form
 		Rectangle r = new Rectangle(0, 0, w, num2);
 		Studio.Backdrop(g, r);
 		Studio.Fade(g, r, Color.FromArgb(185, 128, 1, 28), Color.FromArgb(180, 9, 22, 49), 0f);
-		int num4 = (int)((double)((1f - phase10) * (float)w) * 0.05);
+		int num4 = (int)((double)((1f - phase10) * w) * 0.05);
 		Ink.Slant(g, Color.FromArgb(135, Ink.Black), num3 + 24, 12, num2, 55);
 		for (int i = 0; i < 2; i++)
 		{
@@ -8560,12 +7729,12 @@ public class EditorForm : Form
 			int num5 = i * num3;
 			GraphicsState val2 = g.Save();
 			g.SetClip(new Rectangle(num5, 32, num3, num2 - 32));
-			int num6 = ((val == null || ((Image)val).Width == 128) ? Math.Min(num3 + 14, num2 - 32) : Math.Min(num3 * 3 / 2, num2 + 18));
-			int y = ((val != null && ((Image)val).Width == 128) ? (num2 - num6) : Math.Max(31, num2 - num6));
+			int num6 = ((val == null || val.Width == 128) ? Math.Min(num3 + 14, num2 - 32) : Math.Min(num3 * 3 / 2, num2 + 18));
+			int y = ((val != null && val.Width == 128) ? (num2 - num6) : Math.Max(31, num2 - num6));
 			if (val != null)
 			{
 				g.InterpolationMode = (InterpolationMode)7;
-				Ink.Photo(g, (Image)(object)val, num5 + (num3 - num6) / 2 + ((i == 0) ? (-num4) : num4), y, num6, 0.91f);
+				Ink.Photo(g, val, num5 + (num3 - num6) / 2 + ((i == 0) ? (-num4) : num4), y, num6, 0.91f);
 			}
 			else
 			{
@@ -8575,14 +7744,14 @@ public class EditorForm : Form
 		}
 		Studio.Fade(g, new Rectangle(0, num2 / 2, w, num2 - num2 / 2), Color.Transparent, Ink.Black, 90f);
 		Ink.Fill(g, Ink.Black, 0, 0, w, 33);
-		Ink.Fill(g, Studio.Hot, 0, 0, (int)((float)w * phase10), 3);
-		Ink.Type(g, flag ? "UP NEXT     /     CONFIRMED MATCHUP" : ("FIGHT NIGHT     /     BOUT " + (history07.Rows.Count - row10).ToString("00")), "Segoe UI", 11f, Ink.Light, new Rectangle(13, 4, w - 22, 28), (FontStyle)1, (TextFormatFlags)0);
+		Ink.Fill(g, Studio.Hot, 0, 0, (int)(w * phase10), 3);
+		Ink.Type(g, flag ? "UP NEXT     /     CONFIRMED MATCHUP" : ("FIGHT NIGHT     /     BOUT " + (history07.Rows.Count - row10).ToString("00")), "Segoe UI", 11f, Ink.Light, new Rectangle(13, 4, w - 22, 28), (FontStyle)1, 0);
 		Studio.Display(g, "VS", new Rectangle(num3 - 17, num2 - 43, 38, 29), Ink.Gold);
 		Ink.Fill(g, Ink.Black, 0, num2, w, num);
 		TextFormatFlags align = (TextFormatFlags)32769;
 		for (int j = 0; j < 2; j++)
 		{
-			Ink.Type(g, ((j == 0) ? fighter.Name : opponent10).ToUpperInvariant(), "Impact", (w < 400) ? 16 : 19, Color.White, new Rectangle(j * num3 + 3, num2, num3 - 6, 29), (FontStyle)0, align);
+			Ink.Type(g, ((j == 0) ? fighter.Name : opponent10).ToUpperInvariant(), "Impact", (w < 400) ? 16 : 19, Color.White, new Rectangle(j * num3 + 3, num2, num3 - 6, 29), 0, align);
 		}
 		Ink.Fill(g, Ink.Line, 15, num2 + 32, w - 30, 1);
 		string text = (flag ? "MATCH BOOKED" : (Cell10(0) + "    /    " + Cell10(2) + "    /    R" + Cell10(3) + "    " + Cell10(4)));
@@ -8590,10 +7759,10 @@ public class EditorForm : Form
 		int num7 = 0;
 		int num8 = 0;
 		int num9 = 0;
-		foreach (DataGridViewRow item in (IEnumerable)history07.Rows)
+		foreach (DataGridViewRow item in history07.Rows)
 		{
 			DataGridViewRow val3 = item;
-			if (((DataGridViewBand)val3).Index >= row10 && !(Convert.ToString(val3.Cells[1].Value) != opponent10))
+			if (val3.Index >= row10 && !(Convert.ToString(val3.Cells[1].Value) != opponent10))
 			{
 				string text2 = Convert.ToString(val3.Cells[0].Value);
 				if (text2 == "WIN")
@@ -8612,23 +7781,11 @@ public class EditorForm : Form
 		}
 		string text3 = (flag ? Pick100() : "");
 		string text4 = ((text3 != "") ? ("YOUR PREDICTION    /    " + text3) : ((history07.Rows.Count == 0) ? "CAREER DEBUT" : ((num7 + num8 + num9 > ((!flag) ? 1 : 0)) ? ("HEAD TO HEAD    /    " + num7 + "–" + num8 + "–" + num9) : "Select a fight in history to see its card")));
-		Ink.Type(g, text4, "Segoe UI", 12f, Ink.Dim, new Rectangle(4, h - 25, w - 8, 21), (FontStyle)0, align);
+		Ink.Type(g, text4, "Segoe UI", 12f, Ink.Dim, new Rectangle(4, h - 25, w - 8, 21), 0, align);
 	}
 
 	private void Press10()
 	{
-		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Expected O, but got Unknown
-		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b2: Expected O, but got Unknown
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Expected O, but got Unknown
-		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035d: Expected O, but got Unknown
-		//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f2: Expected O, but got Unknown
-		//IL_0443: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0449: Invalid comparison between Unknown and I4
 		if (season07 == null)
 		{
 			return;
@@ -8659,61 +7816,61 @@ public class EditorForm : Form
 			"Respect to " + text + ". We’ve got unfinished business."
 		}))));
 		Form val = new Form();
-		((Control)val).Text = "Press room   /   Simulated interview";
-		val.Icon = ((Form)this).Icon;
+		val.Text = "Press room   /   Simulated interview";
+		val.Icon = this.Icon;
 		val.StartPosition = (FormStartPosition)4;
 		val.FormBorderStyle = (FormBorderStyle)3;
 		val.ClientSize = new Size(614, 318);
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
 		val.MaximizeBox = false;
 		val.MinimizeBox = false;
 		Form dlg = val;
 		try
 		{
-			Control.ControlCollection controls = ((Control)dlg).Controls;
+			Control.ControlCollection controls = dlg.Controls;
 			Label val2 = new Label();
-			((Control)val2).Text = "PRESS ROOM     /     " + fighter.Name.ToUpperInvariant();
-			((Control)val2).Left = 20;
-			((Control)val2).Top = 16;
-			((Control)val2).Width = 580;
-			((Control)val2).ForeColor = Ink.Gold;
-			controls.Add((Control)(object)val2);
-			Control.ControlCollection controls2 = ((Control)dlg).Controls;
+			val2.Text = "PRESS ROOM     /     " + fighter.Name.ToUpperInvariant();
+			val2.Left = 20;
+			val2.Top = 16;
+			val2.Width = 580;
+			val2.ForeColor = Ink.Gold;
+			controls.Add(val2);
+			Control.ControlCollection controls2 = dlg.Controls;
 			Label val3 = new Label();
-			((Control)val3).Text = text3;
-			((Control)val3).Left = 20;
-			((Control)val3).Top = 44;
-			((Control)val3).Width = 576;
-			((Control)val3).Height = 53;
-			((Control)val3).Font = new Font("Segoe UI", 13f, (FontStyle)1);
-			controls2.Add((Control)(object)val3);
+			val3.Text = text3;
+			val3.Left = 20;
+			val3.Top = 44;
+			val3.Width = 576;
+			val3.Height = 53;
+			val3.Font = new Font("Segoe UI", 13f, (FontStyle)1);
+			controls2.Add(val3);
 			for (int i = 0; i < 3; i++)
 			{
 				string line = array[i];
 				Button val4 = Btn(line, delegate
 				{
-					((Control)dlg).Tag = line;
+					dlg.Tag = line;
 					dlg.DialogResult = (DialogResult)1;
 				});
-				((Control)val4).Dock = (DockStyle)0;
-				((Control)val4).SetBounds(18, 102 + i * 54, 578, 45);
-				((Control)dlg).Controls.Add((Control)(object)val4);
+				val4.Dock = 0;
+				val4.SetBounds(18, 102 + i * 54, 578, 45);
+				dlg.Controls.Add(val4);
 			}
-			Control.ControlCollection controls3 = ((Control)dlg).Controls;
+			Control.ControlCollection controls3 = dlg.Controls;
 			Label val5 = new Label();
-			((Control)val5).Text = "Choose a draft to edit in Social feed. Nothing is posted automatically.";
-			((Control)val5).Left = 20;
-			((Control)val5).Top = 274;
-			((Control)val5).Width = 580;
-			((Control)val5).Height = 40;
-			((Control)val5).ForeColor = Ink.Dim;
-			controls3.Add((Control)(object)val5);
-			if ((int)dlg.ShowDialog((IWin32Window)(object)this) == 1)
+			val5.Text = "Choose a draft to edit in Social feed. Nothing is posted automatically.";
+			val5.Left = 20;
+			val5.Top = 274;
+			val5.Width = 580;
+			val5.Height = 40;
+			val5.ForeColor = Ink.Dim;
+			controls3.Add(val5);
+			if ((int)dlg.ShowDialog(this) == 1)
 			{
 				tabs.SelectedIndex = 10;
-				Draft08((string)((Control)dlg).Tag);
+				Draft08((string)dlg.Tag);
 			}
 		}
 		finally
@@ -8727,99 +7884,20 @@ public class EditorForm : Form
 
 	private void BuildSocial()
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Expected O, but got Unknown
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Expected O, but got Unknown
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Expected O, but got Unknown
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Expected O, but got Unknown
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Expected O, but got Unknown
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Expected O, but got Unknown
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Expected O, but got Unknown
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Expected O, but got Unknown
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Expected O, but got Unknown
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Expected O, but got Unknown
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Expected O, but got Unknown
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Expected O, but got Unknown
-		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023d: Expected O, but got Unknown
-		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c1: Expected O, but got Unknown
-		//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d8: Expected O, but got Unknown
-		//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02df: Expected O, but got Unknown
-		//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0320: Expected O, but got Unknown
-		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Expected O, but got Unknown
-		//IL_0344: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034e: Expected O, but got Unknown
-		//IL_0374: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a8: Expected O, but got Unknown
-		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c2: Expected O, but got Unknown
-		//IL_03cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0462: Expected O, but got Unknown
-		//IL_0480: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048a: Expected O, but got Unknown
-		//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b9: Expected O, but got Unknown
-		//IL_0509: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0513: Expected O, but got Unknown
-		//IL_053b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0542: Expected O, but got Unknown
-		//IL_056b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0575: Expected O, but got Unknown
-		//IL_05c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0618: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0622: Expected O, but got Unknown
-		//IL_0622: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0629: Expected O, but got Unknown
-		//IL_0643: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0663: Unknown result type (might be due to invalid IL or missing references)
-		//IL_066d: Expected O, but got Unknown
-		//IL_0686: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0690: Expected O, but got Unknown
-		//IL_069e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a8: Expected O, but got Unknown
-		//IL_06aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b1: Expected O, but got Unknown
-		//IL_06da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e4: Expected O, but got Unknown
-		//IL_0441: Unknown result type (might be due to invalid IL or missing references)
-		//IL_044b: Expected O, but got Unknown
-		//IL_0789: Unknown result type (might be due to invalid IL or missing references)
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
 			if (opponentPhoto != null)
 			{
-				((Image)opponentPhoto).Dispose();
+				opponentPhoto.Dispose();
 			}
 		};
 		TabPage val = new TabPage("Social feed");
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).Padding = new Padding(19, 0, 19, 7);
+		val.BackColor = Ink.Page;
+		val.Padding = new Padding(19, 0, 19, 7);
 		TabPage val2 = val;
 		tabs.TabPages.Add(val2);
 		TableLayoutPanel val3 = new TableLayoutPanel();
-		((Control)val3).Dock = (DockStyle)5;
+		val3.Dock = (DockStyle)5;
 		val3.ColumnCount = 2;
 		val3.RowCount = 2;
 		TableLayoutPanel val4 = val3;
@@ -8827,67 +7905,63 @@ public class EditorForm : Form
 		val4.ColumnStyles.Add(new ColumnStyle((SizeType)2, 37f));
 		val4.RowStyles.Add(new RowStyle((SizeType)1, 48f));
 		val4.RowStyles.Add(new RowStyle((SizeType)2, 100f));
-		((Control)val2).Controls.Add((Control)(object)val4);
+		val2.Controls.Add(val4);
 		Panel val5 = new Panel();
-		((Control)val5).Dock = (DockStyle)5;
+		val5.Dock = (DockStyle)5;
 		Panel val6 = val5;
-		val4.Controls.Add((Control)(object)val6, 0, 0);
-		val4.SetColumnSpan((Control)(object)val6, 2);
-		Control.ControlCollection controls = ((Control)val6).Controls;
+		val4.Controls.Add(val6, 0, 0);
+		val4.SetColumnSpan(val6, 2);
+		Control.ControlCollection controls = val6.Controls;
 		Label val7 = new Label();
-		((Control)val7).Text = "SOCIAL FEED";
-		((Control)val7).ForeColor = Ink.Light;
-		((Control)val7).Font = new Font("Impact", 17f);
-		((Control)val7).Dock = (DockStyle)3;
-		((Control)val7).Width = 180;
+		val7.Text = "SOCIAL FEED";
+		val7.ForeColor = Ink.Light;
+		val7.Font = new Font("Impact", 17f);
+		val7.Dock = (DockStyle)3;
+		val7.Width = 180;
 		val7.TextAlign = (ContentAlignment)16;
-		controls.Add((Control)(object)val7);
-		Control.ControlCollection controls2 = ((Control)val6).Controls;
+		controls.Add(val7);
+		Control.ControlCollection controls2 = val6.Controls;
 		Label val8 = new Label();
-		((Control)val8).Text = "●   SIMULATED FEED";
-		((Control)val8).ForeColor = Mint07;
-		((Control)val8).Font = new Font("Segoe UI", 9f, (FontStyle)1);
-		((Control)val8).Dock = (DockStyle)4;
-		((Control)val8).Width = 285;
+		val8.Text = "●   SIMULATED FEED";
+		val8.ForeColor = Mint07;
+		val8.Font = new Font("Segoe UI", 9f, (FontStyle)1);
+		val8.Dock = (DockStyle)4;
+		val8.Width = 285;
 		val8.TextAlign = (ContentAlignment)64;
-		controls2.Add((Control)(object)val8);
+		controls2.Add(val8);
 		ConversationTools(val6);
 		signing = Btn("UFC signing", delegate
 		{
 			Guard(Signing);
 		});
-		((Control)signing).Dock = (DockStyle)0;
-		((Control)signing).SetBounds(375, 5, 150, 32);
-		((Control)signing).BackColor = Ink.Red;
-		((Control)val6).Controls.Add((Control)(object)signing);
-		((Control)signing).BringToFront();
+		signing.Dock = 0;
+		signing.SetBounds(375, 5, 150, 32);
+		signing.BackColor = Ink.Red;
+		val6.Controls.Add(signing);
+		signing.BringToFront();
 		FlowLayoutPanel val9 = new FlowLayoutPanel();
-		((Control)val9).Dock = (DockStyle)5;
+		val9.Dock = (DockStyle)5;
 		val9.FlowDirection = (FlowDirection)1;
 		val9.WrapContents = false;
-		((ScrollableControl)val9).AutoScroll = true;
-		((Control)val9).Margin = new Padding(3, 0, 6, 0);
-		((Control)val9).BackColor = Ink.Page;
+		val9.AutoScroll = true;
+		val9.Margin = new Padding(3, 0, 6, 0);
+		val9.BackColor = Ink.Page;
 		feed08 = val9;
-		val4.Controls.Add((Control)(object)feed08, 0, 1);
-		((Control)feed08).SizeChanged += delegate
+		val4.Controls.Add(feed08, 0, 1);
+		feed08.SizeChanged += delegate
 		{
 			ResizeCards08();
 		};
-		((ScrollableControl)feed08).Scroll += (ScrollEventHandler)delegate
+		feed08.Scroll += delegate
 		{
-			((Control)feed08).Invalidate();
+			feed08.Invalidate();
 		};
-		((Control)feed08).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		feed08.Paint += delegate (object sender, PaintEventArgs e)
 		{
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0022: Expected O, but got Unknown
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Expected O, but got Unknown
-			foreach (Control item in (ArrangedElementCollection)((Control)feed08).Controls)
+			foreach (Control item in (ArrangedElementCollection)feed08.Controls)
 			{
 				Control val22 = item;
-				if (val22.Tag is Buzz { replyingTo: not null } buzz && val22.Bottom >= 0 && val22.Top <= ((Control)feed08).Height)
+				if (val22.Tag is Buzz { replyingTo: not null } buzz && val22.Bottom >= 0 && val22.Top <= feed08.Height)
 				{
 					Pen val23 = new Pen(buzz.rival ? Ink.Gold : Mint07, 2f);
 					try
@@ -8907,30 +7981,28 @@ public class EditorForm : Form
 			}
 		};
 		TableLayoutPanel val10 = new TableLayoutPanel();
-		((Control)val10).Dock = (DockStyle)5;
-		((Control)val10).Margin = new Padding(6, 0, 3, 0);
+		val10.Dock = (DockStyle)5;
+		val10.Margin = new Padding(6, 0, 3, 0);
 		val10.ColumnCount = 1;
 		val10.RowCount = 3;
 		TableLayoutPanel val11 = val10;
 		val11.RowStyles.Add(new RowStyle((SizeType)1, 109f));
 		val11.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		val11.RowStyles.Add(new RowStyle((SizeType)1, 91f));
-		val4.Controls.Add((Control)(object)val11, 1, 1);
+		val4.Controls.Add(val11, 1, 1);
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Dock = (DockStyle)5;
-		((Control)smoothPanel).Margin = new Padding(0, 0, 0, 9);
-		((Control)smoothPanel).BackColor = Ink.Card;
+		smoothPanel.Dock = (DockStyle)5;
+		smoothPanel.Margin = new Padding(0, 0, 0, 9);
+		smoothPanel.BackColor = Ink.Card;
 		profileCard08 = smoothPanel;
-		((Control)profileCard08).Paint += (PaintEventHandler)delegate(object o, PaintEventArgs e)
+		profileCard08.Paint += delegate (object o, PaintEventArgs e)
 		{
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003e: Expected O, but got Unknown
-			int width = ((Control)profileCard08).Width;
+			int width = profileCard08.Width;
 			Graphics graphics = e.Graphics;
 			LinearGradientBrush val21 = new LinearGradientBrush(new Rectangle(0, 0, Math.Max(1, width), 100), Color.FromArgb(55, 30, 41), Ink.Card, 0f);
 			try
 			{
-				graphics.FillRectangle((Brush)(object)val21, 0, 0, width, 100);
+				graphics.FillRectangle(val21, 0, 0, width, 100);
 			}
 			finally
 			{
@@ -8939,71 +8011,69 @@ public class EditorForm : Form
 			Studio.Backdrop(graphics, new Rectangle(0, 0, width, 100));
 			Studio.Fade(graphics, new Rectangle(0, 0, width, 100), Ink.Black, Color.FromArgb(140, Ink.Black), 0f);
 			Ink.Fill(graphics, Ink.Red, 0, 0, 4, 100);
-			Ink.Type(graphics, "FOLLOWERS", "Segoe UI", 11f, Ink.Dim, new Rectangle(16, 7, width - 25, 19), (FontStyle)1, (TextFormatFlags)0);
-			Ink.Type(graphics, followers08.ToString("N0"), "Arial Narrow", 34f, Color.White, new Rectangle(15, 25, width - 28, 43), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, "FOLLOWERS", "Segoe UI", 11f, Ink.Dim, new Rectangle(16, 7, width - 25, 19), (FontStyle)1, 0);
+			Ink.Type(graphics, followers08.ToString("N0"), "Arial Narrow", 34f, Color.White, new Rectangle(15, 25, width - 28, 43), (FontStyle)1, 0);
 			if (booking != null)
 			{
-				Ink.Type(graphics, "NEXT OPPONENT", "Segoe UI", 10f, Ink.Gold, new Rectangle(width / 2, 7, width / 2 - 10, 20), (FontStyle)1, (TextFormatFlags)0);
-				Ink.Type(graphics, booking.name, "Segoe UI", 14f, Color.White, new Rectangle(width / 2, 28, width / 2 - 7, 29), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, "NEXT OPPONENT", "Segoe UI", 10f, Ink.Gold, new Rectangle(width / 2, 7, width / 2 - 10, 20), (FontStyle)1, 0);
+				Ink.Type(graphics, booking.name, "Segoe UI", 14f, Color.White, new Rectangle(width / 2, 28, width / 2 - 7, 29), (FontStyle)1, 0);
 			}
-			Ink.Type(graphics, ((social != null) ? social.posts.Count : 0) + " posts     /     " + ((social != null) ? social.hearts.Count : 0) + " liked", "Segoe UI", 12f, Ink.Dim, new Rectangle(16, 68, width - 25, 23), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, ((social != null) ? social.posts.Count : 0) + " posts     /     " + ((social != null) ? social.hearts.Count : 0) + " liked", "Segoe UI", 12f, Ink.Dim, new Rectangle(16, 68, width - 25, 23), 0, 0);
 		};
-		val11.Controls.Add((Control)(object)profileCard08, 0, 0);
+		val11.Controls.Add(profileCard08, 0, 0);
 		TableLayoutPanel val12 = new TableLayoutPanel();
-		((Control)val12).Dock = (DockStyle)5;
-		((Control)val12).Margin = Padding.Empty;
-		((Control)val12).BackColor = Ink.Card;
-		((Control)val12).Padding = new Padding(10, 5, 10, 7);
+		val12.Dock = (DockStyle)5;
+		val12.Margin = Padding.Empty;
+		val12.BackColor = Ink.Card;
+		val12.Padding = new Padding(10, 5, 10, 7);
 		val12.ColumnCount = 1;
 		val12.RowCount = 4;
 		TableLayoutPanel val13 = val12;
 		int[] array = new int[4] { 31, 0, 24, 40 };
 		foreach (int num in array)
 		{
-			val13.RowStyles.Add(new RowStyle((SizeType)((num != 0) ? 1 : 2), (float)((num == 0) ? 100 : num)));
+			val13.RowStyles.Add(new RowStyle((SizeType)((num != 0) ? 1 : 2), (num == 0) ? 100 : num));
 		}
 		Label val14 = new Label();
-		((Control)val14).Dock = (DockStyle)5;
+		val14.Dock = (DockStyle)5;
 		val14.TextAlign = (ContentAlignment)16;
-		((Control)val14).Font = new Font("Segoe UI", 10f, (FontStyle)1);
-		((Control)val14).ForeColor = Ink.Light;
+		val14.Font = new Font("Segoe UI", 10f, (FontStyle)1);
+		val14.ForeColor = Ink.Light;
 		handle08 = val14;
-		val13.Controls.Add((Control)(object)handle08, 0, 0);
+		val13.Controls.Add(handle08, 0, 0);
 		TextBox val15 = new TextBox();
-		((TextBoxBase)val15).Multiline = true;
-		((TextBoxBase)val15).MaxLength = 280;
-		((Control)val15).Dock = (DockStyle)5;
-		((Control)val15).BackColor = Ink.Black;
-		((Control)val15).ForeColor = Ink.Light;
-		((TextBoxBase)val15).BorderStyle = (BorderStyle)1;
+		val15.Multiline = true;
+		val15.MaxLength = 280;
+		val15.Dock = (DockStyle)5;
+		val15.BackColor = Ink.Black;
+		val15.ForeColor = Ink.Light;
+		val15.BorderStyle = (BorderStyle)1;
 		val15.ScrollBars = (ScrollBars)2;
-		((Control)val15).Font = new Font("Segoe UI", 10f);
-		((Control)val15).AccessibleName = "Write a simulated post";
+		val15.Font = new Font("Segoe UI", 10f);
+		val15.AccessibleName = "Write a simulated post";
 		composer = val15;
-		val13.Controls.Add((Control)(object)composer, 0, 1);
+		val13.Controls.Add(composer, 0, 1);
 		Label val16 = new Label();
-		((Control)val16).Dock = (DockStyle)5;
-		((Control)val16).ForeColor = Ink.Dim;
+		val16.Dock = (DockStyle)5;
+		val16.ForeColor = Ink.Dim;
 		val16.TextAlign = (ContentAlignment)64;
-		((Control)val16).Font = new Font("Segoe UI", 8.5f);
+		val16.Font = new Font("Segoe UI", 8.5f);
 		counter = val16;
-		val13.Controls.Add((Control)(object)counter, 0, 2);
+		val13.Controls.Add(counter, 0, 2);
 		post08 = Btn("Post to feed", delegate
 		{
 			Guard(Post08);
 		});
-		((Control)post08).BackColor = Ink.Red;
-		((Control)post08).Margin = new Padding(3, 2, 3, 2);
-		val13.Controls.Add((Control)(object)post08, 0, 3);
-		val11.Controls.Add((Control)(object)val13, 0, 1);
-		((Control)composer).TextChanged += delegate
+		post08.BackColor = Ink.Red;
+		post08.Margin = new Padding(3, 2, 3, 2);
+		val13.Controls.Add(post08, 0, 3);
+		val11.Controls.Add(val13, 0, 1);
+		composer.TextChanged += delegate
 		{
 			Count08();
 		};
-		((Control)composer).KeyDown += (KeyEventHandler)delegate(object o, KeyEventArgs e)
+		composer.KeyDown += delegate (object o, KeyEventArgs e)
 		{
-			//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0010: Invalid comparison between Unknown and I4
 			if (e.Control && (int)e.KeyCode == 13)
 			{
 				e.SuppressKeyPress = true;
@@ -9011,10 +8081,10 @@ public class EditorForm : Form
 			}
 		};
 		TableLayoutPanel val17 = new TableLayoutPanel();
-		((Control)val17).Dock = (DockStyle)5;
+		val17.Dock = (DockStyle)5;
 		val17.ColumnCount = 3;
 		val17.RowCount = 2;
-		((Control)val17).Margin = Padding.Empty;
+		val17.Margin = Padding.Empty;
 		TableLayoutPanel val18 = val17;
 		for (int k = 0; k < 3; k++)
 		{
@@ -9023,13 +8093,13 @@ public class EditorForm : Form
 		val18.RowStyles.Add(new RowStyle((SizeType)1, 40f));
 		val18.RowStyles.Add(new RowStyle((SizeType)2, 100f));
 		Label val19 = new Label();
-		((Control)val19).Dock = (DockStyle)5;
-		((Control)val19).ForeColor = Ink.Gold;
+		val19.Dock = (DockStyle)5;
+		val19.ForeColor = Ink.Gold;
 		val19.TextAlign = (ContentAlignment)16;
-		((Control)val19).Font = new Font("Segoe UI", 9f);
+		val19.Font = new Font("Segoe UI", 9f);
 		info08 = val19;
-		val18.Controls.Add((Control)(object)info08, 0, 0);
-		val18.SetColumnSpan((Control)(object)info08, 3);
+		val18.Controls.Add(info08, 0, 0);
+		val18.SetColumnSpan(info08, 3);
 		for (int l = 0; l < 3; l++)
 		{
 			int i = l;
@@ -9040,10 +8110,10 @@ public class EditorForm : Form
 					Draft08((new string[3] { "Thank you to everyone who backed me. I heard you all night!", "Back in the gym. What do you want to see from camp?", "Who’s next? Give me the toughest name in the division." })[i]);
 				}
 			});
-			((Control)val20).Margin = new Padding((i != 0) ? 3 : 0, 2, (i != 2) ? 3 : 0, 6);
-			val18.Controls.Add((Control)(object)val20, l, 1);
+			val20.Margin = new Padding((i != 0) ? 3 : 0, 2, (i != 2) ? 3 : 0, 6);
+			val18.Controls.Add(val20, l, 1);
 		}
-		val11.Controls.Add((Control)(object)val18, 0, 2);
+		val11.Controls.Add(val18, 0, 2);
 		tabs.SelectedIndexChanged += delegate
 		{
 			if (tabs.SelectedIndex == 10)
@@ -9062,7 +8132,7 @@ public class EditorForm : Form
 			Buzz buzz = new Buzz();
 			buzz.mine = true;
 			buzz.opponent = booking.name;
-			buzz.body = ((Control)composer).Text;
+			buzz.body = composer.Text;
 			obj = Prediction.Read(buzz);
 		}
 		else
@@ -9070,20 +8140,18 @@ public class EditorForm : Form
 			obj = null;
 		}
 		Prediction prediction = (Prediction)obj;
-		((Control)counter).Text = ((prediction == null) ? "Ctrl + Enter" : ("Prediction   /   " + prediction.Label)) + "      " + ((TextBoxBase)composer).TextLength + " / 280";
-		((Control)counter).ForeColor = ((prediction != null || ((TextBoxBase)composer).TextLength >= 270) ? Ink.Gold : Ink.Dim);
+		counter.Text = ((prediction == null) ? "Ctrl + Enter" : ("Prediction   /   " + prediction.Label)) + "      " + composer.TextLength + " / 280";
+		counter.ForeColor = ((prediction != null || composer.TextLength >= 270) ? Ink.Gold : Ink.Dim);
 	}
 
 	private void Draft08(string t, Buzz source = null)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Invalid comparison between Unknown and I4
-		if (((Control)composer).Text.Trim().Length <= 0 || (int)MessageBox.Show((IWin32Window)(object)this, "Replace the current draft?", "Social feed", (MessageBoxButtons)4) == 6)
+		if (composer.Text.Trim().Length <= 0 || (int)MessageBox.Show(this, "Replace the current draft?", "Social feed", (MessageBoxButtons)4) == 6)
 		{
 			answering = source;
-			((Control)composer).Text = t;
-			((Control)composer).Focus();
-			((TextBoxBase)composer).SelectionStart = ((TextBoxBase)composer).TextLength;
+			composer.Text = t;
+			composer.Focus();
+			composer.SelectionStart = composer.TextLength;
 		}
 	}
 
@@ -9093,11 +8161,11 @@ public class EditorForm : Form
 		{
 			return;
 		}
-		string body = ((Control)composer).Text.Trim();
+		string body = composer.Text.Trim();
 		if (body == "")
 		{
-			((Control)info08).Text = "Write a post or pick a prompt below.";
-			((Control)composer).Focus();
+			info08.Text = "Write a post or pick a prompt below.";
+			composer.Focus();
 			return;
 		}
 		Buzz post = Buzz.NewPost(body, anchor08, followers08, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
@@ -9113,11 +8181,11 @@ public class EditorForm : Form
 			throw;
 		}
 		answering = null;
-		((TextBoxBase)composer).Clear();
+		composer.Clear();
 		RefreshSocial();
 		int num = timeline.FirstOrDefault((Buzz x) => x.id == post.id)?.count ?? 0;
-		((Control)info08).Text = ((post.gain >= 0) ? "+" : "") + post.gain + " followers    /    " + num + ((num == 1) ? " reply" : " replies");
-		((Control)status).Text = "Posted to the simulated feed.";
+		info08.Text = ((post.gain >= 0) ? "+" : "") + post.gain + " followers    /    " + num + ((num == 1) ? " reply" : " replies");
+		status.Text = "Posted to the simulated feed.";
 		Enhance(post.id);
 	}
 
@@ -9148,15 +8216,13 @@ public class EditorForm : Form
 
 	private void Signing()
 	{
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Invalid comparison between Unknown and I4
 		if (storyFile == null || season07 == null || social == null)
 		{
 			return;
 		}
 		string text = SigningFile();
 		bool flag = File.Exists(text);
-		if ((int)MessageBox.Show((IWin32Window)(object)this, (flag ? "Remove the simulated signing and its follow-up posts for " : "Record a UFC signing now for ") + fighter.Name + "? This only affects the fictional feed.", "UFC signing", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+		if ((int)MessageBox.Show(this, (flag ? "Remove the simulated signing and its follow-up posts for " : "Record a UFC signing now for ") + fighter.Name + "? This only affects the fictional feed.", "UFC signing", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 		{
 			return;
 		}
@@ -9173,7 +8239,7 @@ public class EditorForm : Form
 			streamWriter.WriteLine(social.posts.Count);
 		}
 		RefreshSocial();
-		((Control)status).Text = (flag ? "Signing removed from the simulated feed." : "Dana White announced your signing in the simulated feed.");
+		status.Text = (flag ? "Signing removed from the simulated feed." : "Dana White announced your signing in the simulated feed.");
 	}
 
 	internal static Buzz DanaPost(string player, BoutFact f, int since)
@@ -9213,8 +8279,6 @@ public class EditorForm : Form
 
 	private void RefreshSocial()
 	{
-		//IL_12e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_12ea: Expected O, but got Unknown
 		if (feed08 == null)
 		{
 			return;
@@ -9225,7 +8289,7 @@ public class EditorForm : Form
 			photoId = num;
 			if (opponentPhoto != null)
 			{
-				((Image)opponentPhoto).Dispose();
+				opponentPhoto.Dispose();
 			}
 			opponentPhoto = ((photoId < 0) ? null : Art.Read(root, photoId));
 		}
@@ -9235,21 +8299,21 @@ public class EditorForm : Form
 			answering = null;
 			if (current08 != "")
 			{
-				drafts[current08] = ((Control)composer).Text;
+				drafts[current08] = composer.Text;
 			}
 			current08 = text;
-			((Control)composer).Text = (drafts.ContainsKey(text) ? drafts[text] : "");
+			composer.Text = (drafts.ContainsKey(text) ? drafts[text] : "");
 		}
-		((Control)signing).Enabled = false;
-		((Control)signing).Text = "UFC signing";
+		signing.Enabled = false;
+		signing.Text = "UFC signing";
 		room = null;
 		timeline.Clear();
 		social = null;
 		followers08 = 0;
 		anchor08 = "start";
 		player08 = ((fighter == null) ? "" : ("@" + Regex.Replace(fighter.Name, "[^\\p{L}\\p{N}]", "")));
-		((Control)handle08).Text = ((player08 == "") ? "Select a fighter" : ("Post as " + player08));
-		((Control)info08).Text = "Quick drafts   /   Edit before posting";
+		handle08.Text = ((player08 == "") ? "Select a fighter" : ("Post as " + player08));
+		info08.Text = "Quick drafts   /   Edit before posting";
 		try
 		{
 			if (text != "")
@@ -9324,12 +8388,12 @@ public class EditorForm : Form
 				{
 					anchor08 = list[0].id;
 				}
-				((Control)signing).Enabled = season07 != null;
+				signing.Enabled = season07 != null;
 				int num13 = -1;
 				int result = 0;
-				if (((Control)signing).Enabled && File.Exists(SigningFile()))
+				if (signing.Enabled && File.Exists(SigningFile()))
 				{
-					((Control)signing).Text = "Undo signing";
+					signing.Text = "Undo signing";
 					string[] marker = File.ReadAllLines(SigningFile());
 					if (marker.Length == 2 && int.TryParse(marker[1], out result))
 					{
@@ -9358,7 +8422,7 @@ public class EditorForm : Form
 				};
 				if (booking != null)
 				{
-					Buzz buzz = booking.Message(player08, ((IEnumerable)history07.Rows).Cast<DataGridViewRow>().Any((DataGridViewRow r) => Convert.ToString(r.Cells[1].Value) == booking.name), season07.wins);
+					Buzz buzz = booking.Message(player08, history07.Rows.Cast<DataGridViewRow>().Any((DataGridViewRow r) => Convert.ToString(r.Cells[1].Value) == booking.name), season07.wins);
 					for (int j = 0; j < list.Count; j++)
 					{
 						if (Convert.ToString(history07.Rows[j].Cells[1].Value) != booking.name)
@@ -9525,29 +8589,29 @@ public class EditorForm : Form
 		{
 			social = null;
 			timeline.Clear();
-			((Control)info08).Text = "Feed unavailable. Check saved posts.";
+			info08.Text = "Feed unavailable. Check saved posts.";
 		}
 		Button obj = post08;
-		bool enabled = (((Control)composer).Enabled = social != null);
-		((Control)obj).Enabled = enabled;
+		bool enabled = (composer.Enabled = social != null);
+		obj.Enabled = enabled;
 		Count08();
-		((Control)profileCard08).Invalidate();
-		((Control)feed08).SuspendLayout();
+		profileCard08.Invalidate();
+		feed08.SuspendLayout();
 		try
 		{
-			while (((ArrangedElementCollection)((Control)feed08).Controls).Count > 0)
+			while (feed08.Controls.Count > 0)
 			{
-				((Component)(object)((Control)feed08).Controls[0]).Dispose();
+				(feed08.Controls[0]).Dispose();
 			}
-			((ScrollableControl)feed08).AutoScrollPosition = Point.Empty;
+			feed08.AutoScrollPosition = Point.Empty;
 			if (social == null)
 			{
-				Control.ControlCollection controls = ((Control)feed08).Controls;
+				Control.ControlCollection controls = feed08.Controls;
 				Label val = new Label();
-				((Control)val).AutoSize = true;
-				((Control)val).Text = ((text == "") ? "Select a created fighter to open their feed." : "Could not read this fighter’s feed.");
-				((Control)val).ForeColor = Ink.Dim;
-				controls.Add((Control)(object)val);
+				val.AutoSize = true;
+				val.Text = ((text == "") ? "Select a created fighter to open their feed." : "Could not read this fighter’s feed.");
+				val.ForeColor = Ink.Dim;
+				controls.Add(val);
 			}
 			else
 			{
@@ -9560,17 +8624,15 @@ public class EditorForm : Form
 		}
 		finally
 		{
-			((Control)feed08).ResumeLayout(true);
+			feed08.ResumeLayout(true);
 			NotifyOverlay();
 		}
 	}
 
 	private void ResizeCards08()
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Expected O, but got Unknown
-		int num = Math.Max(300, ((Control)feed08).Width - SystemInformation.VerticalScrollBarWidth - 3);
-		foreach (Control item in (ArrangedElementCollection)((Control)feed08).Controls)
+		int num = Math.Max(300, feed08.Width - SystemInformation.VerticalScrollBarWidth - 3);
+		foreach (Control item in (ArrangedElementCollection)feed08.Controls)
 		{
 			Control val = item;
 			if (val.Tag is Buzz buzz)
@@ -9585,32 +8647,19 @@ public class EditorForm : Form
 
 	private void AddCard08(Buzz item)
 	{
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Expected O, but got Unknown
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Expected O, but got Unknown
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Expected O, but got Unknown
 		bool reply = item.replyingTo != null;
 		SmoothPanel smoothPanel = new SmoothPanel();
-		((Control)smoothPanel).Tag = item;
-		((Control)smoothPanel).Margin = new Padding(reply ? 42 : 0, 0, 0, (item.mine && item.count > 0) ? 2 : 9);
-		((Control)smoothPanel).BackColor = (item.mine ? Color.FromArgb(48, 33, 41) : (reply ? Color.FromArgb(31, 35, 45) : Ink.Card));
-		((Control)smoothPanel).Font = ((Control)this).Font;
-		((Control)smoothPanel).AccessibleName = (item.mine ? player08 : item.user) + " " + item.ReplyCaption(player08) + " " + item.body;
+		smoothPanel.Tag = item;
+		smoothPanel.Margin = new Padding(reply ? 42 : 0, 0, 0, (item.mine && item.count > 0) ? 2 : 9);
+		smoothPanel.BackColor = (item.mine ? Color.FromArgb(48, 33, 41) : (reply ? Color.FromArgb(31, 35, 45) : Ink.Card));
+		smoothPanel.Font = this.Font;
+		smoothPanel.AccessibleName = (item.mine ? player08 : item.user) + " " + item.ReplyCaption(player08) + " " + item.body;
 		SmoothPanel card = smoothPanel;
-		((Control)card).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		card.Paint += delegate (object sender, PaintEventArgs e)
 		{
-			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0168: Expected O, but got Unknown
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ad: Expected O, but got Unknown
-			//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c4: Expected O, but got Unknown
 			Graphics graphics = e.Graphics;
-			int width = ((Control)card).Width;
-			int height = ((Control)card).Height;
+			int width = card.Width;
+			int height = card.Height;
 			graphics.SmoothingMode = (SmoothingMode)4;
 			string text = (item.mine ? player08 : item.user);
 			if (item.rival || text == "@DanaWhite")
@@ -9627,12 +8676,12 @@ public class EditorForm : Form
 			}
 			if (item.HasContext)
 			{
-				Ink.Type(graphics, item.Context(player08), "Segoe UI", 12f, (item.rival || item.call != "") ? Ink.Gold : Mint07, new Rectangle(65, 31, width - 80, 20), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, item.Context(player08), "Segoe UI", 12f, (item.rival || item.call != "") ? Ink.Gold : Mint07, new Rectangle(65, 31, width - 80, 20), (FontStyle)1, 0);
 			}
 			SolidBrush val = new SolidBrush(item.mine ? Ink.Red : accents[Buzz.Seed(text) % accents.Length]);
 			try
 			{
-				graphics.FillEllipse((Brush)(object)val, 13, 13, 39, 39);
+				graphics.FillEllipse(val, 13, 13, 39, 39);
 			}
 			finally
 			{
@@ -9647,7 +8696,7 @@ public class EditorForm : Form
 					GraphicsState val3 = graphics.Save();
 					graphics.SetClip(val2);
 					graphics.InterpolationMode = (InterpolationMode)7;
-					graphics.DrawImage((Image)(object)face07, (((Image)face07).Width == 128) ? new Rectangle(13, 13, 39, 39) : new Rectangle(-12, 13, 96, 96));
+					graphics.DrawImage(face07, (face07.Width == 128) ? new Rectangle(13, 13, 39, 39) : new Rectangle(-12, 13, 96, 96));
 					graphics.Restore(val3);
 				}
 				finally
@@ -9657,7 +8706,7 @@ public class EditorForm : Form
 			}
 			else if (text == "@DanaWhite")
 			{
-				Ink.Type(graphics, "DW", "Impact", 17f, Color.White, new Rectangle(13, 13, 39, 39), (FontStyle)0, (TextFormatFlags)1);
+				Ink.Type(graphics, "DW", "Impact", 17f, Color.White, new Rectangle(13, 13, 39, 39), 0, (TextFormatFlags)1);
 			}
 			else if (item.rival && opponentPhoto != null && booking != null && item.user == booking.handle)
 			{
@@ -9668,7 +8717,7 @@ public class EditorForm : Form
 					GraphicsState val5 = graphics.Save();
 					graphics.SetClip(val4);
 					graphics.InterpolationMode = (InterpolationMode)7;
-					graphics.DrawImage((Image)(object)opponentPhoto, new Rectangle(-20, 7, 105, 105));
+					graphics.DrawImage(opponentPhoto, new Rectangle(-20, 7, 105, 105));
 					graphics.Restore(val5);
 				}
 				finally
@@ -9678,7 +8727,7 @@ public class EditorForm : Form
 			}
 			else if (item.rival)
 			{
-				Ink.Type(graphics, "VS", "Impact", 18f, Ink.Light, new Rectangle(13, 13, 39, 39), (FontStyle)0, (TextFormatFlags)1);
+				Ink.Type(graphics, "VS", "Impact", 18f, Ink.Light, new Rectangle(13, 13, 39, 39), 0, (TextFormatFlags)1);
 			}
 			else if (Array.IndexOf(Buzz.Fans, text) >= 0 && Studio.Fans != null)
 			{
@@ -9692,16 +8741,16 @@ public class EditorForm : Form
 			{
 				Ink.Type(graphics, (text.Length > 1) ? text.Substring(1, 1).ToUpperInvariant() : "F", "Segoe UI", 19f, Color.White, new Rectangle(13, 13, 39, 39), (FontStyle)1, (TextFormatFlags)1);
 			}
-			Ink.Type(graphics, text, "Segoe UI", 14f, item.mine ? Ink.Gold : Ink.Light, new Rectangle(64, 9, width - 199, 23), (FontStyle)1, (TextFormatFlags)0);
-			int num = 76 + TextRenderer.MeasureText(text, ((Control)card).Font).Width;
+			Ink.Type(graphics, text, "Segoe UI", 14f, item.mine ? Ink.Gold : Ink.Light, new Rectangle(64, 9, width - 199, 23), (FontStyle)1, 0);
+			int num = 76 + TextRenderer.MeasureText(text, card.Font).Width;
 			if (!item.mine && width - num > 220)
 			{
-				Ink.Type(graphics, FanRoom.Role(text), "Segoe UI", 11f, Ink.Dim, new Rectangle(num, 10, width - num - 138, 22), (FontStyle)0, (TextFormatFlags)0);
+				Ink.Type(graphics, FanRoom.Role(text), "Segoe UI", 11f, Ink.Dim, new Rectangle(num, 10, width - num - 138, 22), 0, 0);
 			}
 			Ink.Type(graphics, (reply && item.rival) ? "OPPONENT REPLY" : item.tag, "Segoe UI", 11f, item.rival ? Ink.Gold : (reply ? Mint07 : Ink.Dim), new Rectangle(width - 134, 10, 119, 22), (FontStyle)1, (TextFormatFlags)2);
-			TextRenderer.DrawText((IDeviceContext)(object)graphics, item.body, ((Control)card).Font, new Rectangle(65, item.HasContext ? 57 : 36, width - 84, height - (item.HasContext ? 90 : 69)), Ink.Light, (TextFormatFlags)268445712);
+			TextRenderer.DrawText(graphics, item.body, card.Font, new Rectangle(65, item.HasContext ? 57 : 36, width - 84, height - (item.HasContext ? 90 : 69)), Ink.Light, (TextFormatFlags)268445712);
 			bool flag2 = social != null && social.hearts.Contains(item.id);
-			Ink.Type(graphics, (flag2 ? "♥  " : "♡  ") + (item.likes + (flag2 ? 1 : 0)), "Segoe UI Symbol", 14f, flag2 ? Color.Salmon : Ink.Dim, new Rectangle(65, height - 30, 90, 23), (FontStyle)0, (TextFormatFlags)0);
+			Ink.Type(graphics, (flag2 ? "♥  " : "♡  ") + (item.likes + (flag2 ? 1 : 0)), "Segoe UI Symbol", 14f, flag2 ? Color.Salmon : Ink.Dim, new Rectangle(65, height - 30, 90, 23), 0, 0);
 			if (!item.mine && (item.quote == null || item.gain == 0))
 			{
 				Ink.Type(graphics, "Conversation  ›", "Segoe UI", 12f, Ink.Dim, new Rectangle(width - 133, height - 30, 116, 23), (FontStyle)1, (TextFormatFlags)2);
@@ -9710,23 +8759,21 @@ public class EditorForm : Form
 			{
 				Ink.Type(graphics, ((item.gain > 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint07, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
 			}
-			Ink.Type(graphics, (!item.mine) ? "↩   Reply" : ((item.count == 1) ? "1 reply" : (item.count + " replies")), "Segoe UI", 13f, Ink.Dim, new Rectangle(158, height - 30, 110, 23), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, (!item.mine) ? "↩   Reply" : ((item.count == 1) ? "1 reply" : (item.count + " replies")), "Segoe UI", 13f, Ink.Dim, new Rectangle(158, height - 30, 110, 23), (FontStyle)1, 0);
 			if (item.mine)
 			{
 				Ink.Type(graphics, ((item.gain >= 0) ? "+" : "") + item.gain + " followers", "Segoe UI", 12f, (item.gain < 0) ? Color.Salmon : Mint07, new Rectangle(width - 143, height - 30, 128, 23), (FontStyle)1, (TextFormatFlags)2);
 			}
 		};
-		((Control)card).MouseMove += (MouseEventHandler)delegate(object sender, MouseEventArgs e)
+		card.MouseMove += delegate (object sender, MouseEventArgs e)
 		{
-			((Control)card).Cursor = ((e.Y >= ((Control)card).Height - 34 && e.X >= 62 && (e.X < (item.mine ? 152 : 245) || (!item.mine && e.X >= ((Control)card).Width - 134))) ? Cursors.Hand : Cursors.Default);
+			card.Cursor = ((e.Y >= card.Height - 34 && e.X >= 62 && (e.X < (item.mine ? 152 : 245) || (!item.mine && e.X >= card.Width - 134))) ? Cursors.Hand : Cursors.Default);
 		};
-		((Control)card).MouseClick += (MouseEventHandler)delegate(object sender, MouseEventArgs e)
+		card.MouseClick += delegate (object sender, MouseEventArgs e)
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000b: Invalid comparison between Unknown and I4
-			if ((int)e.Button == 1048576 && e.Y >= ((Control)card).Height - 34 && social != null)
+			if ((int)e.Button == 1048576 && e.Y >= card.Height - 34 && social != null)
 			{
-				if (!item.mine && e.X >= ((Control)card).Width - 134 && (item.quote == null || item.gain == 0))
+				if (!item.mine && e.X >= card.Width - 134 && (item.quote == null || item.gain == 0))
 				{
 					OpenConversation(item);
 				}
@@ -9755,8 +8802,8 @@ public class EditorForm : Form
 							}
 							throw;
 						}
-						((Control)card).Invalidate();
-						((Control)profileCard08).Invalidate();
+						card.Invalidate();
+						profileCard08.Invalidate();
 					});
 				}
 				else if (e.X >= 155 && e.X < 245 && !item.mine)
@@ -9765,7 +8812,7 @@ public class EditorForm : Form
 				}
 			}
 		};
-		((Control)feed08).Controls.Add((Control)(object)card);
+		feed08.Controls.Add(card);
 	}
 
 	[DllImport("user32.dll", SetLastError = true)]
@@ -9791,14 +8838,6 @@ public class EditorForm : Form
 
 	private void Install09(RailButton hud)
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected O, but got Unknown
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Expected O, but got Unknown
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Expected O, but got Unknown
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Expected O, but got Unknown
 		hudButton = hud;
 		Timer val = new Timer();
 		val.Interval = 80;
@@ -9808,36 +8847,36 @@ public class EditorForm : Form
 			PollPad10();
 		};
 		pad.Start();
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)pad).Dispose();
-			((Component)(object)fade10).Dispose();
-			((Component)(object)notice10).Dispose();
+			(pad).Dispose();
+			(fade10).Dispose();
+			(notice10).Dispose();
 		};
 		Timer val2 = new Timer();
 		val2.Interval = 500;
 		Timer tick = val2;
-		((Form)this).Shown += delegate
+		this.Shown += delegate
 		{
 			if (!Environment.GetCommandLineArgs().Contains("--preview"))
 			{
-				registered09 = RegisterHotKey(((Control)this).Handle, 17713, 16390u, 85u);
+				registered09 = RegisterHotKey(this.Handle, 17713, 16390u, 85u);
 				if (!registered09)
 				{
-					registered09 = RegisterHotKey(((Control)this).Handle, 17713, 16390u, 121u);
-					((Control)hud).Text = (registered09 ? "Overlay  Ctrl ⇧ F10" : "Overlay");
+					registered09 = RegisterHotKey(this.Handle, 17713, 16390u, 121u);
+					hud.Text = (registered09 ? "Overlay  Ctrl ⇧ F10" : "Overlay");
 				}
 				if (!registered09)
 				{
-					registered09 = RegisterHotKey(((Control)this).Handle, 17713, 16389u, 120u);
+					registered09 = RegisterHotKey(this.Handle, 17713, 16389u, 120u);
 					if (registered09)
 					{
-						((Control)hud).Text = "Overlay  Shift Alt F9";
+						hud.Text = "Overlay  Shift Alt F9";
 					}
 				}
 				if (!registered09)
 				{
-					((Control)hud).Text = "Overlay   /   Click";
+					hud.Text = "Overlay   /   Click";
 				}
 				tick.Start();
 			}
@@ -9849,16 +8888,16 @@ public class EditorForm : Form
 				Position09();
 			}
 		};
-		((Form)this).FormClosed += (FormClosedEventHandler)delegate
+		this.FormClosed += delegate
 		{
-			((Component)(object)tick).Dispose();
+			(tick).Dispose();
 			if (registered09)
 			{
-				UnregisterHotKey(((Control)this).Handle, 17713);
+				UnregisterHotKey(this.Handle, 17713);
 			}
 			if (overlay09 != null)
 			{
-				((Component)(object)overlay09).Dispose();
+				(overlay09).Dispose();
 			}
 		};
 	}
@@ -9867,7 +8906,7 @@ public class EditorForm : Form
 	{
 		if (m.Msg == 786 && m.WParam.ToInt32() == 17713)
 		{
-			if (((Control)this).Enabled)
+			if (this.Enabled)
 			{
 				Toggle09();
 			}
@@ -9880,18 +8919,18 @@ public class EditorForm : Form
 
 	private void Toggle09()
 	{
-		if (overlay09 == null || ((Control)overlay09).IsDisposed)
+		if (overlay09 == null || overlay09.IsDisposed)
 		{
 			BuildOverlay09();
 		}
 		hudOn09 = !hudOn09;
 		hudButton.Active = hudOn09;
-		((Control)hudButton).Invalidate();
+		hudButton.Invalidate();
 		if (!hudOn09)
 		{
 			fade10.Stop();
-			bool containsFocus = ((Control)overlay09).ContainsFocus;
-			((Control)overlay09).Hide();
+			bool containsFocus = overlay09.ContainsFocus;
+			overlay09.Hide();
 			if (containsFocus && game09 != IntPtr.Zero)
 			{
 				SetForegroundWindow(game09);
@@ -9901,14 +8940,14 @@ public class EditorForm : Form
 		NotifyOverlay();
 		game09 = FindGame09();
 		Position09();
-		if (!((Control)overlay09).Visible && ((Control)this).ContainsFocus)
+		if (!overlay09.Visible && this.ContainsFocus)
 		{
-			((Control)overlay09).Show();
+			overlay09.Show();
 		}
 		FadeIn10();
 		if (!registered09)
 		{
-			((Control)status).Text = "Hotkey unavailable. Use Overlay in the sidebar or the close button.";
+			status.Text = "Hotkey unavailable. Use Overlay in the sidebar or the close button.";
 		}
 	}
 
@@ -9947,20 +8986,20 @@ public class EditorForm : Form
 			game09 = FindGame09();
 		}
 		bool flag = game09 != IntPtr.Zero;
-		if ((foregroundWindow != game09 && foregroundWindow != ((Control)this).Handle && foregroundWindow != ((Control)overlay09).Handle) || (flag && IsIconic(game09) && foregroundWindow != ((Control)this).Handle))
+		if ((foregroundWindow != game09 && foregroundWindow != this.Handle && foregroundWindow != overlay09.Handle) || (flag && IsIconic(game09) && foregroundWindow != this.Handle))
 		{
-			((Control)overlay09).Hide();
+			overlay09.Hide();
 			return;
 		}
-		Rectangle rectangle = Screen.FromControl((Control)(object)this).WorkingArea;
+		Rectangle rectangle = Screen.FromControl(this).WorkingArea;
 		if (flag && !IsIconic(game09) && GetClientRect(game09, out r) && ClientToScreen(game09, ref pt) && r.right > 380 && r.bottom > 450)
 		{
 			rectangle = new Rectangle(pt.X, pt.Y, r.right, r.bottom);
 		}
-		((Form)overlay09).Location = new Point(rectangle.Right - ((Control)overlay09).Width - 16, rectangle.Top + Math.Min(60, Math.Max(8, (rectangle.Height - ((Control)overlay09).Height) / 3)));
-		if (!((Control)overlay09).Visible)
+		overlay09.Location = new Point(rectangle.Right - overlay09.Width - 16, rectangle.Top + Math.Min(60, Math.Max(8, (rectangle.Height - overlay09.Height) / 3)));
+		if (!overlay09.Visible)
 		{
-			((Control)overlay09).Show();
+			overlay09.Show();
 			FadeIn10();
 		}
 	}
@@ -9976,16 +9015,16 @@ public class EditorForm : Form
 
 	private void NotifyOverlay()
 	{
-		if (overlay09 != null && !((Control)overlay09).IsDisposed)
+		if (overlay09 != null && !overlay09.IsDisposed)
 		{
 			if (selected09 != current08)
 			{
 				page09 = 0;
 				notice10.Stop();
 				selected09 = current08;
-				((TextBoxBase)overlay09.box).Clear();
+				overlay09.box.Clear();
 				reply09 = null;
-				((Control)overlay09.result).Text = "Simulated feed  /  Ctrl + Enter";
+				overlay09.result.Text = "Simulated feed  /  Ctrl + Enter";
 			}
 			Buzz buzz = timeline.FirstOrDefault();
 			if (((buzz == null) ? "" : buzz.id) != top09)
@@ -9998,13 +9037,13 @@ public class EditorForm : Form
 				page09 = 0;
 			}
 			Buzz buzz2 = Current09();
-			((Control)overlay09.prev).Enabled = page09 > 0;
-			((Control)overlay09.next).Enabled = page09 + 1 < timeline.Count;
-			((Control)overlay09.respond).Enabled = buzz2 != null && !buzz2.mine;
+			overlay09.prev.Enabled = page09 > 0;
+			overlay09.next.Enabled = page09 + 1 < timeline.Count;
+			overlay09.respond.Enabled = buzz2 != null && !buzz2.mine;
 			TextBox box = overlay09.box;
-			bool enabled = (((Control)overlay09.send).Enabled = social != null);
-			((Control)box).Enabled = enabled;
-			((Control)overlay09).Invalidate();
+			bool enabled = (overlay09.send.Enabled = social != null);
+			box.Enabled = enabled;
+			overlay09.Invalidate();
 		}
 	}
 
@@ -10017,7 +9056,7 @@ public class EditorForm : Form
 		}
 		try
 		{
-			string body = ((Control)overlay.box).Text.Trim();
+			string body = overlay.box.Text.Trim();
 			Buzz buzz = Buzz.NewPost(body, anchor08, followers08, social.posts.Any((Buzz x) => string.Equals(x.body, body, StringComparison.OrdinalIgnoreCase)));
 			Capture09(buzz, reply09);
 			social.posts.Add(buzz);
@@ -10031,39 +9070,37 @@ public class EditorForm : Form
 				throw;
 			}
 			reply09 = null;
-			((TextBoxBase)overlay.box).Clear();
+			overlay.box.Clear();
 			RefreshSocial();
 			Enhance(buzz.id);
 			page09 = ((timeline.Count > 1 && timeline[0].mine && timeline[1].tag != "FIGHT NIGHT") ? 1 : 0);
 			NotifyOverlay();
-			((Control)overlay.result).Text = "Posted locally    /    " + followers08.ToString("N0") + " followers";
+			overlay.result.Text = "Posted locally    /    " + followers08.ToString("N0") + " followers";
 		}
 		catch (Exception)
 		{
-			((Control)overlay.result).Text = "Couldn’t post. Check your text or reopen the feed.";
+			overlay.result.Text = "Couldn’t post. Check your text or reopen the feed.";
 		}
 	}
 
 	private void FadeIn10()
 	{
-		if (!SystemInformation.IsMenuAnimationEnabled || !((Control)overlay09).Visible)
+		if (!SystemInformation.IsMenuAnimationEnabled || !overlay09.Visible)
 		{
-			((Form)overlay09).Opacity = 0.98;
+			overlay09.Opacity = 0.98;
 			return;
 		}
-		((Form)overlay09).Opacity = 0.1;
+		overlay09.Opacity = 0.1;
 		fadeClock10.Restart();
 		fade10.Start();
 	}
 
 	private void Compact10(bool mini)
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Expected O, but got Unknown
 		Overlay09 overlay = overlay09;
 		compact10 = mini;
-		((Control)overlay).SuspendLayout();
-		foreach (Control item in (ArrangedElementCollection)((Control)overlay).Controls)
+		overlay.SuspendLayout();
+		foreach (Control item in (ArrangedElementCollection)overlay.Controls)
 		{
 			Control val = item;
 			if (val.Top >= 150)
@@ -10071,11 +9108,11 @@ public class EditorForm : Form
 				val.Visible = !mini;
 			}
 		}
-		((Form)overlay).ClientSize = new Size(360, mini ? 143 : 420);
-		((Control)compactButton10).Text = (mini ? "Feed" : "Mini");
-		((Control)overlay).ResumeLayout();
+		overlay.ClientSize = new Size(360, mini ? 143 : 420);
+		compactButton10.Text = (mini ? "Feed" : "Mini");
+		overlay.ResumeLayout();
 		Position09();
-		((Control)overlay).Invalidate();
+		overlay.Invalidate();
 	}
 
 	private string Last10()
@@ -10094,7 +9131,7 @@ public class EditorForm : Form
 		{
 			notice10.Stop();
 			notice10.Start();
-			((Control)overlay09).Invalidate();
+			overlay09.Invalidate();
 		}
 	}
 
@@ -10103,7 +9140,7 @@ public class EditorForm : Form
 
 	private void PollPad10()
 	{
-		if (!pad10 || !((Control)this).Enabled || !((Control)this).Visible)
+		if (!pad10 || !this.Enabled || !this.Visible)
 		{
 			return;
 		}
@@ -10122,7 +9159,7 @@ public class EditorForm : Form
 				return;
 			}
 			IntPtr foregroundWindow = GetForegroundWindow();
-			if (foregroundWindow != ((Control)this).Handle && (overlay09 == null || foregroundWindow != ((Control)overlay09).Handle) && foregroundWindow != FindGame09())
+			if (foregroundWindow != this.Handle && (overlay09 == null || foregroundWindow != overlay09.Handle) && foregroundWindow != FindGame09())
 			{
 				return;
 			}
@@ -10157,32 +9194,18 @@ public class EditorForm : Form
 		catch (DllNotFoundException)
 		{
 			pad10 = false;
-			((Control)status).Text = "XInput unavailable. Use the keyboard overlay shortcut.";
+			status.Text = "XInput unavailable. Use the keyboard overlay shortcut.";
 		}
 	}
 
 	private void BuildOverlay09()
 	{
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Expected O, but got Unknown
-		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Expected O, but got Unknown
-		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0241: Expected O, but got Unknown
-		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026c: Expected O, but got Unknown
-		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ca: Expected O, but got Unknown
-		//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Expected O, but got Unknown
-		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Expected O, but got Unknown
 		Overlay09 h = (overlay09 = new Overlay09());
 		compact10 = false;
 		fade10.Tick += delegate
 		{
-			double num2 = Math.Min(1.0, (double)fadeClock10.ElapsedMilliseconds / 190.0);
-			((Form)h).Opacity = 0.98 * (1.0 - Math.Pow(1.0 - num2, 3.0));
+			double num2 = Math.Min(1.0, fadeClock10.ElapsedMilliseconds / 190.0);
+			h.Opacity = 0.98 * (1.0 - Math.Pow(1.0 - num2, 3.0));
 			if (num2 >= 1.0)
 			{
 				fade10.Stop();
@@ -10191,7 +9214,7 @@ public class EditorForm : Form
 		notice10.Tick += delegate
 		{
 			notice10.Stop();
-			((Control)h).Invalidate();
+			h.Invalidate();
 		};
 		Func<string, int, int, int, Action, Button> func = delegate(string label, int x, int y, int w, Action click)
 		{
@@ -10199,9 +9222,9 @@ public class EditorForm : Form
 			{
 				click();
 			});
-			((Control)val5).Dock = (DockStyle)0;
-			((Control)val5).SetBounds(x, y, w, 30);
-			((Control)h).Controls.Add((Control)(object)val5);
+			val5.Dock = 0;
+			val5.SetBounds(x, y, w, 30);
+			h.Controls.Add(val5);
 			return val5;
 		};
 		func("×", 312, 10, 34, Toggle09);
@@ -10230,63 +9253,55 @@ public class EditorForm : Form
 			Buzz buzz2 = Current09();
 			if (buzz2 != null && !buzz2.mine)
 			{
-				if (((Control)h.box).Text.Trim().Length > 0)
+				if (h.box.Text.Trim().Length > 0)
 				{
-					((Control)h.result).Text = "Finish or clear your draft before replying.";
+					h.result.Text = "Finish or clear your draft before replying.";
 				}
 				else
 				{
 					reply09 = buzz2;
-					((Control)h.box).Text = buzz2.user + " ";
-					((Control)h.box).Focus();
-					((TextBoxBase)h.box).SelectionStart = ((TextBoxBase)h.box).TextLength;
+					h.box.Text = buzz2.user + " ";
+					h.box.Focus();
+					h.box.SelectionStart = h.box.TextLength;
 				}
 			}
 		});
 		func("Open app", 221, 268, 125, delegate
 		{
-			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000d: Invalid comparison between Unknown and I4
 			Toggle09();
-			if ((int)((Form)this).WindowState == 1)
+			if ((int)this.WindowState == 1)
 			{
-				((Form)this).WindowState = (FormWindowState)0;
+				this.WindowState = 0;
 			}
-			((Form)this).Activate();
+			this.Activate();
 			tabs.SelectedIndex = 10;
 		});
 		Overlay09 obj = h;
 		TextBox val = new TextBox();
-		((TextBoxBase)val).Multiline = true;
+		val.Multiline = true;
 		val.ScrollBars = (ScrollBars)2;
-		((Control)val).BackColor = Ink.Card;
-		((Control)val).ForeColor = Ink.Light;
-		((TextBoxBase)val).MaxLength = 280;
-		((Control)val).Font = new Font("Segoe UI", 10f);
-		((TextBoxBase)val).BorderStyle = (BorderStyle)1;
-		((Control)val).AccessibleName = "Simulated post";
+		val.BackColor = Ink.Card;
+		val.ForeColor = Ink.Light;
+		val.MaxLength = 280;
+		val.Font = new Font("Segoe UI", 10f);
+		val.BorderStyle = (BorderStyle)1;
+		val.AccessibleName = "Simulated post";
 		obj.box = val;
-		((Control)h.box).SetBounds(14, 308, 332, 61);
-		((Control)h).Controls.Add((Control)(object)h.box);
+		h.box.SetBounds(14, 308, 332, 61);
+		h.Controls.Add(h.box);
 		h.send = func("Post", 258, 379, 88, Send09);
-		((Control)h.send).BackColor = Ink.Red;
+		h.send.BackColor = Ink.Red;
 		Overlay09 obj2 = h;
 		Label val2 = new Label();
-		((Control)val2).Text = "Simulated feed  /  Ctrl + Enter";
-		((Control)val2).ForeColor = Ink.Dim;
-		((Control)val2).Font = new Font("Segoe UI", 8.5f);
+		val2.Text = "Simulated feed  /  Ctrl + Enter";
+		val2.ForeColor = Ink.Dim;
+		val2.Font = new Font("Segoe UI", 8.5f);
 		val2.TextAlign = (ContentAlignment)16;
 		obj2.result = val2;
-		((Control)h.result).SetBounds(14, 374, 238, 39);
-		((Control)h).Controls.Add((Control)(object)h.result);
-		((Control)h).KeyDown += (KeyEventHandler)delegate(object o, KeyEventArgs e)
+		h.result.SetBounds(14, 374, 238, 39);
+		h.Controls.Add(h.result);
+		h.KeyDown += delegate (object o, KeyEventArgs e)
 		{
-			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Invalid comparison between Unknown and I4
-			//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0010: Invalid comparison between Unknown and I4
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Invalid comparison between Unknown and I4
 			if (e.Control && (int)e.KeyCode == 77)
 			{
 				e.SuppressKeyPress = true;
@@ -10303,51 +9318,47 @@ public class EditorForm : Form
 				Send09();
 			}
 		};
-		((Form)h).FormClosing += (FormClosingEventHandler)delegate(object o, FormClosingEventArgs e)
+		h.FormClosing += delegate (object o, FormClosingEventArgs e)
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0007: Invalid comparison between Unknown and I4
 			if ((int)e.CloseReason == 3)
 			{
-				((CancelEventArgs)(object)e).Cancel = true;
+				(e).Cancel = true;
 				if (hudOn09)
 				{
 					Toggle09();
 				}
 			}
 		};
-		((Control)h).Paint += (PaintEventHandler)delegate(object sender, PaintEventArgs e)
+		h.Paint += delegate (object sender, PaintEventArgs e)
 		{
-			//IL_04b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bf: Expected O, but got Unknown
 			Graphics graphics = e.Graphics;
 			Studio.Backdrop(graphics, new Rectangle(0, 0, 360, 106));
 			Studio.Fade(graphics, new Rectangle(0, 0, 360, 106), Ink.Black, Color.FromArgb(85, Ink.Black), 0f);
 			Ink.Fill(graphics, Studio.Hot, 0, 0, 360, 3);
-			Ink.Type(graphics, "CAREER COMPANION    /    " + ((game09 == IntPtr.Zero) ? "PREVIEW" : "IN GAME"), "Segoe UI", 11f, Ink.Light, new Rectangle(15, 9, 225, 23), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, "CAREER COMPANION    /    " + ((game09 == IntPtr.Zero) ? "PREVIEW" : "IN GAME"), "Segoe UI", 11f, Ink.Light, new Rectangle(15, 9, 225, 23), (FontStyle)1, 0);
 			int num = 15;
 			if (face07 != null)
 			{
 				GraphicsState val3 = graphics.Save();
 				graphics.SetClip(new Rectangle(10, 29, 53, 41));
 				graphics.InterpolationMode = (InterpolationMode)7;
-				graphics.DrawImage((Image)(object)face07, (((Image)face07).Width == 128) ? new Rectangle(13, 28, 45, 45) : new Rectangle(-15, 27, 102, 102));
+				graphics.DrawImage(face07, (face07.Width == 128) ? new Rectangle(13, 28, 45, 45) : new Rectangle(-15, 27, 102, 102));
 				graphics.Restore(val3);
 				num = 67;
 			}
 			Studio.Display(graphics, (fighter == null) ? "SELECT FIGHTER" : fighter.Name.ToUpperInvariant(), new Rectangle(num, 40, 342 - num, 26), Color.White);
-			Ink.Type(graphics, (season07 == null) ? "No saved fights" : (season07.w + "–" + season07.l + "–" + season07.draw + "     /     Season " + (season07.year + 1) + "     /     " + followers08.ToString("N0") + " followers"), "Segoe UI", 13f, Ink.Light, new Rectangle(15, 72, 330, 23), (FontStyle)1, (TextFormatFlags)0);
+			Ink.Type(graphics, (season07 == null) ? "No saved fights" : (season07.w + "–" + season07.l + "–" + season07.draw + "     /     Season " + (season07.year + 1) + "     /     " + followers08.ToString("N0") + " followers"), "Segoe UI", 13f, Ink.Light, new Rectangle(15, 72, 330, 23), (FontStyle)1, 0);
 			string text = Pick100();
 			if (!notice10.Enabled && text != "")
 			{
 				Ink.Fill(graphics, Ink.Card, 0, 106, 360, 37);
-				Ink.Type(graphics, booking.name, "Segoe UI", 14f, Ink.Light, new Rectangle(13, 107, 192, 34), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, booking.name, "Segoe UI", 14f, Ink.Light, new Rectangle(13, 107, 192, 34), (FontStyle)1, 0);
 				Ink.Type(graphics, text, "Segoe UI", 13f, Ink.Gold, new Rectangle(202, 107, 145, 34), (FontStyle)1, (TextFormatFlags)2);
 			}
 			else
 			{
 				Ink.Fill(graphics, Ink.Card, 0, 106, 360, 37);
-				Ink.Type(graphics, (notice10.Enabled || booking == null) ? Last10() : ("NEXT    /    " + booking.name), "Segoe UI", 14f, Ink.Gold, new Rectangle(15, 107, 330, 34), (FontStyle)1, (TextFormatFlags)0);
+				Ink.Type(graphics, (notice10.Enabled || booking == null) ? Last10() : ("NEXT    /    " + booking.name), "Segoe UI", 14f, Ink.Gold, new Rectangle(15, 107, 330, 34), (FontStyle)1, 0);
 			}
 			if (notice10.Enabled)
 			{
@@ -10358,17 +9369,17 @@ public class EditorForm : Form
 				Buzz buzz = Current09();
 				if (buzz != null)
 				{
-					Ink.Type(graphics, buzz.mine ? player08 : buzz.user, "Segoe UI", 14f, buzz.rival ? Ink.Gold : Mint07, new Rectangle(15, 150, 234, 24), (FontStyle)1, (TextFormatFlags)0);
+					Ink.Type(graphics, buzz.mine ? player08 : buzz.user, "Segoe UI", 14f, buzz.rival ? Ink.Gold : Mint07, new Rectangle(15, 150, 234, 24), (FontStyle)1, 0);
 					Ink.Type(graphics, page09 + 1 + " / " + timeline.Count, "Segoe UI", 12f, Ink.Dim, new Rectangle(250, 150, 92, 24), (FontStyle)1, (TextFormatFlags)2);
 					bool hasContext = buzz.HasContext;
 					if (hasContext)
 					{
-						Ink.Type(graphics, (buzz.replyingTo == null) ? buzz.Context(player08) : (buzz.ReplyCaption(player08) + "   ·   " + Regex.Replace(buzz.replyingTo.body, "^@\\w+\\s+", "").Replace("\n", " ").Replace("\r", " ")), "Segoe UI", 12f, Ink.Dim, new Rectangle(15, 174, 330, 20), (FontStyle)1, (TextFormatFlags)0);
+						Ink.Type(graphics, (buzz.replyingTo == null) ? buzz.Context(player08) : (buzz.ReplyCaption(player08) + "   ·   " + Regex.Replace(buzz.replyingTo.body, "^@\\w+\\s+", "").Replace("\n", " ").Replace("\r", " ")), "Segoe UI", 12f, Ink.Dim, new Rectangle(15, 174, 330, 20), (FontStyle)1, 0);
 					}
 					Font val4 = new Font("Segoe UI", 10f);
 					try
 					{
-						TextRenderer.DrawText((IDeviceContext)(object)graphics, buzz.body, val4, new Rectangle(15, hasContext ? 198 : 179, 330, hasContext ? 64 : 82), Ink.Light, (TextFormatFlags)268470288);
+						TextRenderer.DrawText(graphics, buzz.body, val4, new Rectangle(15, hasContext ? 198 : 179, 330, hasContext ? 64 : 82), Ink.Light, (TextFormatFlags)268470288);
 					}
 					finally
 					{
@@ -10385,10 +9396,10 @@ public class EditorForm : Form
 		{
 			SelectVoice();
 		});
-		((Control)mode094).Dock = (DockStyle)0;
-		((Control)mode094).SetBounds(180, 5, 185, 32);
-		((Control)title).Controls.Add((Control)(object)mode094);
-		((Control)mode094).BringToFront();
+		mode094.Dock = 0;
+		mode094.SetBounds(180, 5, 185, 32);
+		title.Controls.Add(mode094);
+		mode094.BringToFront();
 	}
 
 	private async void SelectVoice()
@@ -10400,16 +9411,16 @@ public class EditorForm : Form
 		if (model094 != "")
 		{
 			model094 = "";
-			((Control)mode094).Text = "Replies  /  Built-in";
-			((Control)status).Text = "Using built-in replies.";
+			mode094.Text = "Replies  /  Built-in";
+			status.Text = "Using built-in replies.";
 		}
 		else
 		{
-			if ((int)MessageBox.Show((IWin32Window)(object)this, "Use a locally installed Ollama model for new replies this session? The local service receives your current post, recent exchanges with that account and relevant fight facts. No model will be downloaded.", "Local replies", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+			if ((int)MessageBox.Show(this, "Use a locally installed Ollama model for new replies this session? The local service receives your current post, recent exchanges with that account and relevant fight facts. No model will be downloaded.", "Local replies", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 			{
 				return;
 			}
-			((Control)mode094).Enabled = false;
+			mode094.Enabled = false;
 			try
 			{
 				int num = default(int);
@@ -10418,7 +9429,7 @@ public class EditorForm : Form
 				try
 				{
 					string[] models = await Task.Run(() => LocalVoice.Installed());
-					if (((Control)this).IsDisposed)
+					if (this.IsDisposed)
 					{
 						return;
 					}
@@ -10431,35 +9442,35 @@ public class EditorForm : Form
 					foreach (string text in array)
 					{
 						string model = text;
-						((ToolStrip)menu).Items.Add(model, (Image)null, (EventHandler)delegate
+						menu.Items.Add(model, null, delegate
 						{
 							model094 = model;
-							((Control)mode094).Text = "Replies  /  Local AI";
-							((Control)status).Text = "Using " + model + " for new posts. Click again to switch off.";
+							mode094.Text = "Replies  /  Local AI";
+							status.Text = "Using " + model + " for new posts. Click again to switch off.";
 						});
 					}
-					((ToolStripDropDown)menu).Closed += (ToolStripDropDownClosedEventHandler)delegate
+					menu.Closed += delegate
 					{
-						((Control)this).BeginInvoke((Delegate)(Action)delegate
+						this.BeginInvoke((Action)delegate
 						{
-							((Component)(object)menu).Dispose();
+							(menu).Dispose();
 						});
 					};
-					((ToolStripDropDown)menu).Show((Control)(object)mode094, 0, ((Control)mode094).Height);
+					menu.Show(mode094, 0, mode094.Height);
 				}
 				catch (Exception)
 				{
-					if (!((Control)this).IsDisposed)
+					if (!this.IsDisposed)
 					{
-						((Control)status).Text = "No local Ollama model available. Built-in replies are active.";
+						status.Text = "No local Ollama model available. Built-in replies are active.";
 					}
 				}
 			}
 			finally
 			{
-				if (!((Control)this).IsDisposed)
+				if (!this.IsDisposed)
 				{
-					((Control)mode094).Enabled = true;
+					mode094.Enabled = true;
 				}
 			}
 		}
@@ -10493,8 +9504,8 @@ public class EditorForm : Form
 			select "Fighter: " + x.replyingTo.body + "\nYou: " + x.body) : "");
 		string prompt = "You are " + user + ". " + FanRoom.Voice(user) + "\nFighter: " + player08 + "\nLast saved fight: " + ((fact == null) ? "unknown" : fact.Fact) + "\nNext opponent: " + ((post.opponent == "") ? "unknown" : post.opponent) + "\nRecent thread:\n" + history + "\nYour post being answered: " + post.parent + "\nFighter just wrote: " + post.body;
 		busy094 = true;
-		((Control)mode094).Text = "Writing a reply…";
-		((Control)mode094).Enabled = false;
+		mode094.Text = "Writing a reply…";
+		mode094.Enabled = false;
 		try
 		{
 			int num = default(int);
@@ -10503,7 +9514,7 @@ public class EditorForm : Form
 			try
 			{
 				string text = await Task.Run(() => LocalVoice.Generate(model, prompt));
-				if (((Control)this).IsDisposed || current08 != path || social == null)
+				if (this.IsDisposed || current08 != path || social == null)
 				{
 					return;
 				}
@@ -10523,89 +9534,73 @@ public class EditorForm : Form
 						throw;
 					}
 					RefreshSocial();
-					((Control)status).Text = "Local reply from " + user + " saved.";
+					status.Text = "Local reply from " + user + " saved.";
 				}
 			}
 			catch (Exception)
 			{
-				if (!((Control)this).IsDisposed)
+				if (!this.IsDisposed)
 				{
-					((Control)status).Text = "Local model unavailable or reply rejected. Built-in conversation retained.";
+					status.Text = "Local model unavailable or reply rejected. Built-in conversation retained.";
 				}
 			}
 		}
 		finally
 		{
 			busy094 = false;
-			if (!((Control)this).IsDisposed)
+			if (!this.IsDisposed)
 			{
-				((Control)mode094).Enabled = true;
-				((Control)mode094).Text = "Replies  /  Local AI";
+				mode094.Enabled = true;
+				mode094.Text = "Replies  /  Local AI";
 			}
 		}
 	}
 
 	private void OpenConversation(Buzz item)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Expected O, but got Unknown
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Expected O, but got Unknown
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0163: Expected O, but got Unknown
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Expected O, but got Unknown
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bd: Expected O, but got Unknown
-		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Expected O, but got Unknown
-		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c1: Invalid comparison between Unknown and I4
 		if (room == null)
 		{
 			return;
 		}
 		Form val = new Form();
-		((Control)val).Text = "Conversation with " + item.user;
+		val.Text = "Conversation with " + item.user;
 		val.StartPosition = (FormStartPosition)4;
 		val.ClientSize = new Size(585, 515);
-		((Control)val).BackColor = Ink.Page;
-		((Control)val).ForeColor = Ink.Light;
-		((Control)val).Font = ((Control)this).Font;
+		val.BackColor = Ink.Page;
+		val.ForeColor = Ink.Light;
+		val.Font = this.Font;
 		val.MinimizeBox = false;
 		val.MaximizeBox = false;
-		val.Icon = ((Form)this).Icon;
+		val.Icon = this.Icon;
 		Form dlg = val;
 		try
 		{
 			Studio.Dark(dlg);
 			Label val2 = new Label();
-			((Control)val2).Text = item.user + "    /    " + FanRoom.Role(item.user);
-			((Control)val2).Dock = (DockStyle)1;
-			((Control)val2).Height = 58;
-			((Control)val2).ForeColor = Ink.Gold;
-			((Control)val2).Padding = new Padding(18, 0, 0, 0);
+			val2.Text = item.user + "    /    " + FanRoom.Role(item.user);
+			val2.Dock = (DockStyle)1;
+			val2.Height = 58;
+			val2.ForeColor = Ink.Gold;
+			val2.Padding = new Padding(18, 0, 0, 0);
 			val2.TextAlign = (ContentAlignment)16;
-			((Control)val2).Font = new Font("Segoe UI", 13f, (FontStyle)1);
+			val2.Font = new Font("Segoe UI", 13f, (FontStyle)1);
 			Label val3 = val2;
 			RichTextBox val4 = new RichTextBox();
-			((Control)val4).Dock = (DockStyle)5;
-			((TextBoxBase)val4).BorderStyle = (BorderStyle)0;
-			((Control)val4).BackColor = Ink.Card;
-			((Control)val4).ForeColor = Ink.Light;
-			((TextBoxBase)val4).ReadOnly = true;
+			val4.Dock = (DockStyle)5;
+			val4.BorderStyle = 0;
+			val4.BackColor = Ink.Card;
+			val4.ForeColor = Ink.Light;
+			val4.ReadOnly = true;
 			val4.DetectUrls = false;
-			((Control)val4).Font = new Font("Segoe UI", 11f);
+			val4.Font = new Font("Segoe UI", 11f);
 			val4.ScrollBars = (RichTextBoxScrollBars)2;
 			RichTextBox history = val4;
 			Action<string, string, bool> action = delegate(string name, string body, bool mine)
 			{
 				history.SelectionColor = (mine ? Ink.Gold : Mint07);
-				((TextBoxBase)history).AppendText(name + "\n");
+				history.AppendText(name + "\n");
 				history.SelectionColor = Ink.Light;
-				((TextBoxBase)history).AppendText(body + "\n\n");
+				history.AppendText(body + "\n\n");
 			};
 			HashSet<string> hashSet = new HashSet<string>();
 			foreach (Buzz item2 in from z in timeline.AsEnumerable().Reverse()
@@ -10627,27 +9622,27 @@ public class EditorForm : Form
 				}
 			}
 			Panel val5 = new Panel();
-			((Control)val5).Dock = (DockStyle)5;
-			((Control)val5).Padding = new Padding(18);
-			((Control)val5).BackColor = Ink.Card;
+			val5.Dock = (DockStyle)5;
+			val5.Padding = new Padding(18);
+			val5.BackColor = Ink.Card;
 			Panel val6 = val5;
-			((Control)val6).Controls.Add((Control)(object)history);
+			val6.Controls.Add(history);
 			Button val7 = Btn("Reply to " + item.user, delegate
 			{
 				dlg.DialogResult = (DialogResult)1;
 			});
-			((Control)val7).Dock = (DockStyle)2;
-			((Control)val7).Height = 45;
-			((Control)val7).BackColor = Ink.Red;
-			((Control)dlg).Controls.Add((Control)(object)val6);
-			((Control)dlg).Controls.Add((Control)(object)val3);
-			((Control)dlg).Controls.Add((Control)(object)val7);
+			val7.Dock = (DockStyle)2;
+			val7.Height = 45;
+			val7.BackColor = Ink.Red;
+			dlg.Controls.Add(val6);
+			dlg.Controls.Add(val3);
+			dlg.Controls.Add(val7);
 			dlg.Shown += delegate
 			{
-				((TextBoxBase)history).SelectionStart = ((TextBoxBase)history).TextLength;
-				((TextBoxBase)history).ScrollToCaret();
+				history.SelectionStart = history.TextLength;
+				history.ScrollToCaret();
 			};
-			if ((int)dlg.ShowDialog((IWin32Window)(object)this) == 1)
+			if ((int)dlg.ShowDialog(this) == 1)
 			{
 				Draft08(item.user + " ", item);
 			}

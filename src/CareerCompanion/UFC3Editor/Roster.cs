@@ -49,11 +49,11 @@ public class Roster
 				}
 			}
 			Binary.Require(i >= 4 && deflateStream.ReadByte() == -1, "Invalid roster payload.");
-			long num5 = (long)Binary.U32(array, 0) * 24L + 4;
+			long num5 = Binary.U32(array, 0) * 24L + 4;
 			Binary.Require(num5 == i || (num5 + 1 == i && array[i - 1] == 0), "Incomplete roster table.");
 			num3 = (int)num5;
 		}
-		Binary.Require((long)Binary.U32(array, 0) * 24L + 4 == num3, "Invalid move entries.");
+		Binary.Require(Binary.U32(array, 0) * 24L + 4 == num3, "Invalid move entries.");
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
 		for (int j = 4; j < num3; j += 24)
 		{

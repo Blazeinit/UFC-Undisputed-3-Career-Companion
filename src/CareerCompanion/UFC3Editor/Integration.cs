@@ -180,16 +180,6 @@ internal sealed class Integration : NativeWindow, IDisposable
 
 	private Integration()
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Expected O, but got Unknown
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Expected O, but got Unknown
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Expected O, but got Unknown
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Expected O, but got Unknown
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Expected O, but got Unknown
 		System.Windows.Forms.Timer val = new System.Windows.Forms.Timer();
 		val.Interval = 3000;
 		poll = val;
@@ -198,20 +188,19 @@ internal sealed class Integration : NativeWindow, IDisposable
 		CreateParams val2 = new CreateParams();
 		val2.Caption = "Undisputed Career Companion helper";
 		val2.Parent = new IntPtr(-3);
-		((NativeWindow)this).CreateHandle(val2);
-		registered = RegisterHotKey(((NativeWindow)this).Handle, 413, 16390u, 74u);
+		this.CreateHandle(val2);
+		registered = RegisterHotKey(this.Handle, 413, 16390u, 74u);
 		tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 		tray.Text = (registered ? "Career Companion   /   Ctrl+Shift+J" : "Career Companion   /   Double-click to open");
-		((ToolStrip)menu).Items.Add("Open Career Companion", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Open Career Companion", null, delegate
 		{
 			Open(show: true);
 		});
 		ToolStripMenuItem val3 = new ToolStripMenuItem("Start with Windows");
 		val3.Checked = File.Exists(Link);
 		ToolStripMenuItem startup = val3;
-		((ToolStripItem)startup).Click += delegate
+		startup.Click += delegate
 		{
-			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 			try
 			{
 				Startup(!File.Exists(Link));
@@ -222,10 +211,9 @@ internal sealed class Integration : NativeWindow, IDisposable
 				MessageBox.Show(ex2.Message, "Companion startup");
 			}
 		};
-		((ToolStrip)menu).Items.Add((ToolStripItem)(object)startup);
-		((ToolStrip)menu).Items.Add("Disable startup and exit helper", (Image)null, (EventHandler)delegate
+		menu.Items.Add(startup);
+		menu.Items.Add("Disable startup and exit helper", null, delegate
 		{
-			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 			try
 			{
 				Startup(on: false);
@@ -236,7 +224,7 @@ internal sealed class Integration : NativeWindow, IDisposable
 				MessageBox.Show(ex.Message);
 			}
 		});
-		((ToolStrip)menu).Items.Add("Exit helper", (Image)null, (EventHandler)delegate
+		menu.Items.Add("Exit helper", null, delegate
 		{
 			Application.ExitThread();
 		});
@@ -268,27 +256,19 @@ internal sealed class Integration : NativeWindow, IDisposable
 
 	public void Dispose()
 	{
-		((Component)(object)poll).Dispose();
+		(poll).Dispose();
 		tray.Visible = false;
-		((Component)(object)tray).Dispose();
-		((Component)(object)menu).Dispose();
+		(tray).Dispose();
+		(menu).Dispose();
 		if (registered)
 		{
-			UnregisterHotKey(((NativeWindow)this).Handle, 413);
+			UnregisterHotKey(this.Handle, 413);
 		}
-		((NativeWindow)this).DestroyHandle();
+		this.DestroyHandle();
 	}
 
 	internal static int Run(string[] args)
 	{
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Invalid comparison between Unknown and I4
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Invalid comparison between Unknown and I4
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Expected O, but got Unknown
 		bool createdNew;
 		if (args.Length > 0 && args[0] == "--watch")
 		{
@@ -349,37 +329,33 @@ internal sealed class Integration : NativeWindow, IDisposable
 					form.LoadRoot(Root);
 					if (flag)
 					{
-						((Form)form).WindowState = (FormWindowState)1;
+						form.WindowState = (FormWindowState)1;
 					}
 					val3.Tick += delegate
 					{
-						//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0033: Expected O, but got Unknown
-						//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0067: Invalid comparison between Unknown and I4
 						if (signal.WaitOne(0))
 						{
-							Form val4 = (Form)(object)form;
-							foreach (Form item in (ReadOnlyCollectionBase)(object)Application.OpenForms)
+							Form val4 = form;
+							foreach (Form item in Application.OpenForms)
 							{
 								Form val5 = item;
-								if (val5.Modal && ((Control)val5).Visible)
+								if (val5.Modal && val5.Visible)
 								{
 									val4 = val5;
 								}
 							}
 							if ((int)val4.WindowState == 1)
 							{
-								val4.WindowState = (FormWindowState)0;
+								val4.WindowState = 0;
 							}
-							((Control)val4).Show();
-							((Control)val4).BringToFront();
+							val4.Show();
+							val4.BringToFront();
 							val4.Activate();
-							SetForegroundWindow(((Control)val4).Handle);
+							SetForegroundWindow(val4.Handle);
 						}
 					};
 					val3.Start();
-					Application.Run((Form)(object)form);
+					Application.Run(form);
 					return 0;
 				}
 				finally

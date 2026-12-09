@@ -10,7 +10,6 @@ internal static class Program
 	[STAThread]
 	private static int Main(string[] args)
 	{
-		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
 		try
 		{
 			if (args.Length >= 3 && args[0] == "--self-test")
@@ -37,10 +36,10 @@ internal static class Program
 			{
 				if (args.Length > 3)
 				{
-					((Form)editorForm).Size = ((args[3] == "wide") ? new Size(1920, 1080) : ((args[3] == "medium") ? new Size(1366, 768) : new Size(1100, 725)));
+					editorForm.Size = ((args[3] == "wide") ? new Size(1920, 1080) : ((args[3] == "medium") ? new Size(1366, 768) : new Size(1100, 725)));
 				}
 				editorForm.LoadRoot(args[1]);
-				((Control)editorForm).Show();
+				editorForm.Show();
 				Application.DoEvents();
 				if (args.Length > 4)
 				{
@@ -50,7 +49,7 @@ internal static class Program
 				{
 					editorForm.RenderPreviews(args[2]);
 				}
-				((Form)editorForm).Close();
+				editorForm.Close();
 				return 0;
 			}
 			EditorForm editorForm2 = editorForm;
@@ -58,7 +57,7 @@ internal static class Program
 			{
 				if (editorForm.PickEdition())
 				{
-					Application.Run((Form)(object)editorForm);
+					Application.Run(editorForm);
 				}
 			}
 			finally

@@ -18,8 +18,8 @@ internal class InkCanvas : Control
 	{
 		get
 		{
-			int num = Math.Min(((Control)this).Width, ((Control)this).Height);
-			return new Rectangle((((Control)this).Width - num) / 2, (((Control)this).Height - num) / 2, num, num);
+			int num = Math.Min(this.Width, this.Height);
+			return new Rectangle((this.Width - num) / 2, (this.Height - num) / 2, num, num);
 		}
 	}
 
@@ -27,8 +27,8 @@ internal class InkCanvas : Control
 	{
 		this.DoubleBuffered = true;
 		this.ResizeRedraw = true;
-		((Control)this).Cursor = Cursors.Cross;
-		((Control)this).BackColor = Ink.Black;
+		this.Cursor = Cursors.Cross;
+		this.BackColor = Ink.Black;
 	}
 
 	private Point ToSkin(Point p)
@@ -39,49 +39,43 @@ internal class InkCanvas : Control
 
 	protected override void OnMouseDown(MouseEventArgs e)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Invalid comparison between Unknown and I4
 		base.OnMouseDown(e);
 		if ((int)e.Button == 1048576 && Canvas.Contains(e.Location))
 		{
-			((Control)this).Capture = true;
+			this.Capture = true;
 			anchor = ToSkin(e.Location);
 			Area = Rectangle.Empty;
 			Changed();
-			((Control)this).Invalidate();
+			this.Invalidate();
 		}
 	}
 
 	protected override void OnMouseMove(MouseEventArgs e)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Invalid comparison between Unknown and I4
 		base.OnMouseMove(e);
-		if (((Control)this).Capture && (int)e.Button == 1048576)
+		if (this.Capture && (int)e.Button == 1048576)
 		{
 			Point point = ToSkin(e.Location);
 			Area = new Rectangle(Math.Min(point.X, anchor.X), Math.Min(point.Y, anchor.Y), Math.Abs(point.X - anchor.X), Math.Abs(point.Y - anchor.Y));
 			Changed();
-			((Control)this).Invalidate();
+			this.Invalidate();
 		}
 	}
 
 	protected override void OnMouseUp(MouseEventArgs e)
 	{
 		base.OnMouseUp(e);
-		((Control)this).Capture = false;
+		this.Capture = false;
 	}
 
 	protected override void OnPaint(PaintEventArgs e)
 	{
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Expected O, but got Unknown
 		Rectangle canvas = Canvas;
 		if (Skin == null)
 		{
 			return;
 		}
-		e.Graphics.DrawImage((Image)(object)Skin, canvas);
+		e.Graphics.DrawImage(Skin, canvas);
 		if (Area.Width <= 0 || Area.Height <= 0)
 		{
 			return;
