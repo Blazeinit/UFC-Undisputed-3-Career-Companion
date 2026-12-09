@@ -87,7 +87,7 @@ internal static class Package
 			using (RegistryKey registryKey2 = Registry.CurrentUser.CreateSubKey(text4))
 			{
 				registryKey2.SetValue("DisplayName", "UFC Undisputed 3 Career Companion");
-				registryKey2.SetValue("DisplayVersion", "1.0.5");
+				registryKey2.SetValue("DisplayVersion", UFC3Editor.AppInfo.Version);
 				registryKey2.SetValue("DisplayIcon", text);
 				registryKey2.SetValue("InstallLocation", Path.GetDirectoryName(text));
 				registryKey2.SetValue("UninstallString", "\"" + text + "\" --uninstall");

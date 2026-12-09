@@ -279,7 +279,7 @@ public partial class EditorForm
 		add(folder, 34);
 		Action<Control, int> action4 = add;
 		Label val6 = new Label();
-		val6.Text = "COMPANION    V1.0.5";
+		val6.Text = "COMPANION    V" + AppInfo.Version;
 		val6.Dock = (DockStyle)5;
 		val6.TextAlign = (ContentAlignment)16;
 		val6.Padding = new Padding(18, 0, 0, 0);

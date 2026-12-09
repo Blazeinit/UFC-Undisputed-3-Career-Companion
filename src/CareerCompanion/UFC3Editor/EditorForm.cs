@@ -476,7 +476,7 @@ public partial class EditorForm : Form
 		}
 		Studio.Dark(this);
 		this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-		this.Text = "UFC Undisputed 3 Career Companion v1.0.5";
+		this.Text = AppInfo.Name + " v" + AppInfo.Version;
 		this.MinimumSize = new Size(1100, 725);
 		Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
 		this.Size = new Size(Math.Min(1340, workingArea.Width - 24), Math.Min(920, workingArea.Height - 24));

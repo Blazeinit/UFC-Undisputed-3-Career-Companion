@@ -33,7 +33,7 @@ internal static class Biography
 		using (WebClient webClient = new WebClient())
 		{
 			webClient.Encoding = Encoding.UTF8;
-			webClient.Headers["User-Agent"] = "UndisputedCareerCompanion/1.0.5 (user-requested fighter biography)";
+			webClient.Headers["User-Agent"] = "UndisputedCareerCompanion/" + AppInfo.Version + " (user-requested fighter biography)";
 			string[] array = new string[3] { "", " (fighter)", " (mixed martial artist)" };
 			foreach (string text in array)
 			{

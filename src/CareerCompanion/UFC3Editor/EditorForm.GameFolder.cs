@@ -93,7 +93,7 @@ public partial class EditorForm
 				string text2 = Standalone.Active(root);
 				string text3 = ((text2 == "Current mods") ? root : Standalone.Folder(root, text2));
 				string path3 = Binary.Target(text3, "DAT\\stage\\u3cc-venue.txt");
-				MessageBox.Show(this, "UFC Undisputed 3 Career Companion 1.0.5   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
+				MessageBox.Show(this, AppInfo.Name + " " + AppInfo.Version + "   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
 			});
 		});
 		menu.Items.Add("Use default Recomp folder", null, delegate
@@ -171,7 +171,7 @@ public partial class EditorForm
 		root = text;
 		PlatformControls();
 		rootBox.Text = root;
-		edition.Text = (Binary.Reborn(root) ? "REBORN  1.1    /    V1.0.5" : "RECOMP    /    V1.0.5");
+		edition.Text = (Binary.Reborn(root) ? "REBORN  1.1    /    V" + AppInfo.Version : "RECOMP    /    V" + AppInfo.Version);
 		loading = true;
 		try
 		{
