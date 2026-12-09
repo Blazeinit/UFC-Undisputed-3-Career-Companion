@@ -52,9 +52,8 @@ public partial class EditorForm
 		Control.ControlCollection controls = val6.Controls;
 		Label val7 = new Label();
 		val7.Text = "SOCIAL FEED";
-		val7.UseCompatibleTextRendering = true;
 		val7.ForeColor = Ink.Light;
-		val7.Font = Theme.DisplayFont(17f);
+		Theme.UseDisplay(val7, 17f);
 		val7.Dock = (DockStyle)3;
 		val7.Width = 180;
 		val7.TextAlign = (ContentAlignment)16;

@@ -239,6 +239,8 @@ public partial class EditorForm
 		smoothPanel4.BackColor = Ink.Card;
 		breakdownPanel = smoothPanel4;
 		breakdownPanel.Paint += new PaintEventHandler(DrawWinBreakdown);
+		breakdownPanel.MouseClick += ClickRival;
+		breakdownPanel.MouseMove += HoverRival;
 		results.Controls.Add(breakdownPanel, 0, 2);
 		val4.Controls.Add(results, 1, 2);
 		storyButton = Btn("Edit profile", delegate
@@ -562,6 +564,7 @@ public partial class EditorForm
 	{
 		int width = breakdownPanel.Width;
 		int height = breakdownPanel.Height;
+		rivalHits.Clear();
 		if (height < 50 || width < 40 || careerSeason == null)
 		{
 			return;
@@ -833,10 +836,43 @@ public partial class EditorForm
 			select new KeyValuePair<string, int[]>(name, h)).Take(3).ToList();
 	}
 
+	/// <summary>Where each rival was drawn, so a click can open their latest fight card.</summary>
+	private readonly List<KeyValuePair<Rectangle, string>> rivalHits = new List<KeyValuePair<Rectangle, string>>();
+
+	private void ClickRival(object sender, MouseEventArgs e)
+	{
+		foreach (KeyValuePair<Rectangle, string> hit in rivalHits)
+		{
+			if (!hit.Key.Contains(e.Location))
+			{
+				continue;
+			}
+			foreach (DataGridViewRow row in fightHistory.Rows)
+			{
+				if (Convert.ToString(row.Cells[1].Value) == hit.Value)
+				{
+					cardRow = row.Index;
+					fightHistory.ClearSelection();
+					row.Selected = true;
+					fightHistory.FirstDisplayedScrollingRowIndex = row.Index;
+					ShowFightCard(show: true);
+					status.Text = "Latest fight with " + hit.Value + ". The card shows your head-to-head record.";
+					return;
+				}
+			}
+		}
+	}
+
+	private void HoverRival(object sender, MouseEventArgs e)
+	{
+		breakdownPanel.Cursor = (rivalHits.Any((KeyValuePair<Rectangle, string> h) => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default);
+	}
+
 	private void DrawRivals(Graphics g, Rectangle r)
 	{
 		Ink.Fill(g, Ink.Line, r.X - 10, r.Y + 12, 1, r.Height - 24);
 		Theme.Text(g, "RIVALS", Theme.Label, 13f, Ink.Dim, new RectangleF(r.X, r.Y + 8, r.Width, 16f), StringAlignment.Near, 1f);
+		rivalHits.Clear();
 		List<KeyValuePair<string, int[]>> rivals = Rivals();
 		if (rivals.Count == 0)
 		{
@@ -851,6 +887,7 @@ public partial class EditorForm
 			int[] h = rivals[i].Value;
 			DrawChip(g, h[3], new Rectangle(r.X, y + (line - 18) / 2, 18, 18));
 			Theme.Text(g, rivals[i].Key.ToUpperInvariant(), Theme.Heading, 15f, Ink.Light, new RectangleF(r.X + 26, y, r.Width - 90, line), StringAlignment.Near, 0.4f);
+			rivalHits.Add(new KeyValuePair<Rectangle, string>(new Rectangle(r.X, y, r.Width, line), rivals[i].Key));
 			Theme.Text(g, h[0] + "-" + h[1] + "-" + h[2], Theme.Display, 17f, (h[1] > h[0]) ? Studio.Hot : Ink.Light, new RectangleF(r.Right - 64, y, 64f, line), StringAlignment.Far);
 		}
 	}
@@ -1328,7 +1365,7 @@ public partial class EditorForm
 			}
 		}
 		string text3 = (flag ? PredictionLine() : "");
-		string text4 = ((text3 != "") ? ("YOUR PREDICTION    /    " + text3) : ((fightHistory.Rows.Count == 0) ? "CAREER DEBUT" : ((num7 + num8 + num9 > ((!flag) ? 1 : 0)) ? ("HEAD TO HEAD    /    " + num7 + "–" + num8 + "–" + num9) : "Select a fight in history to see its card")));
+		string text4 = ((text3 != "") ? ("YOUR PREDICTION    /    " + text3) : ((fightHistory.Rows.Count == 0) ? "CAREER DEBUT" : ((num7 + num8 + num9 > 0) ? ("HEAD TO HEAD    /    " + num7 + "–" + num8 + "–" + num9) : "Select a fight in history to see its card")));
 		Ink.Type(g, text4, "Segoe UI", 12f, Ink.Dim, new Rectangle(4, h - 25, w - 8, 21), 0, align);
 	}
 

@@ -136,6 +136,16 @@ internal static class Theme
 		return Display.Embedded ? new Font(Display.Family, points * 1.1f, Display.Style) : new Font("Impact", points);
 	}
 
+	/// <summary>
+	/// Gives a label the display face. Labels then draw through GDI+, which always sees the embedded
+	/// font; plain GDI only finds it if registering the font with Windows succeeded.
+	/// </summary>
+	internal static void UseDisplay(System.Windows.Forms.Label label, float points)
+	{
+		label.Font = DisplayFont(points);
+		label.UseCompatibleTextRendering = Display.Embedded;
+	}
+
 	/// <summary>True for characters Barlow draws; anything else goes to the symbol font.</summary>
 	private static bool Covered(char c)
 	{
