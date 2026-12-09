@@ -239,7 +239,7 @@ public partial class EditorForm
 		breakdownPanel.Paint += new PaintEventHandler(DrawWinBreakdown);
 		results.Controls.Add(breakdownPanel, 0, 2);
 		val4.Controls.Add(results, 1, 2);
-		storyButton = Btn("Edit backstory", delegate
+		storyButton = Btn("Edit profile", delegate
 		{
 			Guard(EditBackstory);
 		});

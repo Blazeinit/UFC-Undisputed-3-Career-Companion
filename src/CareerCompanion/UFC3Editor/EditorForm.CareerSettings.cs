@@ -244,10 +244,13 @@ public partial class EditorForm
 		int num = EffectiveCareerFights();
 		bool viaRecomp = num > 0 && num != CareerLength.Count(paramSource);
 		lengthInfo.Text = ((num == 0) ? "Unsupported schedule" : ("Current limit   /   " + num + " fights" + (viaRecomp ? " (Recomp setting)" : "") + ((fighter != null && fighter.Career) ? ("        " + fighter.Name + "   /   Year " + (fighter.Caf[119277] + 1)) : "")));
+		bool recomp = RecompCareerLength();
 		for (int i = 0; i < lengths.Length; i++)
 		{
+			int fights = CareerLength.Presets[i];
 			lengths[i].Enabled = num > 0;
-			lengths[i].Checked = num == CareerLength.Presets[i];
+			lengths[i].Checked = num == fights;
+			lengths[i].Text = fights + " FIGHTS\n" + fights / 4 + " years" + ((i == 0) ? "   /   Original" : ((recomp && Array.IndexOf(RecompConfig.RecompLengths, fights) >= 0) ? "   /   Recomp" : ""));
 		}
 		PreviewLength();
 	}

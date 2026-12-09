@@ -85,6 +85,23 @@ public partial class EditorForm
 	[DllImport("user32.dll", SetLastError = true)]
 	private static extern bool RegisterHotKey(IntPtr h, int id, uint mods, uint key);
 
+	/// <summary>Registers a global hotkey; false when it is taken or the platform has no such API.</summary>
+	private static bool TryRegisterHotKey(IntPtr h, int id, uint mods, uint key)
+	{
+		try
+		{
+			return RegisterHotKey(h, id, mods, key);
+		}
+		catch (EntryPointNotFoundException)
+		{
+			return false;
+		}
+		catch (DllNotFoundException)
+		{
+			return false;
+		}
+	}
+
 	[DllImport("user32.dll")]
 	private static extern bool UnregisterHotKey(IntPtr h, int id);
 
@@ -127,15 +144,15 @@ public partial class EditorForm
 		{
 			if (!Environment.GetCommandLineArgs().Contains("--preview"))
 			{
-				hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16390u, 85u);
+				hotkeysRegistered = TryRegisterHotKey(this.Handle, 17713, 16390u, 85u);
 				if (!hotkeysRegistered)
 				{
-					hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16390u, 121u);
+					hotkeysRegistered = TryRegisterHotKey(this.Handle, 17713, 16390u, 121u);
 					hud.Text = (hotkeysRegistered ? "Overlay  Ctrl ⇧ F10" : "Overlay");
 				}
 				if (!hotkeysRegistered)
 				{
-					hotkeysRegistered = RegisterHotKey(this.Handle, 17713, 16389u, 120u);
+					hotkeysRegistered = TryRegisterHotKey(this.Handle, 17713, 16389u, 120u);
 					if (hotkeysRegistered)
 					{
 						hud.Text = "Overlay  Shift Alt F9";

@@ -45,6 +45,23 @@ internal sealed class Integration : NativeWindow, IDisposable
 	[DllImport("user32.dll")]
 	private static extern bool RegisterHotKey(IntPtr hwnd, int id, uint mods, uint key);
 
+	/// <summary>Registers a global hotkey; false when it is taken or the platform has no such API.</summary>
+	private static bool TryRegisterHotKey(IntPtr h, int id, uint mods, uint key)
+	{
+		try
+		{
+			return RegisterHotKey(h, id, mods, key);
+		}
+		catch (EntryPointNotFoundException)
+		{
+			return false;
+		}
+		catch (DllNotFoundException)
+		{
+			return false;
+		}
+	}
+
 	[DllImport("user32.dll")]
 	private static extern bool UnregisterHotKey(IntPtr hwnd, int id);
 
@@ -189,7 +206,7 @@ internal sealed class Integration : NativeWindow, IDisposable
 		val2.Caption = "Undisputed Career Companion helper";
 		val2.Parent = new IntPtr(-3);
 		this.CreateHandle(val2);
-		registered = RegisterHotKey(this.Handle, 413, 16390u, 74u);
+		registered = TryRegisterHotKey(this.Handle, 413, 16390u, 74u);
 		tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 		tray.Text = (registered ? "Career Companion   /   Ctrl+Shift+J" : "Career Companion   /   Double-click to open");
 		menu.Items.Add("Open Career Companion", null, delegate

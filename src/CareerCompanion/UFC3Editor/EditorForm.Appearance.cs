@@ -1127,7 +1127,7 @@ public partial class EditorForm
 		{
 			(monitor).Dispose();
 		};
-		TableLayoutPanel val2 = Tab("Body & head", "Created fighters only. Open My Fighter before entering Customize.\nLeave this editor open for automatic reset. Test original Options disables Recomp sliders until restored.");
+		TableLayoutPanel val2 = Tab("Body & head", "Created fighters only. Open My Fighter before entering Customize.\nLeave this editor open for automatic reset.");
 		TableLayoutPanel val3 = new TableLayoutPanel();
 		val3.Dock = (DockStyle)5;
 		val3.RowCount = 5;
