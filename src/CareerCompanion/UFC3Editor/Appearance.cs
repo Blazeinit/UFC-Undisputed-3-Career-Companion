@@ -46,8 +46,6 @@ internal static class Appearance
 
 	private const string Original = "AA67B160E29378ECD23572C5DA50C286722B1113EB922224333EF25012AAB2BE";
 
-	private const string Build = "198E4F7BD7C7BFD249957BEB1E6CC86FCAAAA1ED6E2E7A9085ADA1AE24F3B36E";
-
 	private static int sessionId;
 
 	private static DateTime sessionStart;
@@ -66,16 +64,13 @@ internal static class Appearance
 		{
 			Binary.Require(processesByName.Length == 1, "Open one Recomp career at My Fighter.");
 			Process process = processesByName[0];
-			string fullPath = Path.GetFullPath(Path.Combine(root, "ufc3.exe"));
-			Binary.Require(string.Equals(process.MainModule.FileName, fullPath, StringComparison.OrdinalIgnoreCase), "Choose the running Recomp folder.");
-			string text = Binary.Hex(File.ReadAllBytes(fullPath));
-			Binary.Require(text == "198E4F7BD7C7BFD249957BEB1E6CC86FCAAAA1ED6E2E7A9085ADA1AE24F3B36E" || text == "A074037439D846B4626C473614EC92634521C275E580E289B794ADBF3B099FF2", "Unknown Recomp build. Close it to edit shorts.");
+			GameProcess.RequireGame(root, process);
 			DateTime started = process.StartTime.ToUniversalTime();
 			IntPtr intPtr = OpenProcess(4112, inherit: false, process.Id);
 			Binary.Require(intPtr != IntPtr.Zero, "Cannot read Career. Run both apps at the same privilege level.");
 			try
 			{
-				Inspect(intPtr, GuestBase(root, started), f);
+				Inspect(intPtr, GameProcess.GuestBase(intPtr, root, started), f);
 				return started.Ticks;
 			}
 			finally
@@ -144,38 +139,10 @@ internal static class Appearance
 	internal static long Locate(IntPtr h, long virtualBase)
 	{
 		Binary.Require(virtualBase >= 4294967296L && (virtualBase & 0xFFFF) == 0, "Invalid guest memory base.");
-		long num = checked(virtualBase + 2201110728u);
+		long num = checked(virtualBase + GuestAddress.AppearanceMenu);
 		Binary.Require(VirtualQueryEx(h, num, out var region, 48L) == 48 && region.State == 4096 && (region.Protect & 0x100) == 0 && (region.Protect & 0xCCu) != 0 && region.Address + region.Length >= num + 5420, "The guest menu is not ready. Wait for the main menu and retry.");
 		Flags(Read(h, num));
 		return num;
-	}
-
-	internal static long GuestBase(string root, DateTime started)
-	{
-		DirectoryInfo directoryInfo = new DirectoryInfo(Path.Combine(root, "logs"));
-		if (directoryInfo.Exists)
-		{
-			foreach (FileInfo item in from f in directoryInfo.GetFiles("ufc3*.log")
-				where f.LastWriteTimeUtc >= started.AddSeconds(-5.0)
-				orderby f.LastWriteTimeUtc descending
-				select f)
-			{
-				using StreamReader streamReader = new StreamReader(new FileStream(item.FullName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
-				for (int i = 0; i < 4096; i++)
-				{
-					if (streamReader.EndOfStream)
-					{
-						break;
-					}
-					Match match = Regex.Match(streamReader.ReadLine() ?? "", "Guest memory arena mapped: virtual base 0x([A-Fa-f0-9]+), physical base");
-					if (match.Success)
-					{
-						return Convert.ToInt64(match.Groups[1].Value, 16);
-					}
-				}
-			}
-		}
-		return 4294967296L;
 	}
 
 	internal static void Toggle(IntPtr h, long address, bool enabled, bool careerOnly = false)
@@ -269,7 +236,7 @@ internal static class Appearance
 	private static string Scene(IntPtr h, long arena)
 	{
 		byte[] array = new byte[4];
-		if (!ReadProcessMemory(h, arena + 2202294520u, array, 4L, out var done) || done != 4)
+		if (!ReadProcessMemory(h, arena + GuestAddress.Scene, array, 4L, out var done) || done != 4)
 		{
 			return "";
 		}
@@ -351,17 +318,16 @@ internal static class Appearance
 
 	internal static string Run(string root, Fighter fighter, bool enabled)
 	{
-		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock require Recomp 1.2.2. Use saved fighter edits with Xenia closed.");
-		string fullPath = Path.GetFullPath(Path.Combine(root, "ufc3.exe"));
+		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock need the native Recomp. Use saved fighter edits with Xenia closed.");
 		Process[] processesByName = Process.GetProcessesByName("ufc3");
 		Binary.Require(processesByName.Length == 1, "Open Career > My Fighter in one copy of UFC Undisputed 3.");
 		using Process process = processesByName[0];
-		Binary.Require(string.Equals(process.MainModule.FileName, fullPath, StringComparison.OrdinalIgnoreCase) && Binary.Hex(File.ReadAllBytes(fullPath)) == "198E4F7BD7C7BFD249957BEB1E6CC86FCAAAA1ED6E2E7A9085ADA1AE24F3B36E", "This unlock supports only the original selected v1.2.2 executable.");
+		GameProcess.RequireGame(root, process);
 		IntPtr intPtr = OpenProcess(4152, inherit: false, process.Id);
 		Binary.Require(intPtr != IntPtr.Zero, "Cannot access UFC Undisputed 3. Run the editor and game at the same privilege level.");
 		try
 		{
-			long num = GuestBase(root, process.StartTime.ToUniversalTime());
+			long num = GameProcess.GuestBase(intPtr, root, process.StartTime.ToUniversalTime());
 			long num2 = Locate(intPtr, num);
 			if (enabled)
 			{
@@ -377,7 +343,7 @@ internal static class Appearance
 			Toggle(intPtr, num2, enabled, careerOnly: true);
 			sessionId = (enabled ? process.Id : 0);
 			sessionStart = process.StartTime.ToUniversalTime();
-			sessionBase = num2 - 2201110728u;
+			sessionBase = num2 - GuestAddress.AppearanceMenu;
 			leftMain = false;
 			return result;
 		}
@@ -390,7 +356,7 @@ internal static class Appearance
 	private static byte[] Bytes(IntPtr h, long arena, long ptr, int count)
 	{
 		byte[] array = new byte[count];
-		Binary.Require(ptr >= 65536 && ptr + count <= 4294967296L && ReadProcessMemory(h, arena + ptr, array, count, out var done) && done == count, "Return to Career > My Fighter and wait for it to finish loading.");
+		Binary.Require(ptr >= 65536 && ptr + count <= GuestAddress.Limit && ReadProcessMemory(h, arena + ptr, array, count, out var done) && done == count, "Return to Career > My Fighter and wait for it to finish loading.");
 		return array;
 	}
 
@@ -404,8 +370,8 @@ internal static class Appearance
 		try
 		{
 			Func<long, long> func = (long p) => Word(h, arena, p);
-			long num = func(2202294520L);
-			long num2 = func(2201343136L);
+			long num = func(GuestAddress.Scene);
+			long num2 = func(GuestAddress.CareerManager);
 			return func(num) == 2182059168u && func(num + 108) == 4 && func(func(num + 16)) == 2182206320u && func(num2) == 2181104428u && func(func(num2 + 16) + 4) == 5;
 		}
 		catch (InvalidDataException)
@@ -418,10 +384,10 @@ internal static class Appearance
 	{
 		Binary.Require(fighter != null && fighter.Career && AtMyFighter(h, arena), "Open Career > My Fighter. Stay on that screen, outside Customize, training and fights.");
 		Func<long, long> func = (long p) => Word(h, arena, p);
-		long num = func(2201343136L);
+		long num = func(GuestAddress.CareerManager);
 		long num2 = func(num + 20);
 		long num3 = func(num2 + 4);
-		long num4 = func(2203546680L);
+		long num4 = func(GuestAddress.CareerFighter);
 		Binary.Require(func(num2) == 2181104512u && func(num3) == 2181104768u, "Unsupported career player layout.");
 		byte[] b = Bytes(h, arena, num4 + 179188, 87);
 		uint num5 = Binary.U32(fighter.Caf, 179188);
@@ -458,18 +424,17 @@ internal static class Appearance
 
 	internal static Ratings Live(string root, Fighter f, Ratings prev = null, byte[] next = null)
 	{
-		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock require Recomp 1.2.2. Use saved fighter edits with Xenia closed.");
+		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock need the native Recomp. Use saved fighter edits with Xenia closed.");
 		Process[] processesByName = Process.GetProcessesByName("ufc3");
 		Binary.Require(processesByName.Length == 1, "Start one copy of Recomp and open Career > My Fighter.");
 		using Process process = processesByName[0];
-		string fullPath = Path.GetFullPath(Path.Combine(root, "ufc3.exe"));
-		Binary.Require(string.Equals(process.MainModule.FileName, fullPath, StringComparison.OrdinalIgnoreCase) && Binary.Hex(File.ReadAllBytes(fullPath)) == "198E4F7BD7C7BFD249957BEB1E6CC86FCAAAA1ED6E2E7A9085ADA1AE24F3B36E", "Unsupported game executable.");
+		GameProcess.RequireGame(root, process);
 		long ticks = process.StartTime.ToUniversalTime().Ticks;
 		IntPtr intPtr = OpenProcess((next == null) ? 4112 : 4152, inherit: false, process.Id);
 		Binary.Require(intPtr != IntPtr.Zero, "Unable to access the game. Run both programs at the same privilege level.");
 		try
 		{
-			long arena = GuestBase(root, process.StartTime.ToUniversalTime());
+			long arena = GameProcess.GuestBase(intPtr, root, process.StartTime.ToUniversalTime());
 			Ratings ratings = Inspect(intPtr, arena, f);
 			ratings.Pid = process.Id;
 			ratings.Start = ticks;
