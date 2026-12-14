@@ -46,7 +46,7 @@ length comes from `ufc3.toml` instead.
 - [x] In game, the sleeve shows on the left arm, in place, with clean edges.
 - [x] Swap sides puts it on the right arm instead; Draw a box works with
       Houston Alexander (#066, older layout). (Checked in the studio preview
-      with 1.2.0; not yet saved and seen in game.)
+      with 1.0.7; not yet saved and seen in game.)
 - [ ] Restore backup removes it again. (The backup and restore path is the
       one the self-test checks on copies, including the career round trip.)
 - [x] Live: with the game on Select Fighter, tick Live in game and change a
@@ -66,18 +66,18 @@ mode (career builds its skins from shared parts). For career:
       showed every compress finished before the career loaded). Customize →
       Finished re-bakes `CAFTEX.DAT` from the shared skin, which is what wiped
       studio-only ink earlier (the game wrote CAFTEX.DAT at 10:23:31).
-- [ ] 1.2.1: tattoo studio with **Keep after in-game Customize** ticked (game
+- [ ] 1.0.7: tattoo studio with **Keep after in-game Customize** ticked (game
       closed) → Save. Then in game: a career fight and Customize → Finished
       both still show the ink. (The fight itself wasn't checked: scheduling one
       changes the career.)
-- [ ] 1.2.2: Gear → pick a design → Save shorts with "Keep after Customize"
+- [ ] 1.0.7: Gear → pick a design → Save shorts with "Keep after Customize"
       ticked (game closed). In game, Customize → Finished keeps the design and
       a career fight shows it.
-- [x] 1.2.2: restoring a shared-skin backup made a 1.4 MB backup of its own
+- [x] 1.0.7: restoring a shared-skin backup made a 1.4 MB backup of its own
       (was 369 MB); `--self-test … full` checks the round trip.
 - [ ] Tattoo studio with nothing ticked → Career mode… removes career ink;
       Restore backup puts the previous shared archive back. The file side is
-      checked by `--self-test … full` ("Career round trip: …"); before 1.2.0
+      checked by `--self-test … full` ("Career round trip: …"); before 1.0.7
       removal rebuilt from the mods copy and could not take ink off.
 
 ## Shorts
@@ -94,7 +94,7 @@ mode (career builds its skins from shared parts). For career:
       venue loads. (Played with Strikeforce on 2026-12-10; the arena build's
       logs show full fights at 60 fps.)
 - [ ] Remove arena patch, then Launch game (WFA): the game starts with the
-      mod pack loaded. Before 1.2.0 this launch started the game stock
+      mod pack loaded. Before 1.0.7 this launch started the game stock
       (`mods_enabled = false` in the log) and a modded career crashed at the
       first match.
 
@@ -103,7 +103,7 @@ mode (career builds its skins from shared parts). For career:
 - [x] The Companion costs almost nothing while you play: 0.2% of one core
       with the window open, 0% as the background helper; the save watch only
       checks file dates.
-- [x] The in-game overlay is fully opaque once shown (1.2.0), so Windows
+- [x] The in-game overlay is fully opaque once shown (1.0.7), so Windows
       doesn't blend it into every game frame.
 - FPS dips to 30–45 come from the game itself while it builds new render
   surfaces (intros, replays, between rounds) at `resolution_scale = 2`;
@@ -120,13 +120,13 @@ mode (career builds its skins from shared parts). For career:
       no "unsaved" question unless you really changed a rating, move, camp,
       new-career value or realism rule (it then names what is unsaved).
 
-## Switch game (1.3.0)
+## Switch game (1.0.7)
 
 - [x] Switch game lists Recomp 1.3.1, Reborn 1.1 (Xenia) and Reborn 1.1
       (UFC3MONS); switching through all three and back loads each one.
 - [x] On copies, in both Reborn layouts: ratings, shop, tattoos, shared skin
       and Restore backup (`--edition-test`).
-- [x] 1.3.1: thumbnails Xenia saved as noise show the fighter's initial
+- [x] 1.0.7: thumbnails Xenia saved as noise show the fighter's initial
       instead, in every game.
 - [ ] UFC3MONS lists Aaron Alvarez and Jason Kendall (copied from the Xenia
       saves on 2026-12-14) and loads their careers.

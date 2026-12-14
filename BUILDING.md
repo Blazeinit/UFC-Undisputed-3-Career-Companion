@@ -90,7 +90,7 @@ Everything is in `src/CareerCompanion/UFC3Editor`.
 | Moves and gear | `MoveCatalog.cs`, `Move.cs`, `Roster.cs`, `Donor.cs`, `Camps.cs`, `Shop.cs`, `Shorts.cs`, `TattooInk.cs` |
 | Packaging | `Package.cs` (installer, uninstaller), `Integration.cs` (background watcher, hotkeys), `Standalone.cs` |
 | Look and navigation | `Theme.cs` (fonts, text and strap drawing), `Ink.cs` and `Studio.cs` (palette and artwork), `Banner.cs` (fighter header), `RailButton.cs`, `ActionButton.cs`, `EditorForm.Navigation.cs` (page list, Ctrl+K, back and forward) |
-| Product name and version | `AppInfo.cs` (every shipped change gets a new version: 1.2.0 → 1.2.1) |
+| Product name and version | `AppInfo.cs` (every shipped change gets a new version: 1.0.7 → 1.0.8) |
 
 ## Games and the switcher
 
@@ -222,10 +222,10 @@ career skins at runtime from shared parts in `DAT\caf\cafdata_yz.mpc` (see the
   compressed back into their slots (`Shorts.PutPart`). The game's Customize
   screen (career included) builds the body from these parts, and Finished
   re-bakes `CAFTEX.DAT` from them, which drops ink that only `CAFTEX.DAT` had.
-  So since 1.2.1 the tattoo studio's Save writes the same ink to both files in
+  So since 1.0.7 the tattoo studio's Save writes the same ink to both files in
   one transaction ("Keep after in-game Customize", on by default, game closed).
 * Shorts: `texture\tt0\<cut>\trd.dds` per shorts cut (`Shorts.Style` reads the
-  fighter's cut; it must be a basic cut). Since 1.2.2, Gear → Save shorts with
+  fighter's cut; it must be a basic cut). Since 1.0.7, Gear → Save shorts with
   "Keep after Customize" ticked (game closed) writes the design there too, in
   the same transaction as `CAFTEX.DAT`. A design that compresses past the
   slot has its alpha (gloss) flattened per block, then its lowest colour bits
