@@ -615,7 +615,7 @@ internal class Shorts
 		return num.ToString("D5");
 	}
 
-	private static uint Adler(byte[] data)
+	internal static uint Adler(byte[] data)
 	{
 		uint num = 1u;
 		uint num2 = 0u;

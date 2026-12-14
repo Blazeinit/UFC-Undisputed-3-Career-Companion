@@ -116,6 +116,15 @@ root folder; saves, backups and settings live under that root and never mix.
   Reborn editions that use it. Manual snapshots hold `Packages`, not the whole
   profile path, because Windows paths get too long otherwise (`App.config`
   turns on long paths).
+* Fix fighter cards (`FighterCards.cs`) redraws the career news and matchup
+  pictures in `eventinterface.mpc` that still show the 2012 fighter of a slot.
+  `FighterModel.cs` reads the fighter models (Yuke's YOBJ, big-endian) and
+  draws them; `Pixels.cs` has the DXT conversions. Each fighter has three views
+  and any of them can be wrong, so check all three when changing the list. The
+  originals go in `UFC3-Editor-Settings\originals\fighter cards`, beside
+  `fixed.txt` with the hashes of the written files. A few models use a texture
+  compression ("MCT2") that isn't decoded; those cards come from another slot
+  or the original game.
 * Not on Reborn: Arenas & events, roster careers
   (its career index is version 8). UFC3MONS's ISO source isn't supported:
   its game files stay inside the ISO.

@@ -132,6 +132,15 @@ mode (career builds its skins from shared parts). For career:
       saves on 2026-12-14) and loads their careers.
 - [ ] Launch game starts UFC3MONS, and Xenia for Reborn.
 - [ ] In game on Reborn: a rating edit and a tattoo show.
+
+## Fighter cards (1.0.10)
+
+- [x] On a copy: 282 cards and 3 faces made, right cards untouched, undo
+      byte for byte (`--edition-test`, `--unit-test`).
+- [ ] In the app: Switch game > Fix fighter cards, cancel halfway, finish, undo.
+- [ ] In game: Alex Pereira and Anthony Smith look right facing both ways in
+      matchups and career news.
+
 ## Reborn (1.0.9)
 
 - [x] On copies, both layouts: career length snapshot, change and restore;

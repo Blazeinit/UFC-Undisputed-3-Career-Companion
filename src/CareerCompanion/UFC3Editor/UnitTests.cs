@@ -56,6 +56,7 @@ internal static partial class UnitTests
 			GameFolderMemory(temp);
 			Editions(temp);
 			Updates(temp);
+			Cards(temp);
 		}
 		catch (Exception ex)
 		{

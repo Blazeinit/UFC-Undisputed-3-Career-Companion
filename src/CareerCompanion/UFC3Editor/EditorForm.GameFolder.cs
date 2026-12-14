@@ -214,7 +214,8 @@ public partial class EditorForm
 		});
 		if (Binary.Reborn(root))
 		{
-			menu.Items.Add("Career magazine artwork...", null, delegate { Guard(MagazineOptions); });
+			menu.Items.Add("Fix fighter cards…", null, delegate { Guard(() => CardsDialog(null)); });
+			menu.Items.Add("Career magazine artwork…", null, delegate { Guard(MagazineOptions); });
 		}
 		if (GameEdition.Kind(root) == GameKind.Reborn)
 		{

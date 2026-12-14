@@ -103,6 +103,11 @@ public static partial class Tests
 				Check(Binary.Same(File.ReadAllBytes(magazine),File.ReadAllBytes(Binary.Asset(game,Magazine.Asset))),name + ": Reborn magazine restored");
 			}
 
+			if (!mons)
+			{
+				FixCards(game, root, roster);
+			}
+
 			// Shared game files: the CRED shop.
 			string shop = Binary.Target(root, "DAT\\shop\\CredShop.pac");
 			byte[] prices = File.ReadAllBytes(shop);
@@ -158,6 +163,30 @@ public static partial class Tests
 				Directory.Delete(top, recursive: true);
 			}
 		}
+	}
+
+	/// <summary>Fighter cards from the real fighter models, on a copy of the picture files (about 1 GB while it runs).</summary>
+	private static void FixCards(string game, string root, Roster roster)
+	{
+		string source = Path.Combine(GameEdition.RebornFolder(game), "DAT\\menu\\Textures");
+		string target = Path.Combine(GameEdition.RebornFolder(root), "DAT\\menu\\Textures");
+		Directory.CreateDirectory(Path.Combine(target, "facepack"));
+		foreach (string item in new string[5] { "eventinterface.mpc", "facepack\\fighterFace.pac", "facepack\\fc008.dds", "facepack\\fc117.dds", "facepack\\fc118.dds" })
+		{
+			File.Copy(Path.Combine(source, item), Path.Combine(target, item));
+		}
+		string[] files = Directory.GetFiles(target, "*", SearchOption.AllDirectories);
+		string[] hashes = files.Select(FighterCards.Hash).ToArray();
+		CardArchive before = new CardArchive(Path.Combine(source, "eventinterface.mpc"));
+		// O'Malley keeps his skin in a shorts slot, 1006 copies Machida (23) and Aspinall (13) is not on the list.
+		FighterCards.Result result = FighterCards.Fix(root, roster.NamesById, null, null, checkGame: false, only: new int[6] { 118, 150, 10, 23, 1006, 13 }, models: GameEdition.RebornFolder(game));
+		CardArchive after = new CardArchive(Path.Combine(target, "eventinterface.mpc"));
+		Check(result.Cards == 5 && result.Skipped.Count == 0 && result.Faces == 1, "Cards: " + result.Cards + " real fighters drawn from their models");
+		Pixels smith = Pixels.FromDds(after.Get(118, "01.dds"));
+		Check(smith.Data[3] == 0 && smith.Data[(150 * 512 + 256) * 4 + 3] == 255, "Cards: the fighter stands in the middle of a see-through card");
+		Check(Binary.Same(Binary.Slice(after.Get(1006, "02.dds"), 128, 262144), Binary.Slice(after.Get(23, "02.dds"), 128, 262144)) && Binary.Same(after.Get(13, "00.dds"), before.Get(13, "00.dds")), "Cards: an alternate slot follows the main one and right cards stay");
+		FighterCards.Restore(root, checkGame: false);
+		Check(files.Select(FighterCards.Hash).SequenceEqual(hashes), "Cards: undo puts the real files back byte for byte");
 	}
 
 	private static bool StandardInk(Shorts shorts)
