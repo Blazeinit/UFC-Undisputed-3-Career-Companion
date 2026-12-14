@@ -96,6 +96,22 @@ internal static class Package
 		}
 	}
 
+	/// <summary>After an update: the installed edition's entry in Windows' app list shows the new version.</summary>
+	internal static void NoteVersion(string root)
+	{
+		try
+		{
+			using RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\U3CC-" + Key(root), writable: true);
+			if (registryKey != null && string.Equals(registryKey.GetValue("InstallLocation") as string, Path.GetDirectoryName(Target(root)), StringComparison.OrdinalIgnoreCase))
+			{
+				registryKey.SetValue("DisplayVersion", UFC3Editor.AppInfo.FullVersion);
+			}
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
+		{
+		}
+	}
+
 	internal static void Remove(string root, bool real)
 	{
 		string text = Target(root);

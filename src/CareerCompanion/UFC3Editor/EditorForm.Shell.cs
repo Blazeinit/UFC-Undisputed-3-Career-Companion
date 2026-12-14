@@ -207,7 +207,7 @@ public partial class EditorForm
 			try
 			{
 				int height = rail.ClientSize.Height;
-				int num2 = Math.Max(23, Math.Min(46, (height - 250) / 19));
+				int num2 = Math.Max(23, Math.Min(46, (height - 250) / 20));
 				foreach (Control item in (ArrangedElementCollection)rail.Controls)
 				{
 					Control val18 = item;
@@ -261,6 +261,10 @@ public partial class EditorForm
 		folder.Click += Browse;
 		add(folder, 34);
 		hints.SetToolTip(folder, "Switch between the Recomp, UFC3MONS and Reborn, or choose another game folder");
+		RailButton updates = new RailButton("Check for updates", "");
+		add(updates, 34);
+		hints.SetToolTip(updates, "Get the newest version from GitHub and restart");
+		InstallUpdateButton(updates);
 		Action<Control, int> action4 = add;
 		Label val6 = new Label();
 		val6.Text = "COMPANION    V" + AppInfo.Version;

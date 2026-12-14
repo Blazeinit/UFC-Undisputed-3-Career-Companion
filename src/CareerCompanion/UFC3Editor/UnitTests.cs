@@ -55,6 +55,7 @@ internal static partial class UnitTests
 			Tattoos();
 			GameFolderMemory(temp);
 			Editions(temp);
+			Updates(temp);
 		}
 		catch (Exception ex)
 		{

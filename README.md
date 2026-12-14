@@ -15,6 +15,7 @@ What started as a simple stat editor has evolved into a full career companion fe
 • Fast Navigation: Press Ctrl+K to jump to any page, action or fighter; Alt+← and Alt+→ (or the mouse side buttons) go back and forward.
 • Switch Game: Use the Companion with the Recomp, UFC3MONS or Undisputed Reborn 1.1 (Xenia). Each keeps its own saves and backups.
 • Tattoos & Shorts: Copy ink or shorts from any roster fighter, preview them live in game, and keep them through the game's Customize screen.
+• One-Click Updates: From 1.0.8 on, Check for updates in the sidebar installs new versions, with no need to download them by hand.
 • In-Game Overlay & Safety: Access features seamlessly via a hotkey-supported companion overlay, backed by automatic save backups.
 
 🔄 Recomp Updates

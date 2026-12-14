@@ -114,6 +114,21 @@ root folder; saves, backups and settings live under that root and never mix.
 * Tests: `--edition-test <Undisputed Reborn 1.1> <output>` tries each write and
   restore on copies in both layouts; `--preview-games <game> <output>` switches
   through every game and saves pictures.
+## Updates
+
+`Updater.cs` reads the newest release from GitHub (`releases/latest`) and the
+Check for updates button installs it. A release works with it when:
+
+* the tag is `v` plus the `AppInfo.Version` in the EXE, like `v1.0.9`;
+* it has one `.zip` holding `UFC Undisputed 3 Career Companion.exe` and its
+  `.config`, and it is marked as the latest release.
+
+The zip must come from this project's release page and match the SHA-256 GitHub
+lists, and the EXE must be this program at that version; otherwise nothing
+changes. The running EXE is renamed to `.old` and removed at the next start. The
+program looks at most once a day (Companion options turns this off), and sends
+only its name and version. `--update-test <release JSON> <download prefix>`
+runs an update without the window; `--preview-update <game> <output>` draws it.
 ## Game folder
 
 `RootMemory.cs` remembers the last game folder in

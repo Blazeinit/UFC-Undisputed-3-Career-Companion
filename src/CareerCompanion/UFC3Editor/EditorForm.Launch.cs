@@ -87,7 +87,7 @@ public partial class EditorForm
 		string path = LaunchPreference();
 		Form val2 = new Form();
 		val2.Text = (flag ? "Companion options" : "Launch game");
-		val2.ClientSize = new Size(550, flag ? 255 : 458);
+		val2.ClientSize = new Size(550, flag ? 285 : 458);
 		val2.FormBorderStyle = (FormBorderStyle)3;
 		val2.MaximizeBox = false;
 		val2.MinimizeBox = false;
@@ -150,7 +150,20 @@ public partial class EditorForm
 				});
 				val5.Dock = 0;
 				val5.SetBounds(350, 64, 174, 36);
+				val5.Enabled = !Binary.Reborn(root);
 				f.Controls.Add(val5);
+				CheckBox updates = new CheckBox
+				{
+					Text = "Look for updates on GitHub once a day",
+					Bounds = new Rectangle(26, 112, 505, 25),
+					Checked = Updater.Automatic,
+					ForeColor = Ink.Light
+				};
+				updates.CheckedChanged += delegate
+				{
+					Updater.Automatic = updates.Checked;
+				};
+				f.Controls.Add(updates);
 			}
 			if (!flag)
 			{

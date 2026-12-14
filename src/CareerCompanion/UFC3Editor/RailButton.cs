@@ -8,6 +8,9 @@ namespace UFC3Editor;
 
 internal class RailButton : Button
 {
+	/// <summary>Shown in gold: something is waiting here.</summary>
+	internal bool Notice;
+
 	public bool Active;
 
 	public string Symbol;
@@ -97,8 +100,8 @@ internal class RailButton : Button
 			Ink.Fill(graphics, Color.FromArgb(shade, shade, shade + 4), 0, top, this.Width - 10, height);
 			Ink.Fill(graphics, Ink.Red, 0, top, 3, height);
 		}
-		Color text = ((Active || hot) ? Color.White : Color.FromArgb(214, 214, 220));
-		Ink.Type(graphics, Symbol, "Segoe MDL2 Assets", 15f, Active ? Color.White : Ink.Dim, new Rectangle(18, 0, 22, this.Height), 0, 0);
+		Color text = ((Active || hot) ? Color.White : (Notice ? Ink.Gold : Color.FromArgb(214, 214, 220)));
+		Ink.Type(graphics, Symbol, "Segoe MDL2 Assets", 15f, Active ? Color.White : (Notice ? Ink.Gold : Ink.Dim), new Rectangle(18, 0, 22, this.Height), 0, 0);
 		string label = this.Text;
 		string hint = "";
 		int gap = label.IndexOf("   ", StringComparison.Ordinal);

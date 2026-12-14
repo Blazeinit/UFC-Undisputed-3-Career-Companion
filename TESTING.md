@@ -132,6 +132,11 @@ mode (career builds its skins from shared parts). For career:
       saves on 2026-12-14) and loads their careers.
 - [ ] Launch game starts UFC3MONS, and Xenia for Reborn.
 - [ ] In game on Reborn: a rating edit and a tattoo show.
+## Updates (1.0.8)
+
+- [ ] With an older version open, Check for updates shows the new one; Update
+      now downloads it, restarts, and the title shows the new version.
+- [ ] With the newest version, it says so.
 ## Game folder
 
 - [x] Close and reopen the Companion: it opens on the same game folder

@@ -55,7 +55,8 @@ public static partial class Tests
 			foreach (string item in new string[5] { "DAT\\static_x.mpc", "DAT\\shop\\CredShop.pac", "DAT\\careermode\\career_param.bin", "DAT\\careermode\\career_background.bin", Shorts.Archive })
 			{
 				Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(data, item)));
-				File.Copy(Path.Combine(source, item), Path.Combine(data, item));
+				// The shared skin starts from the original, even when the game's own file has ink by now.
+				File.Copy((item == Shorts.Archive) ? CareerLook.StockPath(game) : Path.Combine(source, item), Path.Combine(data, item));
 			}
 			Directory.CreateDirectory(package);
 			Directory.CreateDirectory(system);
@@ -80,6 +81,9 @@ public static partial class Tests
 			// Shared game files: the CRED shop.
 			string shop = Binary.Target(root, "DAT\\shop\\CredShop.pac");
 			byte[] prices = File.ReadAllBytes(shop);
+			// The game may already have free training: give the copy a price, so there is something to change.
+			Binary.Put32(prices, Shop.Prices(prices)[0], 25000);
+			File.WriteAllBytes(shop, prices);
 			made = Transactions.Apply(root, new Dictionary<string, byte[]> { { shop, prices } }, new Dictionary<string, byte[]> { { shop, Shop.Free(prices) } }, checkGame: false);
 			Check(Shop.Prices(File.ReadAllBytes(shop)).All((int o) => Binary.U32(File.ReadAllBytes(shop), o) == 0), name + ": free training is written to the game's shop");
 			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
