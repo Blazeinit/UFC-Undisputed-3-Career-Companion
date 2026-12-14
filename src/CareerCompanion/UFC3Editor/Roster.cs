@@ -66,6 +66,20 @@ public class Roster
 	{
 		Roster roster = new Roster();
 		Dictionary<uint, string> dictionary = MoveCatalog.Names(root, "generic");
+		// DLC fighters (ids 1300 and up, e.g. Jason Miller, Brian Stann) keep their names in dlc.ytx.
+		try
+		{
+			foreach (KeyValuePair<uint, string> item in MoveCatalog.Names(root, "dlc"))
+			{
+				if (!dictionary.ContainsKey(item.Key))
+				{
+					dictionary[item.Key] = item.Value;
+				}
+			}
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidDataException)
+		{
+		}
 		byte[] s = File.ReadAllBytes(Binary.Asset(root, "DAT\\static_x.mpc"));
 		byte[] array = File.ReadAllBytes(Binary.Asset(root, "DAT\\game_x.mpc"));
 		int num = Leaf(array, "wtbp");

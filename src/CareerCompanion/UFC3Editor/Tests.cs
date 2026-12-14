@@ -7,12 +7,19 @@ using System.Text;
 
 namespace UFC3Editor;
 
-public static class Tests
+public static partial class Tests
 {
 	private static List<string> log = new List<string>();
 
+	private static readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
+
 	private static void Check(bool value, string name)
 	{
+		// Set U3CC_TEST_TIMING=1 to see when each check finished.
+		if (Environment.GetEnvironmentVariable("U3CC_TEST_TIMING") == "1")
+		{
+			name = name + "  [" + clock.Elapsed.TotalSeconds.ToString("0.0") + " s]";
+		}
 		if (!value)
 		{
 			throw new Exception("FAILED: " + name);
@@ -34,10 +41,223 @@ public static class Tests
 		Check(value, name);
 	}
 
-	public static void Run(string game, string output, string fixturePath)
+	public static void Run(string game, string output, string fixturePath, bool full = false)
 	{
 		Directory.CreateDirectory(output);
-		string path = fixturePath ?? Directory.GetFiles(Path.Combine(game, "userdata"), "CAFPRM.DAT", SearchOption.AllDirectories).First((string x) => x.IndexOf("save-backup", StringComparison.OrdinalIgnoreCase) < 0);
+		try
+		{
+			RunChecks(game, output, fixturePath, full);
+		}
+		catch (Exception ex)
+		{
+			// Keep the checks that passed and say where the run stopped.
+			log.Add("STOPPED: " + ex.Message);
+			throw;
+		}
+		finally
+		{
+			File.WriteAllLines(Path.Combine(output, "TEST-RESULTS.txt"), log);
+		}
+	}
+
+	/// <summary>Tattoo engine on the real textures, in memory only. Writes tattoo-preview.png to the output folder.</summary>
+	private static void TattooChecks(string game, string save, string output, Roster roster)
+	{
+		string text = Path.Combine(Path.GetDirectoryName(save), "CAFTEX.DAT");
+		if (!File.Exists(text))
+		{
+			log.Add("SKIPPED: tattoo checks. The fighter has no CAFTEX.DAT.");
+			return;
+		}
+		byte[] array = File.ReadAllBytes(text);
+		SkinMap skinMap = SkinMap.Read(array, 64);
+		Check(skinMap.Created && skinMap.Known, "Tattoo: the created fighter's skin is recognised as the created-fighter layout");
+		List<Shorts> list = Shorts.Skins(game, roster);
+		int num = 0;
+		foreach (Shorts item in list)
+		{
+			SkinMap skinMap2 = SkinMap.Read(item.Skin(), 0);
+			Binary.Require(!skinMap2.Known || !skinMap2.Created, "Roster skin " + item.ToString() + " taken for a created fighter");
+			if (skinMap2.Known)
+			{
+				num++;
+			}
+		}
+		Check(num > 0 && num <= list.Count, "Tattoo: " + num + " of " + list.Count + " roster skins use the standard layout (others: box copies only)");
+		Shorts shorts = list.FirstOrDefault((Shorts s) => s.id == 58);
+		if (shorts == null)
+		{
+			log.Add("SKIPPED: Luiz Cane sleeve check. Roster skin #058 not found.");
+			return;
+		}
+		SkinMap skinMap3 = SkinMap.Read(shorts.Skin(), 0);
+		double[] array2 = TattooInk.Coverage(skinMap3, TattooInk.DefaultSensitivity);
+		Check(array2[1] > 0.05 && array2[0] < TattooInk.AutoSelect && array2[2] < TattooInk.AutoSelectFor(TattooPart.Torso), "Tattoo: Luiz Cane's sleeve is found on his left arm only (" + Math.Round(array2[1] * 100.0) + "%)");
+		byte[] array3 = TattooInk.Apply(array, skinMap3, new TattooPart[1] { TattooPart.RightArm }, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false);
+		Shorts.Verify(array3);
+		SkinMap skinMap4 = SkinMap.Read(array3, 64);
+		Rectangle rectangle = TattooInk.Box(created: true, TattooPart.RightArm);
+		rectangle.Inflate(4, 4);
+		int num2 = 0;
+		int num3 = 0;
+		for (int i = 0; i < 2048; i++)
+		{
+			for (int j = 0; j < 2048; j++)
+			{
+				if (skinMap.Rgb[i * 2048 + j] != skinMap4.Rgb[i * 2048 + j])
+				{
+					if (rectangle.Contains(j, i))
+					{
+						num2++;
+					}
+					else
+					{
+						num3++;
+					}
+				}
+			}
+		}
+		Check(num2 > 10000 && num3 == 0, "Tattoo: sleeve copied onto the created fighter's left arm only (" + num2 + " pixels)");
+		Check(Binary.Same(File.ReadAllBytes(text), array), "Tattoo: saved skin unchanged by the checks");
+		// Career mode: the same sleeve written into the shared skin parts, in memory only.
+		string archivePath = CareerLook.ArchivePath(game);
+		byte[] before = Transactions.ReadMaybe(archivePath);
+		int part = CareerLook.PartIndex(TattooPart.RightArm);
+		byte[] expected;
+		byte[] career = CareerLook.Skin(game, (byte[] atlas) => TattooInk.Apply(atlas, skinMap3, new TattooPart[1] { TattooPart.RightArm }, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false), new int[1] { part }, out expected);
+		int room;
+		int slot = Shorts.SkinSlot(career, part, out room);
+		// Compare with the current shared file whose ink parts are back to the game's own (earlier ink is replaced).
+		string stockPath = CareerLook.StockPath(game);
+		byte[] baseline = CareerLook.WriteSkin(expected, stockPath, CareerLook.StockAtlas(stockPath, out var _), new int[0]);
+		bool outside = true;
+		for (int k = 0; k < career.Length && outside; k++)
+		{
+			if (career[k] != baseline[k] && (k < slot || k >= slot + room))
+			{
+				outside = false;
+			}
+		}
+		SkinMap careerMap = SkinMap.Read(CareerLook.Atlas(career), 0);
+		Rectangle armBox = TattooInk.Box(created: true, TattooPart.RightArm);
+		int dark = 0;
+		for (int y = armBox.Top; y < armBox.Bottom; y += 2)
+		{
+			for (int x = armBox.Left; x < armBox.Right; x += 2)
+			{
+				if (TattooInk.Luma(careerMap.Rgb[y * 2048 + x]) < 70)
+				{
+					dark++;
+				}
+			}
+		}
+		Check(outside && dark > 2000, "Career: the sleeve goes into the shared arm part only (" + dark + " ink samples)");
+		// Applying the same ink again gives the same archive (ink is always built on the game's own parts).
+		string stock = CareerLook.StockPath(game);
+		byte[] again = CareerLook.WriteSkin(career, stock, TattooInk.Apply(CareerLook.StockAtlas(stock, out var _), skinMap3, new TattooPart[1] { TattooPart.RightArm }, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false), new int[1] { part });
+		Check(Binary.Same(again, career), "Career: applying the same ink twice doesn't stack it");
+		// Removing career ink puts every arm, torso, leg and hand part back to the game's own bytes.
+		byte[] removed = CareerLook.WriteSkin(career, stock, CareerLook.StockAtlas(stock, out var _), new int[0]);
+		bool clean = true;
+		using (FileStream fileStream = File.OpenRead(stock))
+		{
+			foreach (int inkPart in CareerLook.InkParts)
+			{
+				int room2;
+				int slot2 = Shorts.SkinSlot(removed, inkPart, out room2);
+				byte[] own = new byte[room2];
+				fileStream.Position = slot2;
+				int got = 0;
+				while (got < room2)
+				{
+					int n = fileStream.Read(own, got, room2 - got);
+					if (n <= 0)
+					{
+						break;
+					}
+					got += n;
+				}
+				clean &= got == room2 && Binary.Same(own, Binary.Slice(removed, slot2, room2));
+			}
+		}
+		Check(clean, "Career: removing ink puts the game's own skin parts back");
+		// Career shorts: the fighter's saved design goes into its cut's shared slot only.
+		try
+		{
+			Fighter fighter = Fighter.Open(save);
+			string cut;
+			byte[] expected2;
+			byte[] withShorts = CareerLook.ShortsDesign(game, fighter, array, out cut, out expected2);
+			int capacity;
+			int at = Shorts.Locate(withShorts, cut, out capacity);
+			bool only = withShorts.Length == expected2.Length;
+			for (int k = 0; k < withShorts.Length && only; k++)
+			{
+				if (withShorts[k] != expected2[k] && (k < at || k >= at + capacity))
+				{
+					only = false;
+				}
+			}
+			byte[] design = Shorts.Unpack(withShorts, at, capacity);
+			int same = 0;
+			int blocks = 0;
+			for (int k = 128; k < design.Length; k += 16)
+			{
+				blocks++;
+				if (Binary.Same(Binary.Slice(design, k + 8, 8), Binary.Slice(array, 6963520 + k + 8, 8)))
+				{
+					same++;
+				}
+			}
+			Check(only && same * 100 >= blocks * 90, "Career: " + fighter.Name + "'s shorts go into cut " + cut + " only (" + same * 100 / Math.Max(1, blocks) + "% of colour blocks exact)");
+		}
+		catch (InvalidDataException ex)
+		{
+			log.Add("SKIPPED: career shorts. " + ex.Message);
+		}
+		Check(Binary.Same(Transactions.ReadMaybe(archivePath), before), "Career: shared archive unchanged by the checks");
+		using Bitmap bitmap = skinMap4.ToBitmap();
+		using Bitmap bitmap2 = new Bitmap(1024, 1024);
+		using (Graphics graphics = Graphics.FromImage(bitmap2))
+		{
+			graphics.DrawImage(bitmap, 0, 0, 1024, 1024);
+		}
+		bitmap2.Save(Path.Combine(output, "tattoo-preview.png"));
+	}
+
+	private static void RunOptionsMenuChecks(string fixture, byte[] pack, byte[] stock)
+	{
+		byte[] fallback = EditorForm.StockOptions(pack, stock);
+		Check(Binary.Same(Binary.Slice(fallback, 5064704, 155648), Binary.Slice(stock, 5046272, 155648)), "Original Options script copied exactly");
+		for (int num13 = 0; num13 < pack.Length; num13++)
+		{
+			if ((num13 < 12552 || num13 >= 12556) && (num13 < 5064704 || num13 >= 5289984) && pack[num13] != fallback[num13])
+			{
+				throw new Exception("Unrelated menu changes");
+			}
+		}
+		Check(value: true, "No changes outside Options script allocation and size field");
+		string text5 = Path.Combine(fixture, "mods\\DAT\\menu\\Structure.mpc");
+		Directory.CreateDirectory(Path.GetDirectoryName(text5));
+		File.WriteAllBytes(text5, pack);
+		string path3 = Transactions.Apply(fixture, new Dictionary<string, byte[]> { { text5, pack } }, new Dictionary<string, byte[]> { { text5, fallback } }, checkGame: false);
+		Transactions.Restore(fixture, Path.Combine(path3, "backup.txt"), checkGame: false);
+		Check(Binary.Same(File.ReadAllBytes(text5), pack), "Options rollback restores original mod archive byte for byte");
+		Reject(delegate
+		{
+			EditorForm.StockOptions(fallback, stock);
+		}, "Unrecognized or already modified menus rejected");
+	}
+
+	private static void RunChecks(string game, string output, string fixturePath, bool full)
+	{
+		bool recompLength = RecompConfig.Supports(game, RecompConfig.CareerFightsKey);
+		log.Add("INFO: Recomp " + (GameProcess.RecompVersion(game) ?? "version unknown") + ". ufc3.exe " + (recompLength ? "has" : "does not have") + " the ufc3_career_fights setting, so career length " + (recompLength ? "can use the Recomp setting and \"Test original Options…\" is hidden." : "edits the schedule file only and \"Test original Options…\" is shown.") + " Career length in ufc3.toml: " + RecompConfig.CareerFights(RecompConfig.ReadLines(game)) + ".");
+		// Pick saves the way the career list does, so the test sees what the app shows.
+		List<string> appSaves = EditorForm.SaveFiles(game).Where((string x) => Path.GetFileName(x).Equals("CAFPRM.DAT", StringComparison.OrdinalIgnoreCase)).ToList();
+		int recompBackups = Directory.GetFiles(Binary.Saves(game), "CAFPRM.DAT", SearchOption.AllDirectories).Count((string x) => x.IndexOf("save-backup", StringComparison.OrdinalIgnoreCase) >= 0);
+		Check(appSaves.Count > 0 && appSaves.All((string x) => x.IndexOf("save-backup", StringComparison.OrdinalIgnoreCase) < 0), "Career list reads " + appSaves.Count + " save(s) and skips the " + recompBackups + " Recomp ufc3-save-backup cop" + ((recompBackups == 1) ? "y" : "ies"));
+		string path = fixturePath ?? appSaves.First();
 		Fighter f = Fighter.Open(path);
 		Check(f.Name == "Dan Leblanc", "Dan's fighter is identified from CAFPRM and matched to CAFLIST");
 		Dictionary<int, Move> catalog = MoveCatalog.Load(game);
@@ -51,6 +271,11 @@ public static class Tests
 		Donor chuck = roster.Fighters.First((Donor x) => x.Id == 1);
 		Check(chuck.Name == "Chuck Liddell" && chuck.Levels[16] == 3, "Chuck Liddell mapped to his level 3 overhand");
 		Check(roster.Fighters.Count > 100, roster.Fighters.Count + " roster donors available");
+		if (File.Exists(Binary.Asset(game, "DAT\\ytx\\EN\\dlc.ytx")))
+		{
+			string dlcName;
+			Check(roster.NamesById.TryGetValue(1302, out dlcName) && dlcName == "Jason Miller", "DLC fighters are named (career opponent 1302 = " + (dlcName ?? "none") + ")");
+		}
 		byte[] imported = f.Edit(stats, 10, chuck.Levels, catalog, importing: true)[f.PathName];
 		Binary.VerifyCaf(imported);
 		Check(catalog.Keys.All((int i) => imported[1368 + i] == imported[178660 + i] && imported[1368 + i] == (chuck.Levels.ContainsKey(i) ? chuck.Levels[i] : 255)), "Replacement matches donor in both move tables");
@@ -66,7 +291,7 @@ public static class Tests
 		}
 		Check(value: true, "All donors merge without losing donor techniques or retaining conflicting original inputs");
 		Camps campData = new Camps(game);
-		Fighter liveFighter = Fighter.Open(Directory.GetFiles(Path.Combine(game, "userdata"), "CAFPRM.DAT", SearchOption.AllDirectories).First((string x) => x.IndexOf("save-backup", StringComparison.OrdinalIgnoreCase) < 0));
+		Fighter liveFighter = Fighter.Open(appSaves.First());
 		Dictionary<int, int> dictionary2 = catalog.Keys.Where((int i) => liveFighter.Caf[1368 + i] >= 1 && liveFighter.Caf[1368 + i] <= 3).ToDictionary((int i) => i, (Func<int, int>)((int i) => liveFighter.Caf[1368 + i]));
 		Dictionary<int, int> dictionary3 = campData.Assign(liveFighter.Caf, dictionary2.Keys);
 		byte[] repaired = (byte[])liveFighter.Caf.Clone();
@@ -106,20 +331,23 @@ public static class Tests
 		{
 			f.Edit(stats, 101, new Dictionary<int, int>(), catalog);
 		}, "Out-of-range training count rejected");
-		int num2 = catalog.Keys.First((int id) => f.Caf[1368 + id] == 1);
+		// Any learned move will do. Prefer one below level 3 and raise it to 3; a fully
+		// trained fighter (every learned move at 3) gets one lowered to 1 instead.
+		int num2 = catalog.Keys.Where((int id) => f.Caf[1368 + id] >= 1 && f.Caf[1368 + id] <= 3).OrderBy((int id) => f.Caf[1368 + id]).First();
+		int targetLevel = (f.Caf[1368 + num2] < 3) ? 3 : 1;
 		int unlearned = catalog.Keys.First((int id) => f.Caf[1368 + id] == byte.MaxValue);
 		Reject(delegate
 		{
 			f.Edit(stats, 3, new Dictionary<int, int> { { unlearned, 3 } }, catalog);
 		}, "Unlearned move edits rejected");
 		stats[0] = 255;
-		Dictionary<string, byte[]> dictionary4 = f.Edit(stats, 100, new Dictionary<int, int> { { num2, 3 } }, catalog);
+		Dictionary<string, byte[]> dictionary4 = f.Edit(stats, 100, new Dictionary<int, int> { { num2, targetLevel } }, catalog);
 		byte[] c = dictionary4[f.PathName];
 		byte[] l = dictionary4[f.ListPath];
 		Binary.VerifyCaf(c);
 		Binary.VerifyList(l);
 		Check(c[172] == byte.MaxValue && c[179344] == byte.MaxValue && l[272 + f.Slot * 8864] == byte.MaxValue, "Rating synchronized across all three copies");
-		Check(c[119273] == 100 && c[1368 + num2] == 3 && Binary.U16(c, 296 + num2 * 2) == catalog[num2].XP[2], "Training actions, move level and XP updated");
+		Check(c[119273] == 100 && c[1368 + num2] == targetLevel && c[178660 + num2] == targetLevel && Binary.U16(c, 296 + num2 * 2) == Math.Max(100 * targetLevel, catalog[num2].XP[targetLevel - 1]), "Training actions, move level (" + f.Caf[1368 + num2] + " -> " + targetLevel + ") and XP updated");
 		HashSet<int> allowed = new HashSet<int>(Enumerable.Range(0, 32));
 		int[] array = new int[4] { 1, 4, 11, 14 };
 		for (int m = 0; m < 32; m++)
@@ -414,28 +642,19 @@ public static class Tests
 			{
 				EditorForm.StockOptions(pack, stock);
 			}, "Unrecognized installed menu safely rejected");
-			pack = File.ReadAllBytes(Path.Combine(output, "fixture-menu.mpc"));
+			// The remaining Options checks need the known menu pack. Use a copy placed in the
+			// output folder if there is one; otherwise skip them rather than stop the run.
+			string fixtureMenu = Path.Combine(output, "fixture-menu.mpc");
+			pack = File.Exists(fixtureMenu) ? File.ReadAllBytes(fixtureMenu) : null;
 		}
-		byte[] fallback = EditorForm.StockOptions(pack, stock);
-		Check(Binary.Same(Binary.Slice(fallback, 5064704, 155648), Binary.Slice(stock, 5046272, 155648)), "Original Options script copied exactly");
-		for (int num13 = 0; num13 < pack.Length; num13++)
+		if (pack == null)
 		{
-			if ((num13 < 12552 || num13 >= 12556) && (num13 < 5064704 || num13 >= 5289984) && pack[num13] != fallback[num13])
-			{
-				throw new Exception("Unrelated menu changes");
-			}
+			log.Add("SKIPPED: Options menu rebuild checks. The installed menu mod is not the known Dream Battle pack, and no fixture-menu.mpc was supplied in the output folder.");
 		}
-		Check(value: true, "No changes outside Options script allocation and size field");
-		string text5 = Path.Combine(fixture, "mods\\DAT\\menu\\Structure.mpc");
-		Directory.CreateDirectory(Path.GetDirectoryName(text5));
-		File.WriteAllBytes(text5, pack);
-		string path3 = Transactions.Apply(fixture, new Dictionary<string, byte[]> { { text5, pack } }, new Dictionary<string, byte[]> { { text5, fallback } }, checkGame: false);
-		Transactions.Restore(fixture, Path.Combine(path3, "backup.txt"), checkGame: false);
-		Check(Binary.Same(File.ReadAllBytes(text5), pack), "Options rollback restores original mod archive byte for byte");
-		Reject(delegate
+		else
 		{
-			EditorForm.StockOptions(fallback, stock);
-		}, "Unrecognized or already modified menus rejected");
+			RunOptionsMenuChecks(fixture, pack, stock);
+		}
 		byte[] array14 = File.ReadAllBytes(Path.Combine(game, "assets", "DAT\\careermode\\career_param.bin"));
 		Check(CareerLength.Count(array14) == 48, "Stock schedule is 12 years with 4 fights per year");
 		byte[] custom = (byte[])array14.Clone();
@@ -663,7 +882,96 @@ public static class Tests
 		}, "Partial write failure detected");
 		Check(Binary.Same(File.ReadAllBytes(save), f.Caf), "Earlier file rolled back after partial write failure");
 		Check(Binary.Same(File.ReadAllBytes(path), f.Caf) && Binary.Same(File.ReadAllBytes(f.ListPath), f.List), "Input save unchanged by tests");
+		TattooChecks(game, path, output, roster);
+		if (full)
+		{
+			CareerRoundTrip(game, fixture, path, roster);
+		}
+		else
+		{
+			log.Add("SKIPPED: career round trip on a copy of the 390 MB shared archive (several minutes, about 2 GB while it runs). Add full to the command line to run it.");
+		}
 		log.Add("Not tested: loading edited saves in the running game. No live game files were modified.");
-		File.WriteAllLines(Path.Combine(output, "TEST-RESULTS.txt"), log);
+	}
+
+	/// <summary>
+	/// Career looks end to end on a copy: the game's own shared archive is copied into the fixture, career ink
+	/// and shorts are written the way the buttons write them, then removed and restored from the backups.
+	/// </summary>
+	private static void CareerRoundTrip(string game, string fixture, string save, Roster roster)
+	{
+		string stockSource = Path.Combine(game, "assets", Shorts.Archive);
+		string tex = Path.Combine(Path.GetDirectoryName(save), "CAFTEX.DAT");
+		if (!File.Exists(stockSource) || !File.Exists(tex))
+		{
+			log.Add("SKIPPED: career round trip. No shared archive or CAFTEX.DAT.");
+			return;
+		}
+		string stock = Path.Combine(fixture, "assets", Shorts.Archive);
+		Directory.CreateDirectory(Path.GetDirectoryName(stock));
+		File.Copy(stockSource, stock, overwrite: true);
+		string backups = Path.Combine(fixture, "UFC3-Editor-Backups");
+		HashSet<string> older = new HashSet<string>(Directory.Exists(backups) ? Directory.GetDirectories(backups) : new string[0], StringComparer.OrdinalIgnoreCase);
+		try
+		{
+			string key = CareerLook.ArchivePath(fixture);
+			byte[] caftex = File.ReadAllBytes(tex);
+			// Luiz Cane (#058) has a known sleeve; the fighter's own skin may have no ink at all.
+			Shorts luiz = Shorts.Skins(game, roster).FirstOrDefault((Shorts s) => s.id == 58);
+			Binary.Require(luiz != null, "Roster skin #058 not found.");
+			SkinMap source = SkinMap.Read(luiz.Skin(), 0);
+			TattooPart[] legs = new TattooPart[1] { TattooPart.RightArm };
+			int[] partList = new int[1] { CareerLook.PartIndex(TattooPart.RightArm) };
+			Func<byte[], byte[]> stamp = (byte[] atlas) => TattooInk.Apply(atlas, source, legs, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false);
+			byte[] expected;
+			byte[] inked = CareerLook.Skin(fixture, stamp, partList, out expected);
+			Check(expected == null, "Career round trip: no mods copy before the first write");
+			string first = Transactions.Apply(fixture, new Dictionary<string, byte[]> { { key, expected } }, new Dictionary<string, byte[]> { { key, inked } }, checkGame: false, "Career tattoos", "All created fighters");
+			Check(first != null && Binary.Same(File.ReadAllBytes(key), inked), "Career round trip: career ink written to the mods copy with a backup");
+			byte[] again = CareerLook.Skin(fixture, stamp, partList, out expected);
+			Check(Transactions.Apply(fixture, new Dictionary<string, byte[]> { { key, expected } }, new Dictionary<string, byte[]> { { key, again } }, checkGame: false) == null, "Career round trip: applying the same ink again changes nothing");
+			Fighter fighter = Fighter.Open(save);
+			string cut;
+			byte[] shorts = CareerLook.ShortsDesign(fixture, fighter, caftex, out cut, out expected);
+			string second = Transactions.Apply(fixture, new Dictionary<string, byte[]> { { key, expected } }, new Dictionary<string, byte[]> { { key, shorts } }, checkGame: false, "Career shorts", "All created fighters");
+			Check(second != null, "Career round trip: shorts for cut " + cut + " written on top");
+			string part = Path.Combine(second, "0.delta");
+			Check(File.Exists(part) && !File.Exists(Path.Combine(second, "0.bin")) && new FileInfo(part).Length < 20000000, "Career round trip: the backup holds only the changed parts (" + (File.Exists(part) ? (new FileInfo(part).Length / 1048576.0).ToString("0.0") : "?") + " MB instead of 369 MB)");
+			byte[] removed = CareerLook.Skin(fixture, null, new int[0], out expected);
+			string third = Transactions.Apply(fixture, new Dictionary<string, byte[]> { { key, expected } }, new Dictionary<string, byte[]> { { key, removed } }, checkGame: false, "Career tattoos removed", "All created fighters");
+			byte[] stockBytes = File.ReadAllBytes(stock);
+			bool skinBack = true;
+			foreach (int inkPart in CareerLook.InkParts)
+			{
+				int room;
+				int slot = Shorts.SkinSlot(removed, inkPart, out room);
+				skinBack &= Binary.Same(Binary.Slice(removed, slot, room), Binary.Slice(stockBytes, slot, room));
+			}
+			int capacity;
+			int at = Shorts.Locate(removed, cut, out capacity);
+			Check(third != null && skinBack && !Binary.Same(Binary.Slice(removed, at, capacity), Binary.Slice(stockBytes, at, capacity)), "Career round trip: removing ink restores the skin and keeps the career shorts");
+			Transactions.Restore(fixture, Path.Combine(third, "backup.txt"), checkGame: false);
+			Transactions.Restore(fixture, Path.Combine(second, "backup.txt"), checkGame: false);
+			Check(Binary.Same(File.ReadAllBytes(key), inked), "Career round trip: Restore backup steps back through each change");
+			Transactions.Restore(fixture, Path.Combine(first, "backup.txt"), checkGame: false);
+			Check(!File.Exists(key), "Career round trip: restoring the first backup removes the mods copy again");
+		}
+		finally
+		{
+			File.Delete(stock);
+			string modsCopy = CareerLook.ArchivePath(fixture);
+			if (File.Exists(modsCopy))
+			{
+				File.Delete(modsCopy);
+			}
+			// Each backup holds a full copy of the archive; drop the ones this check made.
+			if (Directory.Exists(backups))
+			{
+				foreach (string item in Directory.GetDirectories(backups).Where((string x) => !older.Contains(x)))
+				{
+					Directory.Delete(item, recursive: true);
+				}
+			}
+		}
 	}
 }

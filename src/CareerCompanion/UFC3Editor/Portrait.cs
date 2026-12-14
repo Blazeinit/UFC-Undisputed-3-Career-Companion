@@ -239,6 +239,10 @@ internal static class Portrait
 			foreach (int num in array2)
 			{
 				int num2 = ((num == 64) ? 128 : 512);
+				if (Scrambled(array, num, num2))
+				{
+					continue;
+				}
 				if (flag)
 				{
 					int num3 = 0;
@@ -269,6 +273,31 @@ internal static class Portrait
 		{
 		}
 		return null;
+	}
+
+	/// <summary>
+	/// True for a thumbnail the game saved as noise (Xenia does this without its readback setting, and the file stays
+	/// broken when the fighter is copied to another game). Noise is nearly all DXT1 blocks with their two colours
+	/// reversed (99% or more); a real portrait only has those along the cut-out edge (under 15%).
+	/// </summary>
+	internal static bool Scrambled(byte[] b, int p, int size)
+	{
+		int num = 0;
+		int num2 = 0;
+		for (int i = p; i < p + size * size / 2; i += 8)
+		{
+			int num3 = b[i] + 256 * b[i + 1];
+			int num4 = b[i + 2] + 256 * b[i + 3];
+			if (num3 != num4)
+			{
+				num++;
+				if (num3 < num4)
+				{
+					num2++;
+				}
+			}
+		}
+		return num > size * size / 1024 && num2 * 10 > num * 6;
 	}
 
 	private static Color Mix(Color x, Color y, int a, int b)

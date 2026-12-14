@@ -42,7 +42,7 @@ internal static class Art
 
 	private static Bitmap EventImage(string root, int id)
 	{
-		string[] array = (Binary.Reborn(root) ? new string[1] { "UFC Undisputed Reborn 1.1" } : new string[2] { "mods", "assets" });
+		string[] array = (Binary.Reborn(root) ? new string[1] { GameEdition.RebornFolder(root) } : new string[2] { "mods", "assets" });
 		foreach (string path in array)
 		{
 			try

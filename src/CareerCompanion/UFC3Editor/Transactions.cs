@@ -17,8 +17,7 @@ public static class Transactions
 		{
 			using (process)
 			{
-				string text = process.ProcessName.ToLowerInvariant();
-				if (text == "ufc3" || text.StartsWith("xenia") || text.StartsWith("ufc3-original") || text == "undisputed reborn online 2.0")
+				if (GameEdition.IsGameProcess(process.ProcessName))
 				{
 					throw new IOException("Close UFC Undisputed 3 before saving or restoring files.");
 				}
@@ -85,6 +84,122 @@ public static class Transactions
 		}
 	}
 
+	/// <summary>Files at least this big are backed up as the chunks that differ from the game's own copy.</summary>
+	internal const int DeltaMin = 16777216;
+
+	private const int DeltaChunk = 65536;
+
+	private static readonly byte[] DeltaMagic = Encoding.ASCII.GetBytes("U3DELTA1");
+
+	/// <summary>
+	/// A UFC3MONS path in the terms the restore whitelist uses: its game files as the Reborn folder's, its saves as userdata.
+	/// </summary>
+	private static string KnownLayout(string root, string relative)
+	{
+		if (!GameEdition.IsMons(root))
+		{
+			return relative;
+		}
+		Match match = Regex.Match(relative, "^\\.ufc3mons-[^\\\\]+\\\\user\\\\Reborn-static-[^\\\\]+\\\\(.+)$", RegexOptions.IgnoreCase);
+		return match.Success ? ("userdata\\" + match.Groups[1].Value) : (GameEdition.RebornData + "\\" + relative);
+	}
+
+	/// <summary>The game's own copy of a game file (mods\X → assets\X; for Reborn, the copy kept before the first edit), or null.</summary>
+	private static string GameOriginal(string root, string path)
+	{
+		if (Binary.Reborn(root))
+		{
+			return (Path.GetFullPath(path).Equals(Path.GetFullPath(CareerLook.ArchivePath(root)), StringComparison.OrdinalIgnoreCase) && File.Exists(CareerLook.KeptOriginal(root))) ? CareerLook.KeptOriginal(root) : null;
+		}
+		string text = Path.GetFullPath(Path.Combine(root, "mods")).TrimEnd('\\') + "\\";
+		string fullPath = Path.GetFullPath(path);
+		if (!fullPath.StartsWith(text, StringComparison.OrdinalIgnoreCase))
+		{
+			return null;
+		}
+		string text2 = Path.Combine(root, "assets", fullPath.Substring(text.Length));
+		return File.Exists(text2) ? text2 : null;
+	}
+
+	/// <summary>
+	/// Writes backup entry <paramref name="index"/>: index.bin with the whole file, or, for a big mods file whose
+	/// game original is the same size, index.delta with only the 64 KB chunks that differ from that original
+	/// (a 390 MB shared skin edit becomes a few MB). The original's hash is kept, so a changed original is refused.
+	/// </summary>
+	internal static void WriteBackup(string root, string folder, int index, string target, byte[] bytes)
+	{
+		string text = ((bytes.Length >= DeltaMin) ? GameOriginal(root, target) : null);
+		byte[] array = ((text == null) ? null : File.ReadAllBytes(text));
+		if (array == null || array.Length != bytes.Length)
+		{
+			File.WriteAllBytes(Path.Combine(folder, index + ".bin"), bytes);
+			return;
+		}
+		string value = text.Substring(Path.GetFullPath(root).TrimEnd('\\').Length + 1);
+		using FileStream output = new FileStream(Path.Combine(folder, index + ".delta"), FileMode.Create, FileAccess.Write);
+		using BinaryWriter binaryWriter = new BinaryWriter(output, Encoding.UTF8);
+		binaryWriter.Write(DeltaMagic);
+		binaryWriter.Write(bytes.Length);
+		binaryWriter.Write(value);
+		binaryWriter.Write(Binary.Hex(array));
+		for (int i = 0; i < bytes.Length; i += DeltaChunk)
+		{
+			int num = Math.Min(DeltaChunk, bytes.Length - i);
+			bool flag = true;
+			for (int j = 0; j < num; j++)
+			{
+				if (bytes[i + j] != array[i + j])
+				{
+					flag = false;
+					break;
+				}
+			}
+			if (!flag)
+			{
+				binaryWriter.Write(i);
+				binaryWriter.Write(num);
+				binaryWriter.Write(bytes, i, num);
+			}
+		}
+		binaryWriter.Write(-1);
+	}
+
+	/// <summary>Backup entry <paramref name="index"/> of a backup folder, from index.bin or index.delta; null when neither exists.</summary>
+	internal static byte[] ReadBackup(string root, string folder, int index)
+	{
+		string path = Path.Combine(folder, index + ".bin");
+		if (File.Exists(path))
+		{
+			return File.ReadAllBytes(path);
+		}
+		string path2 = Path.Combine(folder, index + ".delta");
+		if (!File.Exists(path2))
+		{
+			return null;
+		}
+		using FileStream input = File.OpenRead(path2);
+		using BinaryReader binaryReader = new BinaryReader(input, Encoding.UTF8);
+		Binary.Require(Binary.Same(binaryReader.ReadBytes(DeltaMagic.Length), DeltaMagic), "Unsupported backup part.");
+		int num = binaryReader.ReadInt32();
+		string text = SafePath(root, Path.Combine(root, binaryReader.ReadString()));
+		string text2 = binaryReader.ReadString();
+		Binary.Require(File.Exists(text), "This backup needs the game's original " + Path.GetFileName(text) + ", which is missing.");
+		byte[] array = File.ReadAllBytes(text);
+		Binary.Require(array.Length == num && Binary.Hex(array) == text2, "The game's original " + Path.GetFileName(text) + " changed since this backup (a game update?), so the backup can't be rebuilt.");
+		while (true)
+		{
+			int num2 = binaryReader.ReadInt32();
+			if (num2 < 0)
+			{
+				break;
+			}
+			int num3 = binaryReader.ReadInt32();
+			Binary.Require(num2 <= num - num3 && num3 > 0 && num3 <= DeltaChunk, "Invalid backup part.");
+			Binary.Require(binaryReader.Read(array, num2, num3) == num3, "Truncated backup part.");
+		}
+		return array;
+	}
+
 	public static string Apply(string root, Dictionary<string, byte[]> expected, Dictionary<string, byte[]> next, bool checkGame = true, string reason = null, string owner = null, Action beforeCommit = null)
 	{
 		if (checkGame)
@@ -111,7 +226,7 @@ public static class Transactions
 			string text3 = array[i];
 			if (expected[text3] != null)
 			{
-				File.WriteAllBytes(Path.Combine(text2, i + ".bin"), expected[text3]);
+				WriteBackup(root, text2, i, text3, expected[text3]);
 			}
 			list2.Add(Convert.ToBase64String(Encoding.UTF8.GetBytes(Path.GetFullPath(text3))) + "\t" + ((expected[text3] == null) ? "absent" : Binary.Hex(expected[text3])) + "\t" + ((next[text3] == null) ? "absent" : Binary.Hex(next[text3])));
 		}
@@ -120,7 +235,7 @@ public static class Transactions
 		{
 			if (expected[array[j]] != null)
 			{
-				Binary.Require(Binary.Same(expected[array[j]], ReadMaybe(Path.Combine(text2, j + ".bin"))), "Backup verification failed before writing.");
+				Binary.Require(Binary.Same(expected[array[j]], ReadBackup(root, text2, j)), "Backup verification failed before writing.");
 			}
 		}
 		List<string> list3 = new List<string>();
@@ -165,11 +280,13 @@ public static class Transactions
 			}
 			string text2 = SafePath(root, text);
 			string relative = text2.Substring(Path.GetFullPath(root).TrimEnd(new char[1] { '\\' }).Length + 1);
+			relative = KnownLayout(root, relative);
 			Binary.Require(relative.Equals("mods\\DAT\\stage\\u3cc-venue.txt", StringComparison.OrdinalIgnoreCase) || League.Packages.Any((string x) => string.Equals(relative, "mods\\" + x, StringComparison.OrdinalIgnoreCase)) || Regex.IsMatch(relative, "^((userdata|Xenia Canary\\\\content)\\\\([a-f0-9]+\\\\5451087D\\\\00000001\\\\)?(UFC2012_CAF_\\d{3}\\\\(CAFPRM|CAFTEX)\\.DAT|UFC2012_SYSTEM_DATA\\\\(CAFLIST|CAROLIST|CARO00[0-6])\\.DAT)|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\caf\\\\cafdata_yz\\.mpc|mods\\\\DAT\\\\stage\\\\0400_00_octlogo\\.tex|mods\\\\DAT\\\\ytx\\\\EN\\\\(career|generic|exhibition|guide|caf|shop)\\.ytx|mods\\\\DAT\\\\menu\\\\Structure\\.mpc|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\ytx\\\\EN\\\\system\\.ytx|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\shop\\\\CredShop\\.pac|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\careermode\\\\career_(background|param)\\.bin|ufc3\\.toml)$", RegexOptions.IgnoreCase), "Unsupported backup target.");
 			byte[] array3 = ReadMaybe(text2);
 			Binary.Require(((array3 == null) ? "absent" : Binary.Hex(array3)) == array2[2], "This file changed after the edit. Automatic restore stopped to protect newer progress: " + text2);
 			dictionary[text2] = array3;
-			byte[] array4 = ((array2[1] == "absent") ? null : File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(manifest), i - 1 + ".bin")));
+			byte[] array4 = ((array2[1] == "absent") ? null : ReadBackup(root, Path.GetDirectoryName(manifest), i - 1));
+			Binary.Require(array2[1] == "absent" || array4 != null, "Backup part missing.");
 			Binary.Require(((array4 == null) ? "absent" : Binary.Hex(array4)) == array2[1], "Backup checksum mismatch.");
 			if (text2.EndsWith("DAT\\careermode\\career_param.bin", StringComparison.OrdinalIgnoreCase))
 			{

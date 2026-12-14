@@ -58,7 +58,7 @@ public partial class EditorForm
 			Binary.Require(!File.Exists(Binary.Target(root, "DAT\\stage\\u3cc-venue.txt")), "WFA has a leftover arena request. Restore WFA in Arenas & events.");
 			string text4 = Path.Combine(root, "ufc3.exe");
 			Binary.Require(File.Exists(text4), "The original ufc3.exe is missing.");
-			ProcessStartInfo processStartInfo = new ProcessStartInfo(text4);
+			ProcessStartInfo processStartInfo = new ProcessStartInfo(text4, RecompConfig.LaunchArguments(root, RecompConfig.ReadLines(root)));
 			processStartInfo.WorkingDirectory = root;
 			processStartInfo.UseShellExecute = false;
 			return processStartInfo;
@@ -286,8 +286,20 @@ public partial class EditorForm
 
 	private void LaunchArena()
 	{
-		if (dirty && (int)MessageBox.Show(this, "Unsaved changes will not appear in the game. Launch with your last saved data?", "Launch game", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
+		if ((PendingFighterEdits() || PendingBackgroundEdits()) && (int)MessageBox.Show(this, "Unsaved changes will not appear in the game. Launch with your last saved data?", "Launch game", (MessageBoxButtons)4, (MessageBoxIcon)32) != 6)
 		{
+			return;
+		}
+		if (Binary.Reborn(root))
+		{
+			Transactions.GameClosed();
+			string text = GameEdition.IsMons(root) ? root : null;
+			if (text != null && !GameEdition.MonsSources().Any((string x) => string.Equals(Path.GetFullPath(x).TrimEnd('\\'), text, StringComparison.OrdinalIgnoreCase)))
+			{
+				MessageBox.Show(this, "UFC3MONS isn't set to this Reborn folder. Choose it in Launcher-Config.exe, or it will start another game.", "Launch game");
+			}
+			Process.Start(GameEdition.Launch(root));
+			status.Text = "Launching    /    " + GameEdition.Name(root);
 			return;
 		}
 		ProcessStartInfo processStartInfo = GamePlan();

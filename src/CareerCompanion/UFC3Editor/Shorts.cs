@@ -290,6 +290,34 @@ internal class Shorts
 		}
 	}
 
+	/// <summary>
+	/// Compresses a skin part and writes it into its slot (<paramref name="room"/> bytes at <paramref name="at"/>),
+	/// keeping the slot's 16-byte entry header from <paramref name="stockSlot"/>. If it doesn't fit, alpha is
+	/// simplified step by step until it does. Verified by decompressing it again.
+	/// </summary>
+	internal static void PutPart(byte[] archive, int at, int room, byte[] stockSlot, byte[] part, int index)
+	{
+		byte[] array = (byte[])part.Clone();
+		byte[] array2 = DeflatePart(array);
+		int num = 1;
+		while (array2.Length > room - 16 && num <= 64)
+		{
+			for (int i = 128; i < array.Length; i += 16)
+			{
+				int num2 = (array[i] + array[i + 1]) / 2;
+				array[i] = (array[i + 1] = (byte)(num2 / num * num));
+				Array.Clear(array, i + 2, 6);
+			}
+			array2 = DeflatePart(array);
+			num *= 2;
+		}
+		Binary.Require(array2.Length <= room - 16, "The " + Parts[index] + " skin part doesn't fit its slot. No files changed.");
+		Buffer.BlockCopy(stockSlot, 0, archive, at, 16);
+		Array.Clear(archive, at + 16, room - 16);
+		Buffer.BlockCopy(array2, 0, archive, at + 16, array2.Length);
+		Binary.Require(Binary.Same(array, InflatePart(archive, at, room, index)), "Shared skin verification failed.");
+	}
+
 	internal static byte[] SharedSkin(byte[] source, string original, byte[] donor, bool sleeves = false)
 	{
 		Binary.Require(source.Length == 387348480 && (donor == null || (donor.Length == 5570688 && SkinOK(donor, 0))), "Unsupported skin or archive.");
@@ -656,6 +684,22 @@ internal class Shorts
 		}
 	}
 
+	/// <summary>zlib-compresses a design (deflate with the zlib header and Adler-32), as the archive stores it.</summary>
+	private static byte[] Pack(byte[] b)
+	{
+		using MemoryStream memoryStream = new MemoryStream();
+		memoryStream.WriteByte(120);
+		memoryStream.WriteByte(156);
+		using (DeflateStream deflateStream = new DeflateStream(memoryStream, CompressionLevel.Optimal, leaveOpen: true))
+		{
+			deflateStream.Write(b, 0, b.Length);
+		}
+		byte[] array = new byte[4];
+		Binary.Put32(array, 0, (int)Adler(b));
+		memoryStream.Write(array, 0, 4);
+		return memoryStream.ToArray();
+	}
+
 	internal static byte[] ReplaceStyle(byte[] archive, string style, byte[] design)
 	{
 		int capacity;
@@ -663,19 +707,33 @@ internal class Shorts
 		byte[] array = Unpack(archive, num, capacity);
 		Binary.Require(design.Length == 696448 && Valid(design, 0), "Wrong design size.");
 		Array.Copy(design, 128, array, 128, 696320);
-		byte[] array3;
-		using (MemoryStream memoryStream = new MemoryStream())
+		byte[] array3 = Pack(array);
+		// A busier design than the cut's own can compress past the slot. Simplify step by step until it fits:
+		// first the alpha channel (flattened per block), then the lowest colour bits.
+		for (int num2 = 1; array3.Length > capacity - 16 && num2 <= 64; num2 *= 2)
 		{
-			memoryStream.WriteByte(120);
-			memoryStream.WriteByte(156);
-			using (DeflateStream deflateStream = new DeflateStream(memoryStream, CompressionLevel.Optimal, leaveOpen: true))
+			for (int i = 128; i < array.Length; i += 16)
 			{
-				deflateStream.Write(array, 0, array.Length);
+				int num3 = (array[i] + array[i + 1]) / 2;
+				array[i] = (array[i + 1] = (byte)(num3 / num2 * num2));
+				Array.Clear(array, i + 2, 6);
 			}
-			byte[] array2 = new byte[4];
-			Binary.Put32(array2, 0, (int)Adler(array));
-			memoryStream.Write(array2, 0, 4);
-			array3 = memoryStream.ToArray();
+			array3 = Pack(array);
+		}
+		for (int num4 = 1; array3.Length > capacity - 16 && num4 <= 3; num4++)
+		{
+			int num5 = ~((1 << num4) - 1) & 0xFFFF;
+			int num6 = (num5 & 0x1F) | ((num5 & 0x1F) << 11) | (((num5 << 1) & 0x3F) << 5);
+			for (int j = 128; j < array.Length; j += 16)
+			{
+				for (int k = 8; k < 12; k += 2)
+				{
+					int num7 = (array[j + k] | (array[j + k + 1] << 8)) & num6;
+					array[j + k] = (byte)num7;
+					array[j + k + 1] = (byte)(num7 >> 8);
+				}
+			}
+			array3 = Pack(array);
 		}
 		Binary.Require(array3.Length <= capacity - 16, "Design too large for this cut. Try another design.");
 		byte[] array4 = (byte[])archive.Clone();

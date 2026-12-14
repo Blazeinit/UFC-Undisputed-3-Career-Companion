@@ -17,6 +17,8 @@
     <ApplicationIcon>Resources\app.ico</ApplicationIcon>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>disable</Nullable>
+    <!-- Keep the builder's folder (and Windows user name) out of the EXE. -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
   </PropertyGroup>
 
   <ItemGroup>

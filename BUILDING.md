@@ -48,11 +48,34 @@ files. Results go to `unit-tests.txt` and the exit code is the number of
 failures. They also run under Mono on Linux.
 
 ```
-"UFC Undisputed 3 Career Companion.exe" --self-test <game-folder> <output-folder> [CAFPRM.DAT]
+"UFC Undisputed 3 Career Companion.exe" --self-test <game-folder> <output-folder> [CAFPRM.DAT] [full]
 ```
 
+`full` adds the career round trip: the game's 390 MB shared archive is copied
+into the test folder, career ink and shorts are written, removed and restored
+from backups the way the buttons do it, and the copies are deleted afterwards
+(about 30 seconds, 2 GB free space while it runs). Set `U3CC_TEST_TIMING=1` to
+see when each check finished.
+
 The original integration test. It reads a real game folder and save, and
-expects the Dan Leblanc career it was written against.
+expects the Dan Leblanc career it was written against. It picks the save the
+same way the career list does (so the Recomp's `ufc3-save-backup` copies are
+skipped) and only writes inside the output folder; the game folder is never
+changed.
+
+* It works whatever the fighter's training: it raises a learned move to
+  level 3, or lowers one to 1 if every learned move is already at 3.
+* The Options menu rebuild checks need the known Dream Battle menu pack. If
+  the installed `mods\DAT\menu\Structure.mpc` is a different one, put a copy
+  of the known pack in the output folder as `fixture-menu.mpc`; without it
+  those checks are reported as `SKIPPED`.
+* `TEST-RESULTS.txt` is always written. If a check fails, it keeps the checks
+  that passed and ends with a `STOPPED:` line naming the failure, and the
+  details go to `error.txt` beside the EXE.
+
+Windows can't start an EXE from a very long folder path ("The filename or
+extension is too long"). If that happens, copy the `bin/Release/net48` folder
+somewhere shorter first.
 
 ## Code map
 
@@ -67,7 +90,70 @@ Everything is in `src/CareerCompanion/UFC3Editor`.
 | Moves and gear | `MoveCatalog.cs`, `Move.cs`, `Roster.cs`, `Donor.cs`, `Camps.cs`, `Shop.cs`, `Shorts.cs`, `TattooInk.cs` |
 | Packaging | `Package.cs` (installer, uninstaller), `Integration.cs` (background watcher, hotkeys), `Standalone.cs` |
 | Look and navigation | `Theme.cs` (fonts, text and strap drawing), `Ink.cs` and `Studio.cs` (palette and artwork), `Banner.cs` (fighter header), `RailButton.cs`, `ActionButton.cs`, `EditorForm.Navigation.cs` (page list, Ctrl+K, back and forward) |
-| Product name and version | `AppInfo.cs` |
+| Product name and version | `AppInfo.cs` (every shipped change gets a new version: 1.2.0 → 1.2.1) |
+
+## Games and the switcher
+
+`GameEdition.cs` knows every game the Companion opens. A game is named by its
+root folder; saves, backups and settings live under that root and never mix.
+
+| Kind | Root | Game files | Saves |
+| --- | --- | --- | --- |
+| Recomp | folder with `ufc3.exe` | `mods`, then `assets` | `userdata` |
+| Reborn 1.1 (Xenia) | `Undisputed Reborn 1.1` | `UFC Undisputed Reborn 1.1\DAT` | `Xenia Canary\content` |
+| Reborn 1.1 (UFC3MONS) | `UFC Undisputed Reborn 1.1` itself | `DAT` | `.ufc3mons-*\user\Reborn-static-*` |
+
+* Switch game lists what `GameEdition.Detect` finds: the open game, the
+  default Recomp, UFC3MONS's `sources.ini` and the Recomps library folder.
+* Reborn edits its live game files, so before the first shared-skin edit the
+  original is kept in `UFC3-Editor-Settings\originals` (checked by hash).
+  "Keep after Customize" is off by default there: the files are also used online.
+* Not on Reborn: Arenas & events, live ratings, body unlock, roster careers
+  (its career index is version 8). UFC3MONS's ISO source isn't supported:
+  its game files stay inside the ISO.
+* Tests: `--edition-test <Undisputed Reborn 1.1> <output>` tries each write and
+  restore on copies in both layouts; `--preview-games <game> <output>` switches
+  through every game and saves pictures.
+## Game folder
+
+`RootMemory.cs` remembers the last game folder in
+`%LOCALAPPDATA%\UFC3 Career Companion\game-folder.txt`. At start-up the
+Companion tries, in order: `U3CC_SETUP_ROOT`, the remembered folder, the game
+folder the EXE sits in (the installed edition lives in `<game>\CareerCompanion`),
+then the default Recomp folder. The folder picker only appears when none of
+them holds `ufc3.exe` and its assets.
+
+## Tattoos
+
+`TattooInk.cs` copies ink between skin textures; `EditorForm.Tattoo.cs` is the
+studio (Gear → Copy tattoos…).
+
+* Roster skins (`DAT\chara\###\###.pac`) and created-fighter saves
+  (`CAFTEX.DAT`) lay the body out differently. `TattooTemplate.cs` holds a
+  32 × 32 map of each layout; a skin is matched against both, and ink is moved
+  part to part using the measured boxes in `TattooInk`. 13 legacy roster skins
+  match neither and only support box copies.
+* Ink is found as darkening against the local skin tone, ignoring warm marks
+  (nipples, navel), full-width rows on legs and torso (clothing, seams), skin
+  next to the background (outlines) and specks smaller than 24 pixels.
+* Only the DXT colour blocks that change are re-encoded, on all four mips;
+  alpha blocks and untouched blocks stay byte-identical.
+* Ink is added on top of the skin, so the studio warns when a part already has
+  ink. "Start from clean skin" uses the skin from before the first tattoo or
+  skin change (the oldest such Companion backup that still matches the current
+  skin outside the tattoo areas), so new ink replaces earlier studio ink; with
+  no parts ticked it removes it all.
+* Live in game: the Recomp opens a created fighter's save package
+  (`UFC2012_CAF_###`) each time it loads the fighter (Select Fighter, fight
+  intro), so a skin written while the game runs shows up after backing out of
+  the fighter screen and going back in. "Live in game" in the studio makes one
+  backup, then writes every preview with an atomic replace (retried if the game
+  has the file open at that moment). Re-enter the fighter screen after each
+  change. Other saves also write `CAFTEX.DAT` (the shorts design lives in it),
+  so the studio refuses to write over a skin that changed outside it.
+* `--preview-tattoo <game> <out.png> [roster id] [parts]` renders the studio
+  to a PNG without saving (parts: digits, `s` to swap sides, or
+  `box:x,y,w,h:x,y,w,h`).
 
 ## Design rule: fighters always show their in-game portraits
 
@@ -108,8 +194,52 @@ The Companion no longer pins itself to one Recomp build:
 
 If a Recomp update does break something, the likely places to look are the
 `GuestAddress` constants in `GameProcess.cs` and `ParseBaseLine` in the same
-file. The Dream Battle arena patches (`Resources/*.delta`) are still built
-against one arena build and need regenerating when that changes.
+file. The Dream Battle arena patches (`Resources/*.delta`) are built against
+Recomp 1.3.0's `ufc3.exe`, `rexgpu-xenosrd.dll`, `rexruntimerd.dll` and
+`TracyClientrd.dll`. The arena game (`CareerCompanion\Native`) is a separate
+copy, so it doesn't have to match the main game: `EditorForm.ArenaBase` takes
+each base file from the game folder if it still matches, otherwise from the
+Recomp updater's `update-backups\<date>-to-v<version>` folders (newest first),
+otherwise from `CareerCompanion\Base` (copies placed by hand). Recomp 1.3.1
+only replaced `ufc3.exe`, and its updater kept the 1.3.0 copy, so arenas build
+on 1.3.1 with no new patches. Launching checks only the arena copy's files.
+
+## Career mode looks
+
+Tattoo and shorts edits write the created fighter's `CAFTEX.DAT`. Exhibition
+and Select Fighter show it; career mode does not, because the game builds
+career skins at runtime from shared parts in `DAT\caf\cafdata_yz.mpc` (see the
+`ufc3.exe` setting text "the game's DXT compressor (CAF and career skins)").
+`CareerLook.cs` edits those shared parts, and every created fighter uses them:
+
+* Skin: there is one shared base skin, `texture\to0\00001\<part>d.dds`. Its
+  parts assemble into the created-fighter layout (`CareerLook.StockAtlas`), so
+  the tattoo engine stamps ink into that atlas exactly as it does into
+  `CAFTEX.DAT` (`TattooInk` works on either; a bare texture isn't signed). The
+  arm, torso, leg and hand parts are rebuilt from the game's own archive in
+  `assets` each time, never from the mods copy (so ink never stacks and can
+  always be removed; the face and feet are never touched) and
+  compressed back into their slots (`Shorts.PutPart`). The game's Customize
+  screen (career included) builds the body from these parts, and Finished
+  re-bakes `CAFTEX.DAT` from them, which drops ink that only `CAFTEX.DAT` had.
+  So since 1.2.1 the tattoo studio's Save writes the same ink to both files in
+  one transaction ("Keep after in-game Customize", on by default, game closed).
+* Shorts: `texture\tt0\<cut>\trd.dds` per shorts cut (`Shorts.Style` reads the
+  fighter's cut; it must be a basic cut). Since 1.2.2, Gear → Save shorts with
+  "Keep after Customize" ticked (game closed) writes the design there too, in
+  the same transaction as `CAFTEX.DAT`. A design that compresses past the
+  slot has its alpha (gloss) flattened per block, then its lowest colour bits
+  dropped, until it fits.
+* Both write `mods\DAT\caf\cafdata_yz.mpc` (387 MB) with the game closed and a
+  backup first.
+
+Backups (`Transactions.WriteBackup` / `ReadBackup`): a backed-up file of 16 MB
+or more under `mods` whose game original in `assets` has the same size is
+stored as `N.delta`: the 64 KB chunks that differ from the original, plus the
+original's path and hash. A shared-skin backup is then a few hundred KB to a
+few MB instead of 369 MB. Restore rebuilds the file and refuses if the
+original changed (a game update). Smaller files keep `N.bin`; old backups
+with `N.bin` still restore.
 
 ## Source history
 

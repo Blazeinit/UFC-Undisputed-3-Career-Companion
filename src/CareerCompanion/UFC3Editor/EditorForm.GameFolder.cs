@@ -20,27 +20,118 @@ namespace UFC3Editor;
 public partial class EditorForm
 {
 
+	/// <summary>
+	/// Opens a game folder at start-up without asking when one is known (see <see cref="RootMemory.Candidates"/>);
+	/// only shows the folder picker when none of them holds the game.
+	/// </summary>
 	internal bool PickEdition()
 	{
-		string environmentVariable = Environment.GetEnvironmentVariable("U3CC_SETUP_ROOT");
-		if (!string.IsNullOrEmpty(environmentVariable) && File.Exists(Path.Combine(environmentVariable, "ufc3.exe")))
+		string text = null;
+		foreach (string item in RootMemory.Candidates(AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), DefaultRoot))
 		{
 			try
 			{
-				LoadRoot(environmentVariable);
-				return true;
+				LoadRoot(item);
+				RootMemory.Save(root);
+				return paramSource != null;
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.Message);
+				text = text ?? ex.Message;
 			}
 		}
-		ChooseFolder();
+		if (text != null)
+		{
+			MessageBox.Show(this, text + "\n\nChoose the game folder.", "Game folder");
+		}
+		ChooseFolder(startup: true);
 		if (!string.IsNullOrEmpty(root) && fighters != null)
 		{
 			return paramSource != null;
 		}
 		return false;
+	}
+
+	/// <summary>The games on this PC, the open one ticked. Picking another one switches to it and remembers it.</summary>
+	private void AddGames(ContextMenuStrip menu)
+	{
+		foreach (string item in GameEdition.Detect(Library, new string[2] { root, DefaultRoot }))
+		{
+			string folder = item;
+			bool current = string.Equals(folder, root, StringComparison.OrdinalIgnoreCase);
+			ToolStripItem toolStripItem = menu.Items.Add((current ? "✓  " : "      ") + GameEdition.Name(folder), null, delegate
+			{
+				Guard(delegate
+				{
+					SwitchGame(folder);
+				});
+			});
+			toolStripItem.ToolTipText = folder;
+			if (current)
+			{
+				toolStripItem.Font = new Font(this.Font, FontStyle.Bold);
+			}
+		}
+	}
+
+	/// <summary>For --preview-games: the menu's game list, then a switch through every game and back, one picture each.</summary>
+	internal void SwitchPreview(string folder)
+	{
+		List<string> lines = new List<string>();
+		string first = root;
+		using (ContextMenuStrip menu = new ContextMenuStrip())
+		{
+			menu.BackColor = Ink.Card;
+			menu.ForeColor = Ink.Light;
+			menu.Renderer = new ToolStripProfessionalRenderer(new PopupColors());
+			menu.ShowImageMargin = false;
+			menu.Font = this.Font;
+			AddGames(menu);
+			menu.Show(this, new Point(220, 200));
+			Application.DoEvents();
+			using Bitmap bitmap = new Bitmap(menu.Width, menu.Height);
+			menu.DrawToBitmap(bitmap, new Rectangle(0, 0, menu.Width, menu.Height));
+			bitmap.Save(Path.Combine(folder, "menu.png"));
+			lines.AddRange(from ToolStripItem x in menu.Items
+				select x.Text.Trim() + "   " + x.ToolTipText);
+		}
+		List<string> games = GameEdition.Detect(Library, new string[2] { root, DefaultRoot });
+		foreach (string item in games.Where((string x) => !string.Equals(x, first, StringComparison.OrdinalIgnoreCase)).Concat(new string[1] { first }))
+		{
+			SwitchGame(item, remember: false);
+			Application.DoEvents();
+			lines.Add("switched to " + GameEdition.Name(root) + ": " + status.Text);
+			using Bitmap bitmap2 = new Bitmap(this.Width, this.Height);
+			this.DrawToBitmap(bitmap2, new Rectangle(0, 0, this.Width, this.Height));
+			bitmap2.Save(Path.Combine(folder, GameEdition.Kind(root) + ".png"));
+		}
+		File.WriteAllLines(Path.Combine(folder, "games.txt"), lines);
+	}
+
+	private void SwitchGame(string folder, bool remember = true)
+	{
+		if (string.Equals(folder, root, StringComparison.OrdinalIgnoreCase) || !Discard())
+		{
+			return;
+		}
+		string back = root;
+		try
+		{
+			LoadRoot(folder);
+			if (remember)
+			{
+				RootMemory.Save(root);
+			}
+		}
+		catch (Exception)
+		{
+			// Never leave half of one game and half of another on screen.
+			if (!string.IsNullOrEmpty(back) && !string.Equals(back, folder, StringComparison.OrdinalIgnoreCase))
+			{
+				LoadRoot(back);
+			}
+			throw;
+		}
 	}
 
 	private void Browse(object sender, EventArgs e)
@@ -52,10 +143,17 @@ public partial class EditorForm
 		val.ShowImageMargin = false;
 		val.Font = this.Font;
 		ContextMenuStrip menu = val;
+		AddGames(menu);
+		menu.Items.Add("Choose another folder…", null, delegate
+		{
+			ChooseFolder();
+		});
+		menu.Items.Add(new ToolStripSeparator());
 		menu.Items.Add("Launch game…", null, delegate
 		{
 			Guard(LaunchArena);
 		});
+		bool native = !Binary.Reborn(root);
 		menu.Items.Add("Explain launch checks", null, delegate
 		{
 			CheckHelp();
@@ -66,11 +164,11 @@ public partial class EditorForm
 			{
 				ArenaLibrary();
 			});
-		});
+		}).Enabled = native;
 		menu.Items.Add("Remove arena patch…", null, delegate
 		{
 			Guard(RemoveArena);
-		});
+		}).Enabled = native;
 		menu.Items.Add("About and installation diagnostics", null, delegate
 		{
 			Guard(delegate
@@ -93,7 +191,7 @@ public partial class EditorForm
 				string text2 = Standalone.Active(root);
 				string text3 = ((text2 == "Current mods") ? root : Standalone.Folder(root, text2));
 				string path3 = Binary.Target(text3, "DAT\\stage\\u3cc-venue.txt");
-				MessageBox.Show(this, AppInfo.Name + " " + AppInfo.Version + "   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
+				MessageBox.Show(this, AppInfo.Name + " " + AppInfo.Display + "   /   Arena library\n" + (Integration.Installed ? "Installed edition" : "Portable edition") + "\n\nRecomp   " + (File.Exists(path) ? File.ReadAllText(path).Trim() : "Unknown version") + "     /     " + ((processesByName.Length > 0) ? "Running" : "Closed") + "\n" + root + "\nSHA-256   " + text + "\n\nLaunch profile   " + text2 + "\nPresentation   " + League.Current(text3) + "\nVenue request   " + (File.Exists(path3) ? File.ReadAllText(path3).Trim() : "None") + "\n" + (File.Exists(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe")) ? "Arena build detected. Verified at launch." : "Original game only. Install 3D arenas for extra venues.") + "\n\nCtrl+Shift+U   Overlay     /     Ctrl+Shift+J   Installed tray helper\nBackups   " + Path.Combine(root, "UFC3-Editor-Backups"), "About and diagnostics");
 			});
 		});
 		menu.Items.Add("Use default Recomp folder", null, delegate
@@ -103,6 +201,7 @@ public partial class EditorForm
 				if (Discard())
 				{
 					LoadRoot(DefaultRoot);
+					RootMemory.Save(root);
 				}
 			});
 		}).Enabled = Directory.Exists(DefaultRoot);
@@ -113,17 +212,13 @@ public partial class EditorForm
 			gamepadPrior = 0;
 			status.Text = (gamepadOn ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
 		});
-		if (Binary.Reborn(root))
+		if (GameEdition.Kind(root) == GameKind.Reborn)
 		{
 			menu.Items.Add("Reborn portrait settings…", null, delegate
 			{
 				Guard(ToggleXeniaReadback);
 			});
 		}
-		menu.Items.Add("Choose another folder…", null, delegate
-		{
-			ChooseFolder();
-		});
 		menu.Closed += delegate
 		{
 			this.BeginInvoke(new Action((menu).Dispose));
@@ -132,22 +227,24 @@ public partial class EditorForm
 		menu.Show(val2, new Point(0, 0), (ToolStripDropDownDirection)1);
 	}
 
-	private void ChooseFolder()
+	/// <param name="startup">At start-up nothing can have been edited yet, so there is nothing to discard.</param>
+	private void ChooseFolder(bool startup = false)
 	{
 		FolderBrowserDialog d = new FolderBrowserDialog();
 		try
 		{
-			d.Description = "Choose the Recomp folder containing ufc3.exe";
-			d.SelectedPath = rootBox.Text;
+			d.Description = "Choose a game folder: the Recomp (with ufc3.exe), UFC3MONS, or Undisputed Reborn 1.1";
+			d.SelectedPath = (string.IsNullOrEmpty(rootBox.Text) ? (RootMemory.Load() ?? (Directory.Exists(DefaultRoot) ? DefaultRoot : "")) : rootBox.Text);
 			if ((int)d.ShowDialog(this) != 1)
 			{
 				return;
 			}
 			Guard(delegate
 			{
-				if (Discard())
+				if (startup || Discard())
 				{
 					LoadRoot(d.SelectedPath);
+					RootMemory.Save(root);
 				}
 			});
 		}
@@ -163,15 +260,19 @@ public partial class EditorForm
 	public void LoadRoot(string path)
 	{
 		string previousPath = ((this.fighter == null) ? null : this.fighter.SelectionKey);
-		string text = Path.GetFullPath(path.Trim()).TrimEnd(new char[1] { '\\' });
-		Binary.Require(File.Exists(Binary.Asset(text, "DAT\\static_x.mpc")), "Select the Recomp folder containing assets.");
-		Binary.Require(!Binary.Reborn(text), "This edition supports native Recomp only.");
+		string text = GameEdition.Resolve(path.Trim());
+		Binary.Require(text != null, "No supported game in this folder. Choose the Recomp folder (with ufc3.exe and assets), the UFC3MONS folder, or the Undisputed Reborn 1.1 folder.");
 		gameWindow = IntPtr.Zero;
 		overlayNotice.Stop();
 		root = text;
 		PlatformControls();
 		rootBox.Text = root;
-		edition.Text = (Binary.Reborn(root) ? "REBORN  1.1    /    V" + AppInfo.Version : "RECOMP    /    V" + AppInfo.Version);
+		edition.Text = (GameEdition.Kind(root) switch
+		{
+			GameKind.Mons => "UFC3MONS    /    V",
+			GameKind.Reborn => "REBORN  1.1    /    V",
+			_ => "RECOMP    /    V"
+		}) + AppInfo.Version;
 		loading = true;
 		try
 		{

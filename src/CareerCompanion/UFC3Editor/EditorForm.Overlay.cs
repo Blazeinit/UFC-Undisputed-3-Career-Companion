@@ -59,7 +59,7 @@ public partial class EditorForm
 			this.DoubleBuffered = true;
 			this.KeyPreview = true;
 			this.Text = "Career Companion overlay";
-			this.Opacity = 0.98;
+			this.Opacity = 1.0;
 		}
 	}
 
@@ -237,14 +237,21 @@ public partial class EditorForm
 
 	private IntPtr FindGameWindow()
 	{
-		Process[] processesByName = Process.GetProcessesByName(Binary.Reborn(root) ? "xenia_canary" : "ufc3");
+		bool mons = GameEdition.IsMons(root);
+		string text = mons ? GameEdition.MonsProgram(root) : (Binary.Reborn(root) ? Path.Combine(root, "Xenia Canary") : root);
+		if (text == null)
+		{
+			return IntPtr.Zero;
+		}
+		// UFC3MONS starts UFC3.exe, which hosts the game in one of data\ufc3-*.exe.
+		Process[] processesByName = mons ? Process.GetProcesses().Where((Process x) => x.ProcessName.StartsWith("ufc3", StringComparison.OrdinalIgnoreCase)).ToArray() : Process.GetProcessesByName(Binary.Reborn(root) ? "xenia_canary" : "ufc3");
 		foreach (Process process in processesByName)
 		{
 			using (process)
 			{
 				try
 				{
-					if (process.MainWindowHandle != IntPtr.Zero && string.Equals(Path.GetDirectoryName(process.MainModule.FileName), Binary.Reborn(root) ? Path.Combine(root, "Xenia Canary") : root, StringComparison.OrdinalIgnoreCase))
+					if (process.MainWindowHandle != IntPtr.Zero && (mons ? process.MainModule.FileName.StartsWith(text + "\\", StringComparison.OrdinalIgnoreCase) : string.Equals(Path.GetDirectoryName(process.MainModule.FileName), text, StringComparison.OrdinalIgnoreCase)))
 					{
 						return process.MainWindowHandle;
 					}
@@ -371,7 +378,7 @@ public partial class EditorForm
 	{
 		if (!SystemInformation.IsMenuAnimationEnabled || !overlayForm.Visible)
 		{
-			overlayForm.Opacity = 0.98;
+			overlayForm.Opacity = 1.0;
 			return;
 		}
 		overlayForm.Opacity = 0.1;
@@ -486,10 +493,17 @@ public partial class EditorForm
 	{
 		OverlayWindow h = (overlayForm = new OverlayWindow());
 		overlayCompact = false;
+		// A rebuilt overlay adds new handlers; the old window's handlers do nothing once it is closed.
+		// The fade ends fully opaque: a see-through (layered) window over the game would make
+		// Windows blend it into every game frame for as long as the overlay is up.
 		overlayFade.Tick += delegate
 		{
+			if (h.IsDisposed)
+			{
+				return;
+			}
 			double num2 = Math.Min(1.0, overlayFadeClock.ElapsedMilliseconds / 190.0);
-			h.Opacity = 0.98 * (1.0 - Math.Pow(1.0 - num2, 3.0));
+			h.Opacity = ((num2 >= 1.0) ? 1.0 : Math.Max(0.1, 1.0 - Math.Pow(1.0 - num2, 3.0)));
 			if (num2 >= 1.0)
 			{
 				overlayFade.Stop();
@@ -498,7 +512,10 @@ public partial class EditorForm
 		overlayNotice.Tick += delegate
 		{
 			overlayNotice.Stop();
-			h.Invalidate();
+			if (!h.IsDisposed)
+			{
+				h.Invalidate();
+			}
 		};
 		Func<string, int, int, int, Action, Button> func = delegate(string label, int x, int y, int w, Action click)
 		{

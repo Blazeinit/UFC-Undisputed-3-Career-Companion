@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace UFC3Editor;
+
+public static partial class Tests
+{
+	/// <summary>
+	/// --edition-test &lt;Undisputed Reborn 1.1 folder&gt; &lt;output folder&gt;: reads the Reborn game and tries every kind
+	/// of write on copies, once laid out for Xenia and once for UFC3MONS. The game folder is only read.
+	/// </summary>
+	public static void RunReborn(string game, string output)
+	{
+		Directory.CreateDirectory(output);
+		try
+		{
+			Check(GameEdition.Kind(game) == GameKind.Reborn, "Reborn: the folder is recognised");
+			Dictionary<int, Move> moves = MoveCatalog.Load(game);
+			Roster roster = Roster.Load(game, moves);
+			Check(moves.Count == 407 && roster.Fighters.Count > 300, "Reborn: " + moves.Count + " techniques and " + roster.Fighters.Count + " roster donors read");
+			string save = EditorForm.SaveFiles(game).FirstOrDefault((string x) => Path.GetFileName(x) == "CAFPRM.DAT" && Fighter.Open(x).Career);
+			if (save == null)
+			{
+				log.Add("SKIPPED: no created career in the Reborn saves, so writes can't be tried.");
+				return;
+			}
+			Layout(game, output, save, moves, roster, mons: false);
+			Layout(game, output, save, moves, roster, mons: true);
+		}
+		catch (Exception ex)
+		{
+			log.Add("STOPPED: " + ex.Message);
+			throw;
+		}
+		finally
+		{
+			File.WriteAllLines(Path.Combine(output, "TEST-RESULTS.txt"), log);
+		}
+	}
+
+	private static void Layout(string game, string output, string save, Dictionary<int, Move> moves, Roster roster, bool mons)
+	{
+		string name = mons ? "UFC3MONS" : "Reborn (Xenia)";
+		string top = Path.Combine(output, "fx" + Guid.NewGuid().ToString("N").Substring(0, 6));
+		string root = mons ? Path.Combine(top, GameEdition.RebornData) : top;
+		string data = Path.Combine(top, GameEdition.RebornData);
+		string source = GameEdition.RebornFolder(game);
+		string account = mons ? Path.Combine(data, ".ufc3mons-p11-test", "user", "Reborn-static-r9", "B13EBABEBABEBABE") : Path.Combine(top, "Xenia Canary", "content", "E03000004B821A46");
+		string package = Path.Combine(account, "5451087D", "00000001", Path.GetFileName(Path.GetDirectoryName(save)));
+		string system = Path.Combine(account, "5451087D", "00000001", "UFC2012_SYSTEM_DATA");
+		try
+		{
+			foreach (string item in new string[5] { "DAT\\static_x.mpc", "DAT\\shop\\CredShop.pac", "DAT\\careermode\\career_param.bin", "DAT\\careermode\\career_background.bin", Shorts.Archive })
+			{
+				Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(data, item)));
+				File.Copy(Path.Combine(source, item), Path.Combine(data, item));
+			}
+			Directory.CreateDirectory(package);
+			Directory.CreateDirectory(system);
+			foreach (string file in Directory.GetFiles(Path.GetDirectoryName(save)))
+			{
+				File.Copy(file, Path.Combine(package, Path.GetFileName(file)));
+			}
+			File.Copy(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(save)), "UFC2012_SYSTEM_DATA", "CAFLIST.DAT"), Path.Combine(system, "CAFLIST.DAT"));
+			Check(GameEdition.Kind(root) == (mons ? GameKind.Mons : GameKind.Reborn), name + ": the layout is recognised");
+			string caf = EditorForm.SaveFiles(root).Single();
+			Check(caf == Path.Combine(package, "CAFPRM.DAT"), name + ": the created fighter is found in its own saves");
+
+			// Ratings, through the same calls as Save fighter.
+			Fighter fighter = Fighter.Open(caf);
+			int[] stats = Binary.Slice(fighter.Caf, 172, 22).Select((byte x) => (int)x).ToArray();
+			stats[0] = (stats[0] == 77) ? 78 : 77;
+			string made = Transactions.Apply(root, fighter.Expected(), fighter.Output(fighter.Edit(stats, fighter.Caf[119273], new Dictionary<int, int>(), moves)), checkGame: false, "Ratings", fighter.Name);
+			Check(Fighter.Open(caf).Caf[172] == stats[0], name + ": a rating edit is saved and reads back");
+			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
+			Check(Binary.Same(File.ReadAllBytes(caf), fighter.Caf), name + ": Restore backup undoes it byte for byte");
+
+			// Shared game files: the CRED shop.
+			string shop = Binary.Target(root, "DAT\\shop\\CredShop.pac");
+			byte[] prices = File.ReadAllBytes(shop);
+			made = Transactions.Apply(root, new Dictionary<string, byte[]> { { shop, prices } }, new Dictionary<string, byte[]> { { shop, Shop.Free(prices) } }, checkGame: false);
+			Check(Shop.Prices(File.ReadAllBytes(shop)).All((int o) => Binary.U32(File.ReadAllBytes(shop), o) == 0), name + ": free training is written to the game's shop");
+			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
+			Check(Binary.Same(File.ReadAllBytes(shop), prices), name + ": the shop is restored");
+
+			// Tattoos: the saved skin and, opted in, the shared skin.
+			Shorts inked = Shorts.Skins(game, roster).FirstOrDefault((Shorts x) => StandardInk(x));
+			Binary.Require(inked != null, "No roster skin with clear ink found.");
+			SkinMap skin = SkinMap.Read(inked.Skin(), 0);
+			double[] coverage = TattooInk.Coverage(skin, TattooInk.DefaultSensitivity);
+			TattooPart part = (TattooPart)((coverage[1] >= coverage[0]) ? 1 : 0);
+			string tex = Path.Combine(package, "CAFTEX.DAT");
+			byte[] clean = File.ReadAllBytes(tex);
+			byte[] worn = TattooInk.Apply(clean, skin, new TattooPart[1] { part }, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false);
+			Shorts.Verify(worn);
+			string key = CareerLook.ArchivePath(root);
+			byte[] before;
+			byte[] after = CareerLook.Skin(root, (byte[] atlas) => TattooInk.Apply(atlas, skin, new TattooPart[1] { part }, TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false), new int[1] { CareerLook.PartIndex(part) }, out before);
+			CareerLook.KeepOriginal(root);
+			Check(Binary.Same(File.ReadAllBytes(CareerLook.KeptOriginal(root)), before), name + ": the original shared skin is kept before the first edit");
+			made = Transactions.Apply(root, new Dictionary<string, byte[]> { { tex, clean }, { key, before } }, new Dictionary<string, byte[]> { { tex, worn }, { key, after } }, checkGame: false, "Tattoos", fighter.Name);
+			Check(Binary.Same(File.ReadAllBytes(tex), worn) && Binary.Same(File.ReadAllBytes(key), after), name + ": " + inked.name.Split('/')[0].Trim() + "'s ink is written to the fighter and the shared skin");
+			Check(new DirectoryInfo(made).GetFiles().Sum((FileInfo x) => x.Length) < 40000000, name + ": that backup stays small");
+			byte[] now;
+			Check(Binary.Same(CareerLook.Skin(root, null, new int[0], out now), before) && Binary.Same(now, after), name + ": the shared ink can be taken off again");
+			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
+			Check(Binary.Same(File.ReadAllBytes(tex), clean) && Binary.Same(File.ReadAllBytes(key), before), name + ": Restore backup undoes both");
+
+			// Shorts design from Reborn's own roster.
+			Shorts design = Shorts.Catalog(game, roster).First();
+			byte[] dressed = design.Patch(clean);
+			Binary.SignTexture(dressed);
+			Shorts.Verify(dressed);
+			Check(!Binary.Same(dressed, clean), name + ": " + design.name.Split('/')[0].Trim() + "'s shorts fit the saved texture");
+		}
+		finally
+		{
+			if (Directory.Exists(top))
+			{
+				Directory.Delete(top, recursive: true);
+			}
+		}
+	}
+
+	private static bool StandardInk(Shorts shorts)
+	{
+		SkinMap skinMap = SkinMap.Read(shorts.Skin(), 0);
+		if (!skinMap.Known)
+		{
+			return false;
+		}
+		double[] array = TattooInk.Coverage(skinMap, TattooInk.DefaultSensitivity);
+		return Math.Max(array[0], array[1]) > 0.05;
+	}
+}

@@ -67,6 +67,21 @@ internal static class RecompConfig
 		return v.Trim('"');
 	}
 
+	/// <summary>
+	/// Arguments for starting ufc3.exe directly. Without the launcher the game runs stock unless
+	/// mods_enabled is set, and saves made with the mod pack can crash it when a match loads. So
+	/// mods are switched on whenever a mods folder exists, unless ufc3.toml turns them off on purpose.
+	/// </summary>
+	internal static string LaunchArguments(string root, IList<string> lines)
+	{
+		if (!Directory.Exists(Path.Combine(root, "mods")))
+		{
+			return "";
+		}
+		string text = Get(lines, "mods_enabled");
+		return string.Equals(text, "false", StringComparison.OrdinalIgnoreCase) ? "" : "--mods_enabled=true";
+	}
+
 	/// <summary>The lines with one setting replaced, or appended when absent.</summary>
 	internal static string[] Set(IList<string> lines, string key, string rawValue)
 	{

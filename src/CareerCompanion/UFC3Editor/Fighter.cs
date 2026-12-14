@@ -98,7 +98,7 @@ public class Fighter
 		}
 		Binary.Require(list.Count == 1, "Cannot uniquely match this fighter to CAFLIST.");
 		fighter.Slot = list[0];
-		fighter.Pending = path.IndexOf("\\Xenia Canary\\content\\", StringComparison.OrdinalIgnoreCase) >= 0 && fighter.Career && fighter.Caf.Skip(172).Take(147284).All((byte v) => v == 0) && Binary.Slice(fighter.Caf, 179344, 22).All((byte v) => v == 1) && Binary.Slice(fighter.List, 272 + fighter.Slot * 8864, 22).All((byte v) => v == 1);
+		fighter.Pending = (path.IndexOf("\\Xenia Canary\\content\\", StringComparison.OrdinalIgnoreCase) >= 0 || path.IndexOf("\\.ufc3mons-", StringComparison.OrdinalIgnoreCase) >= 0) && fighter.Career && fighter.Caf.Skip(172).Take(147284).All((byte v) => v == 0) && Binary.Slice(fighter.Caf, 179344, 22).All((byte v) => v == 1) && Binary.Slice(fighter.List, 272 + fighter.Slot * 8864, 22).All((byte v) => v == 1);
 		if (fighter.Pending)
 		{
 			fighter.Career = false;

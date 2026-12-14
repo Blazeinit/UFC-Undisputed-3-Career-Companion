@@ -25,6 +25,12 @@ internal sealed class CareerRecord
 
 	internal string FileData => Path.Combine(Path.GetDirectoryName(FileName), "CARO" + Bank.ToString("000") + ".DAT");
 
+	/// <summary>True for Undisputed Reborn's roster-career index (version 8), which the Companion can't edit.</summary>
+	internal static bool RebornIndex(byte[] data)
+	{
+		return data.Length == 1368032 && Binary.U32(data, 32) == 8;
+	}
+
 	internal static IEnumerable<CareerRecord> Read(string file, byte[] data)
 	{
 		Binary.Require(data.Length == 205248 && Binary.U32(data, 32) == 7, "Unknown career index.");

@@ -461,6 +461,33 @@ public partial class EditorForm
 		}
 	}
 
+	/// <summary>
+	/// A copy of <paramref name="name"/> with the given SHA-256 for building the arena game. The arena patches
+	/// are made for one Recomp build (1.3.0); after a Recomp update the game folder holds a newer file, but the
+	/// Recomp's updater keeps the replaced one in update-backups\&lt;date&gt;-to-v&lt;version&gt;. Checks the game
+	/// folder first, then update-backups newest first, then CareerCompanion\Base (for copies placed by hand).
+	/// </summary>
+	internal static string ArenaBase(string game, string name, string hash)
+	{
+		List<string> list = new List<string> { Path.Combine(game, name) };
+		string path = Path.Combine(game, "update-backups");
+		if (Directory.Exists(path))
+		{
+			list.AddRange(from d in Directory.GetDirectories(path)
+				orderby Path.GetFileName(d) descending
+				select Path.Combine(d, name));
+		}
+		list.Add(Path.Combine(game, "CareerCompanion", "Base", name));
+		foreach (string item in list)
+		{
+			if (File.Exists(item) && string.Equals(Package.Digest(item).Replace("-", ""), hash, StringComparison.OrdinalIgnoreCase))
+			{
+				return item;
+			}
+		}
+		return null;
+	}
+
 	internal static void InstallArenaFiles(string game, Action<string> report)
 	{
 		Transactions.GameClosed();
@@ -473,6 +500,7 @@ public partial class EditorForm
 			"TracyClientrd.dll|4562233ECBF1CF742E992F22140234975E529EFBB3CA6D1006899AA500FAAC0D|23600193161A94080A2AD154B63928DBBAAC35D398999A43A688E26D44150706", "ufc3.exe|A074037439D846B4626C473614EC92634521C275E580E289B794ADBF3B099FF2|B213430CAD58A30240C22F6C1F016E7D817A7D34533983BA9E526F68B7420501", "vcruntime140_1.dll|1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F|1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F", "vcruntime140.dll|D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066|D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066"
 		};
 		report("Checking Recomp compatibility...");
+		Dictionary<string, string> sources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 		string[] array2 = array;
 		foreach (string text3 in array2)
 		{
@@ -481,7 +509,15 @@ public partial class EditorForm
 			Binary.Require(File.Exists(text4), "Missing " + array3[0] + ". Repair Recomp first.");
 			if (array3[1] != array3[2])
 			{
-				CheckArenaFile(text4, array3[1]);
+				// Patched files must be the exact build the patches were made for; after a Recomp update
+				// the updater's backup of the replaced file is used instead.
+				string text11 = ArenaBase(game, array3[0], array3[1]);
+				Binary.Require(text11 != null, "The 3D arena patches are made for Recomp 1.3.0, and " + array3[0] + " in your game folder is from another build (Recomp " + (GameProcess.RecompVersion(game) ?? "unknown") + "). No 1.3.0 copy was found in update-backups. Put Recomp 1.3.0's " + array3[0] + " in CareerCompanion\\Base and try again.");
+				sources[array3[0]] = text11;
+				if (!string.Equals(text11, text4, StringComparison.OrdinalIgnoreCase))
+				{
+					report("Using Recomp 1.3.0's " + array3[0] + " from " + Path.GetFileName(Path.GetDirectoryName(text11)) + ". Your normal game is unchanged.");
+				}
 			}
 		}
 		Directory.CreateDirectory(text);
@@ -522,7 +558,7 @@ public partial class EditorForm
 				report("Building and verifying " + array7[0] + "...");
 				list.Add(text10 + ".src");
 				list.Add(text10 + ".dst");
-				ArenaDelta.Build(text9, text5, text10);
+				ArenaDelta.Build(sources.TryGetValue(array7[0], out var value) ? value : text9, text5, text10);
 				CheckArenaFile(text10, array7[2]);
 			}
 			foreach (string item in list)
@@ -1071,16 +1107,16 @@ public partial class EditorForm
 		Binary.Require(BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", "") == expected, "Incompatible " + file + ". Keep WFA if your Recomp build is unsupported.");
 	}
 
+	/// <summary>
+	/// The verified arena game. It is a separate, self-contained copy, so only its own patched files are
+	/// checked: a Recomp update to the main game folder doesn't stop arenas from launching.
+	/// </summary>
 	private string ArenaGame()
 	{
 		string path = Path.Combine(root, "CareerCompanion", "Native");
-		CheckArenaFile(Path.Combine(root, "rexgpu-xenosrd.dll"), "8F9988BF6089A535B90DD8D5E59C8E8597253E6A9588BE18014789AC9EC37641");
 		CheckArenaFile(Path.Combine(path, "rexgpu-xenosrd.dll"), "2D04FBEA84E064E9129083E364D605FB99249CC06D2F6836083037DD785B901C");
-		CheckArenaFile(Path.Combine(root, "rexruntimerd.dll"), "DB9957F46EA41C172FACE277F7E2781FFAA0A419E5B9A2BE7794113B1DF62A0A");
 		CheckArenaFile(Path.Combine(path, "rexruntimerd.dll"), "8279E514C1F31B3C0902786D538599B62B29E4A0D168A4EF970F6DE6DAF833D1");
-		CheckArenaFile(Path.Combine(root, "TracyClientrd.dll"), "4562233ECBF1CF742E992F22140234975E529EFBB3CA6D1006899AA500FAAC0D");
 		CheckArenaFile(Path.Combine(path, "TracyClientrd.dll"), "23600193161A94080A2AD154B63928DBBAAC35D398999A43A688E26D44150706");
-		CheckArenaFile(Path.Combine(root, "ufc3.exe"), "A074037439D846B4626C473614EC92634521C275E580E289B794ADBF3B099FF2");
 		CheckArenaFile(Path.Combine(path, "ufc3.exe"), "B213430CAD58A30240C22F6C1F016E7D817A7D34533983BA9E526F68B7420501");
 		return Path.Combine(path, "ufc3.exe");
 	}

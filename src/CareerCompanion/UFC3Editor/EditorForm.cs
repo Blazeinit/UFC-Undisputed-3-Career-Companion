@@ -476,7 +476,7 @@ public partial class EditorForm : Form
 		}
 		Studio.Dark(this);
 		this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-		this.Text = AppInfo.Name + " v" + AppInfo.Version;
+		this.Text = AppInfo.Name + " v" + AppInfo.Display;
 		this.MinimumSize = new Size(1100, 725);
 		Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
 		this.Size = new Size(Math.Min(1340, workingArea.Width - 24), Math.Min(920, workingArea.Height - 24));
@@ -522,13 +522,128 @@ public partial class EditorForm : Form
 		}
 	}
 
+	/// <summary>
+	/// Asks before throwing away edits, but only real ones: the edit flags are also raised by controls
+	/// refreshing themselves, so this builds what Save would write and asks only if it differs from the files.
+	/// </summary>
 	private bool Discard()
 	{
-		if (dirty || saveRealismButton.Enabled)
+		bool flag = PendingFighterEdits();
+		bool flag2 = PendingBackgroundEdits();
+		if (!flag)
 		{
-			return (int)MessageBox.Show(this, "Discard unapplied edits?", "Unapplied edits", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6;
+			fighterDirty = false;
+		}
+		if (!flag2)
+		{
+			bgDirty = false;
+		}
+		if (flag || flag2 || saveRealismButton.Enabled)
+		{
+			string text = string.Join(", ", new string[3]
+			{
+				flag ? ("changes to " + ((fighter == null) ? "the fighter" : fighter.Name)) : null,
+				flag2 ? "new-career ratings" : null,
+				saveRealismButton.Enabled ? "realism rules" : null
+			}.Where((string x) => x != null));
+			return (int)MessageBox.Show(this, "You have unsaved " + text + ". Discard them?", "Unsaved edits", (MessageBoxButtons)4, (MessageBoxIcon)32) == 6;
 		}
 		return true;
+	}
+
+	/// <summary>True when there are edits that saving would actually write; never commits a cell being typed in.</summary>
+	private bool HasRealEdits()
+	{
+		return PendingFighterEdits(endEdit: false) || PendingBackgroundEdits(endEdit: false) || saveRealismButton.Enabled;
+	}
+
+	/// <summary>True when saving the fighter now would change a file (invalid entries count as pending).</summary>
+	private bool PendingFighterEdits(bool endEdit = true)
+	{
+		if (!fighterDirty || fighter == null || stats.Rows.Count != 22)
+		{
+			return false;
+		}
+		if (!endEdit && (stats.IsCurrentCellInEditMode || tech.IsCurrentCellInEditMode))
+		{
+			return true;
+		}
+		try
+		{
+			if (endEdit)
+			{
+				stats.EndEdit();
+				tech.EndEdit();
+			}
+			int[] array = (from DataGridViewRow r in stats.Rows
+				select Cell(r, 1, 255)).ToArray();
+			Dictionary<int, int> dictionary = new Dictionary<int, int>();
+			foreach (DataGridViewRow item in tech.Rows)
+			{
+				dictionary[(int)item.Cells[0].Value] = Cell(item, 3, 3);
+			}
+			Dictionary<string, byte[]> dictionary2 = fighter.Edit(array, (int)actions.Value, dictionary, moves, importing);
+			if (pendingCamps != null)
+			{
+				camps.Apply(dictionary2[fighter.PathName], pendingCamps);
+			}
+			Dictionary<string, byte[]> dictionary3 = fighter.Expected();
+			return fighter.Output(dictionary2).Any((KeyValuePair<string, byte[]> kv) => !dictionary3.TryGetValue(kv.Key, out var value) || !Binary.Same(value, kv.Value));
+		}
+		catch (Exception)
+		{
+			return true;
+		}
+	}
+
+	/// <summary>True when saving the new-career ratings (and caps) now would change a file.</summary>
+	private bool PendingBackgroundEdits(bool endEdit = true)
+	{
+		if (!bgDirty || bgSource == null || background.Rows.Count != 22)
+		{
+			return false;
+		}
+		if (!endEdit && background.IsCurrentCellInEditMode)
+		{
+			return true;
+		}
+		try
+		{
+			if (endEdit)
+			{
+				background.EndEdit();
+			}
+			byte[] array = (byte[])bgSource.Clone();
+			for (int i = 0; i < 22; i++)
+			{
+				for (int j = 0; j < 9; j++)
+				{
+					Binary.Put32(array, 16 + (i * 9 + j) * 4, Cell(background.Rows[i], j + 1, 255));
+				}
+			}
+			if (!Binary.Same(array, bgSource))
+			{
+				return true;
+			}
+			if (!useCap.Checked || paramSource == null)
+			{
+				return false;
+			}
+			byte[] array2 = (byte[])paramSource.Clone();
+			for (int k = 40; k <= 148; k += 4)
+			{
+				Binary.Put32(array2, k, (int)cap.Value);
+			}
+			for (int l = 2340; l <= 2368; l += 4)
+			{
+				Binary.Put32(array2, l, (int)cap.Value);
+			}
+			return !Binary.Same(array2, paramSource);
+		}
+		catch (Exception)
+		{
+			return true;
+		}
 	}
 
 	private int rosterCount()
@@ -551,7 +666,18 @@ public partial class EditorForm : Form
 		bool enabled = (obj2.Enabled = flag5);
 		obj.Enabled = enabled;
 		// The original-Options test works around a Recomp 1.2.2 menu issue; newer builds don't need it.
-		originalOptionsButton.Visible = !RecompConfig.Supports(root, RecompConfig.CareerFightsKey);
+		originalOptionsButton.Visible = flag && !RecompConfig.Supports(root, RecompConfig.CareerFightsKey);
+		// Promotions and 3D arenas patch the native Recomp only.
+		if (nav[12] != null)
+		{
+			nav[12].Enabled = flag;
+			TableLayoutPanel rail = (TableLayoutPanel)nav[12].Parent;
+			rail.RowStyles[rail.GetRow(nav[12])].Height = (flag ? rail.RowStyles[rail.GetRow(nav[7])].Height : 0f);
+		}
+		if (!flag && tabs.SelectedIndex == 12)
+		{
+			tabs.SelectedIndex = 9;
+		}
 		photoId = -2;
 	}
 }

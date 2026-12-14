@@ -13,6 +13,8 @@ What started as a simple stat editor has evolved into a full career companion fe
 • Career Dashboard: Track your fighter’s full progression, stats, and fight history in one place.
 • Fight-Night Presentation: A broadcast-style header with your nickname, record, streak and next opponent, plus a career home with recent form, rivals and a retirement clock.
 • Fast Navigation: Press Ctrl+K to jump to any page, action or fighter; Alt+← and Alt+→ (or the mouse side buttons) go back and forward.
+• Switch Game: Use the Companion with the Recomp, UFC3MONS or Undisputed Reborn 1.1 (Xenia). Each keeps its own saves and backups.
+• Tattoos & Shorts: Copy ink or shorts from any roster fighter, preview them live in game, and keep them through the game's Customize screen.
 • In-Game Overlay & Safety: Access features seamlessly via a hotkey-supported companion overlay, backed by automatic save backups.
 
 🔄 Recomp Updates

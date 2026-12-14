@@ -213,7 +213,7 @@ public partial class EditorForm
 					Control val18 = item;
 					if (val18 is RailButton)
 					{
-						rail.RowStyles[rail.GetRow(val18)].Height = num2;
+						rail.RowStyles[rail.GetRow(val18)].Height = (val18.Enabled ? num2 : 0);
 					}
 				}
 			}
@@ -257,9 +257,10 @@ public partial class EditorForm
 		RailButton railButton3 = new RailButton("Restore backup", "\ue777");
 		railButton3.Click += Restore;
 		add(railButton3, 34);
-		RailButton folder = new RailButton("Recomp folder", "\ue8b7");
+		RailButton folder = new RailButton("Switch game", "\ue8b7");
 		folder.Click += Browse;
 		add(folder, 34);
+		hints.SetToolTip(folder, "Switch between the Recomp, UFC3MONS and Reborn, or choose another game folder");
 		Action<Control, int> action4 = add;
 		Label val6 = new Label();
 		val6.Text = "COMPANION    V" + AppInfo.Version;

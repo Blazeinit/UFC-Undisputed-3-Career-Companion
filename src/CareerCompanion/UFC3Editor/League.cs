@@ -518,7 +518,15 @@ internal static class League
 						{
 							break;
 						}
-						byte[] array3 = ((array2[1] == "absent") ? null : Transactions.ReadMaybe(Path.Combine(item, i - 1 + ".bin")));
+						byte[] array3;
+						try
+						{
+							array3 = ((array2[1] == "absent") ? null : Transactions.ReadBackup(root, item, i - 1));
+						}
+						catch (InvalidDataException)
+						{
+							break;
+						}
 						if (Digest(array3) != array2[1])
 						{
 							break;

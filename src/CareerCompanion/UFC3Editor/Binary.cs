@@ -46,9 +46,20 @@ public static class Binary
 		b[p + 3] = (byte)n;
 	}
 
+	/// <summary>
+	/// n bytes from position p, clamped to the array like Skip/Take (a range past the end comes back shorter).
+	/// A direct copy: Skip walked every byte before p, which made slices deep inside big files very slow.
+	/// </summary>
 	public static byte[] Slice(byte[] b, int p, int n)
 	{
-		return b.Skip(p).Take(n).ToArray();
+		int num = Math.Max(0, p);
+		int num2 = (num >= b.Length || n <= 0) ? 0 : Math.Min(n, b.Length - num);
+		byte[] array = new byte[num2];
+		if (num2 > 0)
+		{
+			Buffer.BlockCopy(b, num, array, 0, num2);
+		}
+		return array;
 	}
 
 	public static byte[] Hash(byte[] b)
@@ -184,19 +195,19 @@ public static class Binary
 	{
 		if (root != null)
 		{
-			return Directory.Exists(Path.Combine(root, "UFC Undisputed Reborn 1.1", "DAT"));
+			return Directory.Exists(Path.Combine(root, GameEdition.RebornData, "DAT")) || GameEdition.IsMons(root);
 		}
 		return false;
 	}
 
 	public static string Saves(string root)
 	{
-		return Path.Combine(root, Reborn(root) ? "Xenia Canary\\content" : "userdata");
+		return GameEdition.Saves(root);
 	}
 
 	public static string Target(string root, string path)
 	{
-		return Path.Combine(root, Reborn(root) ? "UFC Undisputed Reborn 1.1" : "mods", path);
+		return Path.Combine(Reborn(root) ? GameEdition.RebornFolder(root) : Path.Combine(root, "mods"), path);
 	}
 
 	public static string Identity(string root, Fighter f)

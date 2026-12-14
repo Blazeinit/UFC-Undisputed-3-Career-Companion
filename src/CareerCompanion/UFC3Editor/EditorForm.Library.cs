@@ -20,7 +20,9 @@ namespace UFC3Editor;
 public partial class EditorForm
 {
 
-	private static IEnumerable<string> SaveFiles(string game)
+	/// <summary>The saves the career list reads: each account's UFC2012_CAF_??? folders and CAROLIST.DAT.
+	/// The Recomp's ufc3-save-backup copies sit outside these folders and are never listed.</summary>
+	internal static IEnumerable<string> SaveFiles(string game)
 	{
 		string path = Binary.Saves(game);
 		if (!Directory.Exists(path))
@@ -69,7 +71,13 @@ public partial class EditorForm
 		{
 			try
 			{
-				careers.AddRange(CareerRecord.Read(item, File.ReadAllBytes(item)).ToArray());
+				byte[] array4 = File.ReadAllBytes(item);
+				if (CareerRecord.RebornIndex(array4))
+				{
+					// Reborn has its own, larger roster-career index; created fighters are unaffected.
+					continue;
+				}
+				careers.AddRange(CareerRecord.Read(item, array4).ToArray());
 			}
 			catch (Exception ex)
 			{
@@ -169,7 +177,7 @@ public partial class EditorForm
 				{
 					pendingScan = "";
 				}
-				else if (dirty || saveRealismButton.Enabled)
+				else if (HasRealEdits())
 				{
 					status.Text = "Saves changed. Finish edits before reloading.";
 				}
@@ -282,7 +290,7 @@ public partial class EditorForm
 			{
 				Control.ControlCollection controls = library.Controls;
 				Label val = new Label();
-				val.Text = ((libraryFilter.Text.Length > 0) ? "No matching fighters." : "No profiles found. Save in Recomp or check Game folder.");
+				val.Text = ((libraryFilter.Text.Length > 0) ? "No matching fighters." : "No created fighters in " + GameEdition.Name(root) + " yet. Create one in its Career mode and save once, or use Switch game.");
 				val.ForeColor = Ink.Light;
 				val.Width = 520;
 				val.Height = 60;

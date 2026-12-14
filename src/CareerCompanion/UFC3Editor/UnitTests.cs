@@ -10,7 +10,7 @@ namespace UFC3Editor;
 /// Tests that need no game files: run "Career Companion.exe --unit-test [output folder]".
 /// The game-dependent checks are in Tests (--self-test).
 /// </summary>
-internal static class UnitTests
+internal static partial class UnitTests
 {
 	private static readonly List<string> log = new List<string>();
 
@@ -52,6 +52,9 @@ internal static class UnitTests
 			RecompSettings(temp);
 			CareerSchedule();
 			Profiles(temp);
+			Tattoos();
+			GameFolderMemory(temp);
+			Editions(temp);
 		}
 		catch (Exception ex)
 		{
@@ -107,6 +110,19 @@ internal static class UnitTests
 		Check(RecompConfig.CareerFights(new string[1] { "ufc3_career_fights = 97" }) == 96, "TOML: rounds like the game");
 		Check(RecompConfig.CareerFights(new string[1] { "ufc3_career_fights = 500" }) == 192, "TOML: capped at 192");
 		Check(RecompConfig.CareerFights(new string[1] { "ufc3_career_fights = 20" }) == 48, "TOML: below stock is stock");
+		byte[] bytes = new byte[6] { 1, 2, 3, 4, 5, 6 };
+		Check(Binary.Same(Binary.Slice(bytes, 2, 3), new byte[3] { 3, 4, 5 }), "Slice: middle bytes");
+		Check(Binary.Same(Binary.Slice(bytes, 4, 10), new byte[2] { 5, 6 }), "Slice: a range past the end comes back shorter");
+		Check(Binary.Slice(bytes, 9, 2).Length == 0 && Binary.Slice(bytes, 1, 0).Length == 0 && Binary.Slice(bytes, 1, -3).Length == 0, "Slice: empty when nothing is in range");
+		Check(Binary.Same(Binary.Slice(bytes, -2, 2), new byte[2] { 1, 2 }), "Slice: a negative start counts from 0, like Skip");
+		byte[] deep = new byte[64000000];
+		deep[63999999] = 9;
+		System.Diagnostics.Stopwatch stopwatch = System.Diagnostics.Stopwatch.StartNew();
+		for (int i = 0; i < 2000; i++)
+		{
+			Binary.Slice(deep, 63999990, 10);
+		}
+		Check(Binary.Slice(deep, 63999999, 1)[0] == 9 && stopwatch.ElapsedMilliseconds < 500, "Slice: deep slices of a big file are instant");
 		byte[] encoded = RecompConfig.Encode(new string[2] { "a = 1", "b = 2" });
 		Check(Encoding.UTF8.GetString(encoded) == "a = 1\r\nb = 2\r\n" && encoded[0] == 97, "TOML: written like the launcher (no BOM, CRLF)");
 		Check(RecompConfig.MovedFolders(temp, new string[1] { "user_data_root = \"userdata\"" }).Count == 0, "Folders: default userdata is not moved");

@@ -160,7 +160,7 @@ public partial class EditorForm
 				{
 					staged = null;
 					disk.Enabled = false;
-					info.Text = "Offline   /   Only " + target.Name + ". " + (raw.Checked ? "Replaces the entire face and body texture. Layouts may differ." : "Transfers dark artwork with soft edges. Preserves the face. Inspect shadows and seams.") + " Customize can regenerate saved textures.";
+					info.Text = "Offline   /   Only " + target.Name + ". " + (raw.Checked ? "Replaces the entire face and body texture. Roster skins use a different layout, so only use this with saved artwork or backups." : (sleeves.Checked ? "Copies arm ink onto the matching arms. Use Copy tattoos… to choose parts, sides and strength." : "Copies ink from the arms, chest and back, legs and hands. The face is never changed.")) + " Customize can regenerate saved textures.";
 					note.Text = "Select a source and preview before saving.";
 					if (after.Image != null)
 					{
@@ -201,7 +201,9 @@ public partial class EditorForm
 						invalidate();
 						Binary.Require(after.Image != null && list.SelectedIndex > 0, "Choose a different source first.");
 						dlg.UseWaitCursor = true;
-						staged = (raw.Checked ? Shorts.ReplaceSkin(save, (list.SelectedItem is Shorts) ? ((Shorts)list.SelectedItem).Skin() : prior) : TattooInk.Body(save, (Bitmap)after.Image, sleeves.Checked));
+						byte[] source = (list.SelectedItem is Shorts) ? ((Shorts)list.SelectedItem).Skin() : prior;
+						Binary.Require(!raw.Checked || SkinMap.Read(source, 0).Created, "Full texture needs a created-fighter skin. Roster skins lay out the face and body differently and would look scrambled in game. Use Sleeve ink or Body ink instead.");
+						staged =(raw.Checked ? Shorts.ReplaceSkin(save, source) : TattooInk.Apply(save, SkinMap.Read(source, 0), sleeves.Checked ? new TattooPart[2] { TattooPart.LeftArm, TattooPart.RightArm } : (TattooPart[])Enum.GetValues(typeof(TattooPart)), TattooInk.DefaultSensitivity, TattooInk.DefaultStrength, swap: false));
 						Bitmap val12 = Art.Decode(Binary.Slice(staged, 64, 5570688), skin: true);
 						after.Image.Dispose();
 						after.Image = val12;
@@ -287,255 +289,6 @@ public partial class EditorForm
 			finally
 			{
 				((IDisposable)val3)?.Dispose();
-			}
-		}
-		finally
-		{
-			if (dlg != null)
-			{
-				((IDisposable)dlg).Dispose();
-			}
-		}
-	}
-
-	private void TattooStudio()
-	{
-		Fighter target = fighter;
-		string game = root;
-		string path = Path.Combine(Path.GetDirectoryName(target.PathName), "CAFTEX.DAT");
-		byte[] save = File.ReadAllBytes(path);
-		Shorts.Verify(save);
-		Binary.Require(Shorts.SkinOK(save, 64), "Unsupported saved skin.");
-		List<Shorts> list = Shorts.Skins(game, roster);
-		Binary.Require(list.Count > 0, "No compatible uncompressed roster skins in this installation.");
-		PaintEventHandler val = null;
-		Form val2 = new Form();
-		val2.Text = "Gear   /   Tattoo transfer   /   Experimental";
-		val2.Icon = this.Icon;
-		val2.Font = this.Font;
-		val2.BackColor = Ink.Page;
-		val2.ForeColor = Ink.Light;
-		val2.StartPosition = (FormStartPosition)4;
-		val2.MinimumSize = new Size(930, 635);
-		val2.Size = new Size(1110, 765);
-		Form dlg = val2;
-		try
-		{
-			Bitmap baseline = Art.Decode(Binary.Slice(save, 64, 5570688), skin: true);
-			try
-			{
-				Studio.Dark(dlg);
-				InkCanvas left = new InkCanvas();
-				InkCanvas right = new InkCanvas
-				{
-					Skin = baseline
-				};
-				ComboBox val3 = new ComboBox();
-				val3.DropDownStyle = (ComboBoxStyle)2;
-				val3.FlatStyle = 0;
-				val3.BackColor = Ink.Line;
-				val3.ForeColor = Ink.Light;
-				val3.AccessibleName = "Roster skin";
-				val3.MaxDropDownItems = 18;
-				ComboBox choice = val3;
-				choice.Items.AddRange(list.ToArray());
-				NumericUpDown val4 = new NumericUpDown();
-				val4.Minimum = 20m;
-				val4.Maximum = 160m;
-				val4.Value = 85m;
-				val4.BackColor = Ink.Line;
-				val4.ForeColor = Ink.Light;
-				val4.AccessibleName = "Darkness threshold";
-				NumericUpDown threshold = val4;
-				NumericUpDown val5 = new NumericUpDown();
-				val5.Minimum = 1m;
-				val5.Maximum = 100m;
-				val5.Value = 88m;
-				val5.BackColor = Ink.Line;
-				val5.ForeColor = Ink.Light;
-				val5.AccessibleName = "Ink strength";
-				NumericUpDown strength = val5;
-				Button preview = Btn("Preview tattoo", null);
-				Button commit = Btn("Save with backup", null);
-				Button clear = Btn("Clear selection", null);
-				Button[] array = new Button[3] { preview, commit, clear };
-				foreach (Button val6 in array)
-				{
-					val6.Dock = 0;
-				}
-				commit.BackColor = Ink.Red;
-				commit.Enabled = false;
-				Label val7 = new Label();
-				val7.ForeColor = Ink.Gold;
-				val7.TextAlign = (ContentAlignment)16;
-				Label text = val7;
-				dlg.Controls.AddRange(new Control[9]
-				{
-					left,
-					right,
-					choice,
-					threshold,
-					strength,
-					preview,
-					commit,
-					clear,
-					text
-				});
-				byte[] staged = null;
-				Bitmap result = null;
-				Action invalidate = delegate
-				{
-					staged = null;
-					commit.Enabled = false;
-					right.Skin = baseline;
-					if (result != null)
-					{
-						result.Dispose();
-						result = null;
-					}
-					right.Invalidate();
-					preview.Enabled = left.Skin != null && left.Area.Width >= 12 && left.Area.Height >= 12 && right.Area.Width >= 12 && right.Area.Height >= 12;
-					text.Text = (preview.Enabled ? "Raise the threshold to pick up lighter ink. Check for shadows and body hair before saving." : "Drag a box around the tattoo on the left, then draw its placement on the right.");
-				};
-				left.Changed = (right.Changed = invalidate);
-				clear.Click += delegate
-				{
-					InkCanvas inkCanvas = left;
-					Rectangle area = (right.Area = Rectangle.Empty);
-					inkCanvas.Area = area;
-					left.Invalidate();
-					invalidate();
-				};
-				choice.SelectedIndexChanged += delegate
-				{
-					if (left.Skin != null)
-					{
-						left.Skin.Dispose();
-					}
-					left.Skin = null;
-					left.Area = Rectangle.Empty;
-					try
-					{
-						left.Skin = Art.Decode(((Shorts)choice.SelectedItem).Skin(), skin: true);
-						invalidate();
-					}
-					catch (Exception ex3)
-					{
-						invalidate();
-						text.Text = ex3.Message;
-					}
-					left.Invalidate();
-				};
-				threshold.ValueChanged += delegate
-				{
-					invalidate();
-				};
-				strength.ValueChanged += delegate
-				{
-					invalidate();
-				};
-				preview.Click += delegate
-				{
-					try
-					{
-						invalidate();
-						dlg.UseWaitCursor = true;
-						staged = TattooInk.Transfer(save, left.Skin, left.Area, right.Area, (int)threshold.Value, (int)strength.Value);
-						result = Art.Decode(Binary.Slice(staged, 64, 5570688), skin: true);
-						right.Skin = result;
-						right.Invalidate();
-						commit.Enabled = result != null;
-						text.Text = "Preview on " + target.Name + ". Close the game to save. The game may rebuild this skin after customization.";
-					}
-					catch (Exception ex2)
-					{
-						text.Text = ex2.Message;
-					}
-					finally
-					{
-						dlg.UseWaitCursor = false;
-					}
-				};
-				commit.Click += delegate
-				{
-					try
-					{
-						Transactions.GameClosed();
-						Binary.Require(staged != null && fighter == target && game == root && Binary.Same(File.ReadAllBytes(target.PathName), target.Caf), "The fighter changed. Reload saves and try again.");
-						if ((int)MessageBox.Show(dlg, "Save the preview to " + target.Name + " only? This experimental edit changes the saved skin texture. The game may ignore or regenerate it. It does not add an editable tattoo slot. A backup will be created first.", "Confirm tattoo", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
-						{
-							string text2 = Transactions.Apply(game, new Dictionary<string, byte[]> { { path, save } }, new Dictionary<string, byte[]> { { path, staged } }, checkGame: true, "Tattoo from " + choice.SelectedItem, target.Name);
-							status.Text = ((text2 == null) ? "No changes." : ("Tattoo texture saved. Backup  /  " + Path.GetFileName(text2)));
-							dlg.DialogResult = (DialogResult)1;
-						}
-					}
-					catch (Exception ex)
-					{
-						MessageBox.Show(dlg, ex.Message, "Tattoo transfer");
-					}
-				};
-				Action layout = delegate
-				{
-					int width2 = dlg.ClientSize.Width;
-					int height2 = dlg.ClientSize.Height;
-					int num = width2 / 2;
-					choice.SetBounds(20, 55, num - 31, 28);
-					left.SetBounds(20, 94, num - 30, height2 - 215);
-					right.SetBounds(num + 10, 94, num - 30, height2 - 215);
-					threshold.SetBounds(112, height2 - 101, 72, 28);
-					strength.SetBounds(299, height2 - 101, 72, 28);
-					clear.SetBounds(width2 - 492, height2 - 106, 143, 36);
-					preview.SetBounds(width2 - 341, height2 - 106, 145, 36);
-					commit.SetBounds(width2 - 188, height2 - 106, 168, 36);
-					text.SetBounds(20, height2 - 64, width2 - 40, 48);
-					dlg.Invalidate();
-				};
-				Form obj = dlg;
-				if (val == null)
-				{
-					val = delegate (object sender, PaintEventArgs e)
-					{
-						int width = dlg.ClientSize.Width;
-						int height = dlg.ClientSize.Height;
-						Studio.Display(e.Graphics, "01   SELECT INK", new Rectangle(20, 14, width / 2 - 35, 26), Ink.Light);
-						Studio.Display(e.Graphics, "02   PLACE ON " + target.Name.ToUpperInvariant(), new Rectangle(width / 2 + 10, 14, width / 2 - 35, 26), Ink.Light);
-						Ink.Type(e.Graphics, "Flat skin preview   /   Dark ink only   /   Offline save", "Segoe UI", 14f, Ink.Dim, new Rectangle(width / 2 + 10, 52, width / 2 - 30, 29), 0, 0);
-						Ink.Type(e.Graphics, "Threshold", "Segoe UI", 14f, Ink.Light, new Rectangle(20, height - 101, 90, 28), 0, 0);
-						Ink.Type(e.Graphics, "Strength %", "Segoe UI", 14f, Ink.Light, new Rectangle(205, height - 101, 94, 28), 0, 0);
-					};
-				}
-				obj.Paint += val;
-				dlg.Resize += delegate
-				{
-					layout();
-				};
-				layout();
-				try
-				{
-					choice.SelectedItem = list.FirstOrDefault((Shorts x) => x.id == 58) ?? list[0];
-					if ((int)dlg.ShowDialog(this) == 1)
-					{
-						ResetGear();
-					}
-				}
-				finally
-				{
-					if (left.Skin != null)
-					{
-						left.Skin.Dispose();
-					}
-					if (result != null)
-					{
-						result.Dispose();
-					}
-				}
-			}
-			finally
-			{
-				if (baseline != null)
-				{
-					baseline.Dispose();
-				}
 			}
 		}
 		finally
@@ -652,8 +405,25 @@ public partial class EditorForm
 		val3.BackColor = Ink.Black;
 		val3.SizeMode = (PictureBoxSizeMode)4;
 		PictureBox preview = val3;
-		Button apply = Btn("Save shorts offline", null);
+		Button apply = Btn("Save shorts", null);
 		apply.BackColor = Ink.Red;
+		CheckBox liveShorts = new CheckBox
+		{
+			Text = "Live in game",
+			ForeColor = Ink.Gold,
+			BackColor = Ink.Page,
+			AccessibleName = "Apply shorts live"
+		};
+		bool liveShortsStarted = false;
+		// The game's Customize screen (career too) rebuilds the saved skin's shorts from the shared design for the
+		// fighter's cut, so Save shorts also writes that design when this is ticked (game closed).
+		CheckBox careerShorts = new CheckBox
+		{
+			Text = "Keep after Customize",
+			ForeColor = Ink.Light,
+			// Reborn's shared files are its live game files, also used online: opt in there.
+			Checked = !Binary.Reborn(root)
+		};
 		NumericUpDown val4 = new NumericUpDown();
 		val4.Minimum = 55m;
 		val4.Maximum = 100m;
@@ -673,7 +443,7 @@ public partial class EditorForm
 		val5.ForeColor = Ink.Dim;
 		val5.TextAlign = (ContentAlignment)16;
 		val5.Font = new Font("Segoe UI", 9f);
-		val5.Text = "Only " + fighter.Name + "   /   Close Recomp to save. Customize may rebuild this texture.";
+		val5.Text = "Only " + fighter.Name + "   /   Works with the game running: back out of the fighter screen and go back in to see it. Customize may rebuild this texture.";
 		Label note = val5;
 		Button[] array = new Button[4] { apply, fit, reset, compare };
 		foreach (Button val6 in array)
@@ -757,7 +527,9 @@ public partial class EditorForm
 		{
 			(hints).Dispose();
 		};
-		hints.SetToolTip(apply, "Game closed. Writes only this fighter’s saved artwork at the selected hem. The game may display the shared design instead.");
+		hints.SetToolTip(apply, "Writes only this fighter’s saved artwork at the selected hem, with a backup. Works with the game running. The game may display the shared design instead.");
+		hints.SetToolTip(careerShorts, "Also saves the design as the shared design for this fighter's shorts cut, which the game's Customize screen (in career too) rebuilds the shorts from, so pressing Finished there keeps them. Every created fighter wearing the same cut uses it. Needs the game closed; live picks only change this fighter.");
+		hints.SetToolTip(liveShorts, "Every design you pick (and every hem change) is written to this fighter's save straight away, with one backup first. Works with the game running: back out of the fighter screen and go back in to see it.");
 		hints.SetToolTip(hem, "55% to 100%. A lower value moves the bottom trim up without changing the 3D model.");
 		hints.SetToolTip(compare, "Compare against the image stored in this fighter’s save. Shared game artwork can differ.");
 		hints.SetToolTip(reset, "Return to the original 100% height. This does not undo a saved change.");
@@ -823,12 +595,14 @@ public partial class EditorForm
 				Ink.Type(graphics3, (shorts5.name.EndsWith("Home") ? "HOME" : "ALTERNATE") + "     /     " + shorts5.id.ToString("D3"), "Segoe UI", 11f, flag ? Ink.Gold : Ink.Dim, new Rectangle(62, top + 24, width4 - 75, 19), (FontStyle)1, 0);
 			}
 		};
-		form.Controls.AddRange(new Control[9]
+		form.Controls.AddRange(new Control[11]
 		{
 			query,
 			list,
 			stage,
 			apply,
+			liveShorts,
+			careerShorts,
 			hem,
 			fit,
 			reset,
@@ -903,7 +677,9 @@ public partial class EditorForm
 				reset.SetBounds(num2 + 317, num4 - 55, 68, 35);
 				int num5 = Math.Min(175, (width - 305) / 3);
 				apply.SetBounds(width - num5, num4 + 4, num5, 37);
-				note.SetBounds(0, num4, apply.Left - 10, 48);
+				liveShorts.SetBounds(apply.Left - 142, num4 + 8, 134, 30);
+				careerShorts.SetBounds(liveShorts.Left - 196, num4 + 8, 188, 30);
+				note.SetBounds(0, num4, careerShorts.Left - 10, 48);
 				stage.Invalidate();
 				form.Invalidate();
 			}
@@ -915,6 +691,90 @@ public partial class EditorForm
 		layout();
 		byte[] staged = null;
 		int fitPercent = 100;
+		// Writes the selected design to the fighter's CAFTEX.DAT. Safe with the game running: the game reads
+		// the fighter's save when it loads him, and the write is an atomic replace (retried if the file is
+		// open at that moment). Live mode makes one backup, then writes each pick without asking.
+		Func<bool, bool> writeShorts = null;
+		writeShorts = delegate(bool live)
+		{
+			Shorts shorts6 = (Shorts)list.SelectedItem;
+			Binary.Require(Binary.Same(fighter.Caf, File.ReadAllBytes(fighter.PathName)), "Fighter changed. Reload saves first.");
+			Binary.Require(Binary.Same(File.ReadAllBytes(path), original), "The saved texture changed outside this page (for example a tattoo save). Reload saves first.");
+			Binary.Require(Binary.Same(staged, Shorts.FitHem(shorts6.ReadColor(), fitPercent)), "The design changed. Reopen Gear.");
+			byte[] array4 = shorts6.Patch(original);
+			Buffer.BlockCopy(staged, 128, array4, 6963648, 696320);
+			Binary.SignTexture(array4);
+			Shorts.Verify(array4);
+			Binary.Require(Binary.Same(Binary.Slice(array4, 6963648, 696320), Binary.Slice(staged, 128, 696320)), "Design changed. Reopen the preview.");
+			if (Binary.Same(original, array4))
+			{
+				if (!live)
+				{
+					throw new InvalidDataException("These shorts are already equipped.");
+				}
+				return false;
+			}
+			string text5 = null;
+			string sharedNote = "";
+			if (!live || !liveShortsStarted)
+			{
+				Dictionary<string, byte[]> expected = new Dictionary<string, byte[]> { { path, original } };
+				Dictionary<string, byte[]> next = new Dictionary<string, byte[]> { { path, array4 } };
+				if (!live && careerShorts.Checked)
+				{
+					if (GameEdition.Running())
+					{
+						sharedNote = " Close the game and save again to keep them through Customize.";
+					}
+					else
+					{
+						try
+						{
+							string cut;
+							byte[] sharedBefore;
+							byte[] sharedAfter = CareerLook.ShortsDesign(root, fighter, array4, out cut, out sharedBefore);
+							string key = CareerLook.ArchivePath(root);
+							CareerLook.KeepOriginal(root);
+							expected[key] = sharedBefore;
+							next[key] = sharedAfter;
+							sharedNote = " Kept through Customize (shared design for cut " + cut + ").";
+						}
+						catch (InvalidDataException ex)
+						{
+							sharedNote = " Not kept through Customize: " + ex.Message;
+						}
+					}
+				}
+				text5 = Transactions.Apply(root, expected, next, checkGame: false, (live ? "Live shorts - " : "Shorts - ") + shorts6, fighter.Name);
+				liveShortsStarted = live || liveShortsStarted;
+			}
+			else
+			{
+				for (int attempt = 0; ; attempt++)
+				{
+					try
+					{
+						Transactions.WriteAtomic(path, array4);
+						break;
+					}
+					catch (IOException) when (attempt < 5)
+					{
+						System.Threading.Thread.Sleep(250);
+					}
+				}
+				Binary.Require(Binary.Same(File.ReadAllBytes(path), array4), "Write verification failed.");
+			}
+			original = array4;
+			if (before != null)
+			{
+				before.Dispose();
+			}
+			before = Shorts.Preview(original);
+			stage.Invalidate();
+			bool running = GameEdition.Running();
+			status.Text = (live ? "LIVE   /   " : "") + shorts6.name.Split('/')[0].Trim() + " shorts on " + fighter.Name + "." + (running ? " Back out of the fighter screen and go back in to see them." : "") + sharedNote + ((text5 == null) ? "" : ("   Backup  /  " + Path.GetFileName(text5)));
+			return true;
+		};
 		Action refreshFit = delegate
 		{
 			apply.Enabled = false;
@@ -955,10 +815,37 @@ public partial class EditorForm
 				}
 				staged = array3;
 				apply.Enabled = true;
+				if (liveShorts.Checked)
+				{
+					writeShorts(true);
+				}
 			}
 			catch (Exception ex2)
 			{
-				status.Text = ex2.Message;
+				status.Text = (liveShorts.Checked ? "Live update failed: " : "") + ex2.Message;
+			}
+		};
+		liveShorts.CheckedChanged += delegate
+		{
+			if (!liveShorts.Checked)
+			{
+				status.Text = "Live shorts off. Restore backup can undo live changes.";
+				return;
+			}
+			try
+			{
+				if (staged != null && list.SelectedItem != null && !savedView)
+				{
+					writeShorts(true);
+				}
+				else
+				{
+					status.Text = "LIVE   /   Pick a design: it is written to " + fighter.Name + "'s save straight away.";
+				}
+			}
+			catch (Exception ex3)
+			{
+				status.Text = "Live update failed: " + ex3.Message;
 			}
 		};
 		list.SelectedIndexChanged += delegate
@@ -1029,27 +916,13 @@ public partial class EditorForm
 				}
 				else if (staged != null && list.SelectedItem != null)
 				{
-					Transactions.GameClosed();
-					Binary.Require(Binary.Same(fighter.Caf, File.ReadAllBytes(fighter.PathName)), "Fighter changed. Reload saves first.");
-					if ((int)MessageBox.Show(form, string.Concat("This only changes the saved texture. The shared design may still appear in-game. Copy ", list.SelectedItem, " to ", fighter.Name, "? This experimental edit replaces the shorts textures only. Restore backup can undo it before further gear changes."), "Copy shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+					if (liveShorts.Checked)
 					{
-						Shorts shorts2 = (Shorts)list.SelectedItem;
-						Binary.Require(Binary.Same(staged, Shorts.FitHem(shorts2.ReadColor(), fitPercent)), "The design changed. Reopen Gear.");
-						byte[] array2 = shorts2.Patch(original);
-						Buffer.BlockCopy(staged, 128, array2, 6963648, 696320);
-						Binary.SignTexture(array2);
-						Shorts.Verify(array2);
-						Binary.Require(Binary.Same(Binary.Slice(array2, 6963648, 696320), Binary.Slice(staged, 128, 696320)), "Design changed. Reopen the preview.");
-						Binary.Require(!Binary.Same(original, array2), "These shorts are already equipped.");
-						string path2 = Transactions.Apply(root, new Dictionary<string, byte[]> { { path, original } }, new Dictionary<string, byte[]> { { path, array2 } }, checkGame: true, "Shorts - " + list.SelectedItem, fighter.Name);
-						original = array2;
-						if (before != null)
-						{
-							before.Dispose();
-						}
-						before = Shorts.Preview(original);
-						stage.Invalidate();
-						status.Text = "Shorts saved. Backup  /  " + Path.GetFileName(path2);
+						writeShorts(true);
+					}
+					else if ((int)MessageBox.Show(form, string.Concat("Put ", list.SelectedItem, " shorts on ", fighter.Name, "? A backup is made first; Restore backup undoes it.", careerShorts.Checked ? "\n\nThe design also becomes the shared design for this shorts cut, so the game's Customize screen (career included) keeps it after Finished. Every created fighter wearing this cut uses it. A design busier than the cut's own has its shine detail simplified to fit." : "\n\nOnly the saved texture changes. Pressing Finished in the game's Customize screen rebuilds the shorts and drops this design."), "Save shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+					{
+						writeShorts(false);
 					}
 				}
 			}
