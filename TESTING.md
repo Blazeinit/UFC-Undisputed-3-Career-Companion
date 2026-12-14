@@ -132,6 +132,14 @@ mode (career builds its skins from shared parts). For career:
       saves on 2026-12-14) and loads their careers.
 - [ ] Launch game starts UFC3MONS, and Xenia for Reborn.
 - [ ] In game on Reborn: a rating edit and a tattoo show.
+## Reborn (1.0.9)
+
+- [x] On copies, both layouts: career length snapshot, change and restore;
+      career shorts; magazine artwork (`--edition-test`, with
+      `U3CC_TEST_MAGAZINE` set to the original `CAR_magazine.pac`).
+- [ ] In game: career length past the original limit, shorts in a career
+      fight, live ratings, body unlock and its reset, the magazine cover.
+
 ## Updates (1.0.8)
 
 - [ ] With an older version open, Check for updates shows the new one; Update

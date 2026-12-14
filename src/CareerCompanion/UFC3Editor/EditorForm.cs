@@ -662,7 +662,7 @@ public partial class EditorForm : Form
 		Button obj2 = unlockBodyButton;
 		Button obj3 = relockBodyButton;
 		bool flag3 = (originalOptionsButton.Enabled = flag);
-		bool flag5 = (obj3.Enabled = flag3);
+		bool flag5 = (obj3.Enabled = flag3 || Binary.Reborn(root));
 		bool enabled = (obj2.Enabled = flag5);
 		obj.Enabled = enabled;
 		// The original-Options test works around a Recomp 1.2.2 menu issue; newer builds don't need it.

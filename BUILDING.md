@@ -107,8 +107,16 @@ root folder; saves, backups and settings live under that root and never mix.
   default Recomp, UFC3MONS's `sources.ini` and the Recomps library folder.
 * Reborn edits its live game files, so before the first shared-skin edit the
   original is kept in `UFC3-Editor-Settings\originals` (checked by hash).
-  "Keep after Customize" is off by default there: the files are also used online.
-* Not on Reborn: Arenas & events, live ratings, body unlock, roster careers
+  Shorts go to the shared cut by default, since Career shows only that; tattoos
+  are opt-in. The files are also used online, so restore them before that.
+* Live ratings and the body unlock attach to Xenia only in an offline session
+  with the game loaded, and to UFC3MONS's `data\ufc3-original-v48.exe`
+  (not yet tried there). They need Career > My Fighter.
+* Career length writes the shared schedule, after checking the saves of both
+  Reborn editions that use it. Manual snapshots hold `Packages`, not the whole
+  profile path, because Windows paths get too long otherwise (`App.config`
+  turns on long paths).
+* Not on Reborn: Arenas & events, roster careers
   (its career index is version 8). UFC3MONS's ISO source isn't supported:
   its game files stay inside the ISO.
 * Tests: `--edition-test <Undisputed Reborn 1.1> <output>` tries each write and

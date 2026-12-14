@@ -20,7 +20,7 @@ public static partial class Tests
 			Dictionary<int, Move> moves = MoveCatalog.Load(game);
 			Roster roster = Roster.Load(game, moves);
 			Check(moves.Count == 407 && roster.Fighters.Count > 300, "Reborn: " + moves.Count + " techniques and " + roster.Fighters.Count + " roster donors read");
-			string save = EditorForm.SaveFiles(game).FirstOrDefault((string x) => Path.GetFileName(x) == "CAFPRM.DAT" && Fighter.Open(x).Career);
+			string save = EditorForm.SaveFiles(game).OrderByDescending(x => File.GetLastWriteTimeUtc(x)).FirstOrDefault((string x) => Path.GetFileName(x) == "CAFPRM.DAT" && Fighter.Open(x).Career);
 			if (save == null)
 			{
 				log.Add("SKIPPED: no created career in the Reborn saves, so writes can't be tried.");
@@ -69,6 +69,20 @@ public static partial class Tests
 			string caf = EditorForm.SaveFiles(root).Single();
 			Check(caf == Path.Combine(package, "CAFPRM.DAT"), name + ": the created fighter is found in its own saves");
 
+			Fighter saved = Fighter.Open(caf);
+			log.Add(name + ": " + saved.Name);
+			string snapshot = Appearance.Snapshot(root, saved, "Career length test");
+			Check(Binary.Same(File.ReadAllBytes(Path.Combine(snapshot, "Packages", Path.GetFileName(package), "CAFPRM.DAT")), saved.Caf), name + ": snapshot follows save layout");
+			string schedule = Binary.Target(root, CareerLength.Asset);
+			byte[] baseline = File.ReadAllBytes(schedule);
+			int goal = CareerLength.Count(baseline) == 96 ? 144 : 96;
+			CareerLength.CheckSaves(root, goal);
+			string backup = Transactions.Apply(root, new Dictionary<string, byte[]> {{schedule,baseline}},
+				new Dictionary<string, byte[]> {{schedule,CareerLength.Change(baseline,goal)}}, false, "Schedule");
+			Check(CareerLength.Count(File.ReadAllBytes(Binary.Asset(root,CareerLength.Asset))) == goal, name + ": changed schedule read back");
+			Transactions.Restore(root, Path.Combine(backup, "backup.txt"), false);
+			Check(Binary.Same(baseline,File.ReadAllBytes(schedule)), name + ": schedule restored");
+
 			// Ratings, through the same calls as Save fighter.
 			Fighter fighter = Fighter.Open(caf);
 			int[] stats = Binary.Slice(fighter.Caf, 172, 22).Select((byte x) => (int)x).ToArray();
@@ -78,12 +92,24 @@ public static partial class Tests
 			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
 			Check(Binary.Same(File.ReadAllBytes(caf), fighter.Caf), name + ": Restore backup undoes it byte for byte");
 
+			string original = Environment.GetEnvironmentVariable("U3CC_TEST_MAGAZINE");
+			if (!string.IsNullOrEmpty(original)) {
+				string magazine = Binary.Target(root,Magazine.Asset);
+				Directory.CreateDirectory(Path.GetDirectoryName(magazine));
+				File.Copy(Binary.Asset(game,Magazine.Asset),magazine);
+				string art = Magazine.Apply(root, original, checkGame: false);
+				Check(Binary.Same(File.ReadAllBytes(magazine), File.ReadAllBytes(original)), name + ": stock magazine installed");
+				Transactions.Restore(root,Path.Combine(art,"backup.txt"),false);
+				Check(Binary.Same(File.ReadAllBytes(magazine),File.ReadAllBytes(Binary.Asset(game,Magazine.Asset))),name + ": Reborn magazine restored");
+			}
+
 			// Shared game files: the CRED shop.
 			string shop = Binary.Target(root, "DAT\\shop\\CredShop.pac");
 			byte[] prices = File.ReadAllBytes(shop);
-			// The game may already have free training: give the copy a price, so there is something to change.
-			Binary.Put32(prices, Shop.Prices(prices)[0], 25000);
-			File.WriteAllBytes(shop, prices);
+			if (Binary.Same(prices,Shop.Free(prices))) {
+				Binary.Put32(prices,Shop.Prices(prices)[0],25000);
+				File.WriteAllBytes(shop,prices);
+			}
 			made = Transactions.Apply(root, new Dictionary<string, byte[]> { { shop, prices } }, new Dictionary<string, byte[]> { { shop, Shop.Free(prices) } }, checkGame: false);
 			Check(Shop.Prices(File.ReadAllBytes(shop)).All((int o) => Binary.U32(File.ReadAllBytes(shop), o) == 0), name + ": free training is written to the game's shop");
 			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
@@ -118,6 +144,12 @@ public static partial class Tests
 			Binary.SignTexture(dressed);
 			Shorts.Verify(dressed);
 			Check(!Binary.Same(dressed, clean), name + ": " + design.name.Split('/')[0].Trim() + "'s shorts fit the saved texture");
+			byte[] kit = CareerLook.ShortsDesign(root, fighter, dressed, out string style, out byte[] prior);
+			Check(!Binary.Same(kit,prior), name + ": cut " + style + " changed");
+			made = Transactions.Apply(root, new Dictionary<string, byte[]> {{tex,clean},{key,prior}}, new Dictionary<string,byte[]> {{tex,dressed},{key,kit}},false,"Career shorts");
+			Check(Binary.Same(File.ReadAllBytes(key),kit) && Binary.Same(File.ReadAllBytes(tex),dressed), name + ": career shorts written to cut and save");
+			Transactions.Restore(root,Path.Combine(made,"backup.txt"),false);
+			Check(Binary.Same(File.ReadAllBytes(key),prior) && Binary.Same(File.ReadAllBytes(tex),clean),name + ": shorts restored");
 		}
 		finally
 		{

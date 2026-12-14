@@ -212,6 +212,10 @@ public partial class EditorForm
 			gamepadPrior = 0;
 			status.Text = (gamepadOn ? "Hold Back and tap Start to toggle, A for Mini or D-pad left/right for posts. The game also receives these inputs." : "Controller shortcuts off.");
 		});
+		if (Binary.Reborn(root))
+		{
+			menu.Items.Add("Career magazine artwork...", null, delegate { Guard(MagazineOptions); });
+		}
 		if (GameEdition.Kind(root) == GameKind.Reborn)
 		{
 			menu.Items.Add("Reborn portrait settings…", null, delegate

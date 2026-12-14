@@ -42,11 +42,32 @@ internal static class GameProcess
 	/// <summary>The game EXEs the Companion may attach to: the original, or the Arena build it made.</summary>
 	internal static IEnumerable<string> GameExes(string root)
 	{
+		if (GameEdition.Kind(root) == GameKind.Reborn)
+		{
+			yield return Path.GetFullPath(Path.Combine(root, "Xenia Canary", "xenia_canary.exe"));
+			yield break;
+		}
+		if (GameEdition.Kind(root) == GameKind.Mons)
+		{
+			string home = GameEdition.MonsProgram(root);
+			if (home != null) yield return Path.GetFullPath(Path.Combine(home, "data", "ufc3-original-v48.exe"));
+			yield break;
+		}
 		yield return Path.GetFullPath(Path.Combine(root, "ufc3.exe"));
 		yield return Path.GetFullPath(Path.Combine(root, "CareerCompanion", "Native", "ufc3.exe"));
 	}
 
-	/// <summary>Throws unless <paramref name="process"/> is the game from the selected folder.</summary>
+	/// <summary>The running processes of the selected game edition. Callers still check each with <see cref="RequireGame"/>.</summary>
+	internal static Process[] Sessions(string root)
+	{
+		if (!Binary.Reborn(root)) return Process.GetProcessesByName("ufc3");
+		string name = GameEdition.IsMons(root) ? "ufc3-original-v48" : "xenia_canary";
+		var matches = Process.GetProcessesByName(name);
+		Binary.Require(matches.Length != 0, "Start the selected Reborn edition offline and open Career > My Fighter.");
+		return matches;
+	}
+
+	/// <summary>Throws unless <paramref name="process"/> is the game from the selected folder (and, for Xenia, an offline session).</summary>
 	internal static void RequireGame(string root, Process process)
 	{
 		string running;
@@ -62,6 +83,18 @@ internal static class GameProcess
 		{
 			if (string.Equals(running, exe, StringComparison.OrdinalIgnoreCase))
 			{
+				if (GameEdition.Kind(root) == GameKind.Reborn)
+				{
+					Binary.Require(process.MainWindowTitle.IndexOf("5451087D", StringComparison.OrdinalIgnoreCase) >= 0, "Wait for UFC Undisputed 3 to load in Xenia.");
+					string log = Path.Combine(root, "Xenia Canary", "xenia-offline.log");
+					Binary.Require(File.Exists(log) && File.GetLastWriteTimeUtc(log) >= process.StartTime.ToUniversalTime(), "Start Reborn with Play Offline.cmd.");
+					using var file = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+					using var reader = new StreamReader(file);
+					bool ok = false;
+					for (int i = 0; i < 1600 && reader.ReadLine() is string line; i++)
+						if (line.Contains("Title ID: 5451087D")) { ok = true; break; }
+					Binary.Require(ok, "Cannot confirm UFC Undisputed 3 in the offline session.");
+				}
 				return;
 			}
 		}
@@ -108,12 +141,12 @@ internal static class GameProcess
 		}
 		foreach (long candidate in candidates)
 		{
-			if (LooksLikeGuest(h, candidate))
+			if (LooksLikeGuest(h, candidate) && (!Binary.Reborn(root) || Appearance.AtMyFighter(h, candidate)))
 			{
 				return candidate;
 			}
 		}
-		throw new InvalidDataException("Could not find the game's memory. Wait for the main menu, then retry. If this keeps happening, restart the game.");
+		throw new InvalidDataException("Cannot verify the game layout. Open Career > My Fighter, outside Customize. If it still fails, this build may use different game data.");
 	}
 
 	private static bool LooksLikeGuest(IntPtr h, long candidate)

@@ -37,6 +37,17 @@ public static class CareerLength
 
 	public static void CheckSaves(string root, int fights)
 	{
+		CheckProfile(root, fights);
+		if (!Binary.Reborn(root)) return;
+		string data = GameEdition.RebornFolder(root);
+		string other = GameEdition.IsMons(root) ? Path.GetDirectoryName(data) : data;
+		if (other != null && (GameEdition.Kind(other) == GameKind.Reborn || GameEdition.Kind(other) == GameKind.Mons)
+			&& string.Equals(Path.GetFullPath(GameEdition.RebornFolder(other)),Path.GetFullPath(data),StringComparison.OrdinalIgnoreCase))
+			CheckProfile(other, fights);
+	}
+
+	private static void CheckProfile(string root, int fights)
+	{
 		string path = Binary.Saves(root);
 		if (!Directory.Exists(path))
 		{

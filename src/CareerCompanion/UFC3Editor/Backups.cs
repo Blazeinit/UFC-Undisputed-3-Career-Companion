@@ -113,7 +113,9 @@ internal static class Backups
 		action = Clean(action, 64);
 		string name = now.ToString("yyyy-MM-dd HH-mm-ss") + " - " + who + " - Before " + Clean(action, 36);
 		int num = (manual ? 162 : 230) - text.Length;
-		if (manual && num < 75 && Directory.Exists(Binary.Saves(root)))
+		// Reborn manual snapshots store just the package folders, not the full emulator profile tree.
+		if (manual && Binary.Reborn(root)) num = 206 - text.Length;
+		else if (manual && num < 75 && Directory.Exists(Binary.Saves(root)))
 		{
 			int num2 = (from v in Directory.GetFiles(Binary.Saves(root), "*", SearchOption.AllDirectories)
 				select v.Length - root.Length).DefaultIfEmpty(90).Max();

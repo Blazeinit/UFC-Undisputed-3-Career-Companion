@@ -641,7 +641,7 @@ public partial class EditorForm
 			importing = false;
 			fighter = fighters.SelectedItem as Fighter;
 			Button obj = liveRatingsButton;
-			bool enabled = (unlockBodyButton.Enabled = fighter != null && fighter.Record == null && !Binary.Reborn(root));
+			bool enabled = (unlockBodyButton.Enabled = fighter != null && fighter.Record == null && fighter.Career);
 			obj.Enabled = enabled;
 			stats.Rows.Clear();
 			tech.Rows.Clear();

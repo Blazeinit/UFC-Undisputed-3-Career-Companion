@@ -421,8 +421,8 @@ public partial class EditorForm
 		{
 			Text = "Keep after Customize",
 			ForeColor = Ink.Light,
-			// Reborn's shared files are its live game files, also used online: opt in there.
-			Checked = !Binary.Reborn(root)
+			// Explicit confirmation before applying a shared design.
+			Checked = true
 		};
 		NumericUpDown val4 = new NumericUpDown();
 		val4.Minimum = 55m;
@@ -445,6 +445,18 @@ public partial class EditorForm
 		val5.Font = new Font("Segoe UI", 9f);
 		val5.Text = "Only " + fighter.Name + "   /   Works with the game running: back out of the fighter screen and go back in to see it. Customize may rebuild this texture.";
 		Label note = val5;
+		if (Binary.Reborn(root))
+		{
+			// The live picks only change the saved texture, which Career ignores on Reborn.
+			liveShorts.Visible = false;
+			careerShorts.Text = "Career (shared cut)";
+			Action explain = () => {
+				apply.Text = careerShorts.Checked ? "Apply to Career" : "Save texture";
+				note.Text = careerShorts.Checked ? "Close the game. Changes all fighters using this cut. Restore before online play." : "Save only. Career rebuilds the shorts from the shared cut.";
+			};
+			careerShorts.CheckedChanged += delegate { explain(); };
+			explain();
+		}
 		Button[] array = new Button[4] { apply, fit, reset, compare };
 		foreach (Button val6 in array)
 		{
@@ -527,7 +539,7 @@ public partial class EditorForm
 		{
 			(hints).Dispose();
 		};
-		hints.SetToolTip(apply, "Writes only this fighter’s saved artwork at the selected hem, with a backup. Works with the game running. The game may display the shared design instead.");
+		hints.SetToolTip(apply, Binary.Reborn(root) ? "Career changes the shared cut and save. Untick for save only. Close the game first." : "Writes only this fighter’s saved artwork at the selected hem, with a backup. Works with the game running. The game may display the shared design instead.");
 		hints.SetToolTip(careerShorts, "Also saves the design as the shared design for this fighter's shorts cut, which the game's Customize screen (in career too) rebuilds the shorts from, so pressing Finished there keeps them. Every created fighter wearing the same cut uses it. Needs the game closed; live picks only change this fighter.");
 		hints.SetToolTip(liveShorts, "Every design you pick (and every hem change) is written to this fighter's save straight away, with one backup first. Works with the game running: back out of the fighter screen and go back in to see it.");
 		hints.SetToolTip(hem, "55% to 100%. A lower value moves the bottom trim up without changing the 3D model.");
@@ -706,7 +718,7 @@ public partial class EditorForm
 			Binary.SignTexture(array4);
 			Shorts.Verify(array4);
 			Binary.Require(Binary.Same(Binary.Slice(array4, 6963648, 696320), Binary.Slice(staged, 128, 696320)), "Design changed. Reopen the preview.");
-			if (Binary.Same(original, array4))
+			if (Binary.Same(original, array4) && (live || !careerShorts.Checked))
 			{
 				if (!live)
 				{
@@ -716,36 +728,38 @@ public partial class EditorForm
 			}
 			string text5 = null;
 			string sharedNote = "";
+			if (Binary.Reborn(root)) Transactions.GameClosed();
 			if (!live || !liveShortsStarted)
 			{
 				Dictionary<string, byte[]> expected = new Dictionary<string, byte[]> { { path, original } };
 				Dictionary<string, byte[]> next = new Dictionary<string, byte[]> { { path, array4 } };
 				if (!live && careerShorts.Checked)
 				{
-					if (GameEdition.Running())
+					bool reborn = Binary.Reborn(root);
+					if (!reborn && GameEdition.Running())
 					{
+						// The Recomp can take the saved texture while it runs; only the shared file has to wait.
 						sharedNote = " Close the game and save again to keep them through Customize.";
 					}
 					else
 					{
 						try
 						{
-							string cut;
-							byte[] sharedBefore;
-							byte[] sharedAfter = CareerLook.ShortsDesign(root, fighter, array4, out cut, out sharedBefore);
+							byte[] sharedAfter = CareerLook.ShortsDesign(root, fighter, array4, out string cut, out byte[] sharedBefore);
 							string key = CareerLook.ArchivePath(root);
 							CareerLook.KeepOriginal(root);
 							expected[key] = sharedBefore;
 							next[key] = sharedAfter;
-							sharedNote = " Kept through Customize (shared design for cut " + cut + ").";
+							sharedNote = " Saved as the shared design for cut " + cut + "." + (reborn ? " Restart offline to check the fighter." : "");
 						}
-						catch (InvalidDataException ex)
+						catch (InvalidDataException ex) when (!reborn)
 						{
+							// On Reborn, Career only shows the shared design, so there the whole save stops instead.
 							sharedNote = " Not kept through Customize: " + ex.Message;
 						}
 					}
 				}
-				text5 = Transactions.Apply(root, expected, next, checkGame: false, (live ? "Live shorts - " : "Shorts - ") + shorts6, fighter.Name);
+				text5 = Transactions.Apply(root, expected, next, checkGame: Binary.Reborn(root) || expected.Count > 1, (live ? "Live shorts - " : "Shorts - ") + shorts6, fighter.Name);
 				liveShortsStarted = live || liveShortsStarted;
 			}
 			else
@@ -920,7 +934,7 @@ public partial class EditorForm
 					{
 						writeShorts(true);
 					}
-					else if ((int)MessageBox.Show(form, string.Concat("Put ", list.SelectedItem, " shorts on ", fighter.Name, "? A backup is made first; Restore backup undoes it.", careerShorts.Checked ? "\n\nThe design also becomes the shared design for this shorts cut, so the game's Customize screen (career included) keeps it after Finished. Every created fighter wearing this cut uses it. A design busier than the cut's own has its shine detail simplified to fit." : "\n\nOnly the saved texture changes. Pressing Finished in the game's Customize screen rebuilds the shorts and drops this design."), "Save shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
+					else if ((int)MessageBox.Show(form, string.Concat("Put ", list.SelectedItem, " shorts on ", fighter.Name, "? A backup is made first; Restore backup undoes it.", careerShorts.Checked ? "\n\nThe design also becomes the shared design for this shorts cut, including in Career. Restore the backup before online play. Every created fighter wearing this cut uses it. A design busier than the cut's own has its shine detail simplified to fit." : "\n\nOnly the saved texture changes. Pressing Finished in the game's Customize screen rebuilds the shorts and drops this design."), "Save shorts", (MessageBoxButtons)4, (MessageBoxIcon)48, (MessageBoxDefaultButton)256) == 6)
 					{
 						writeShorts(false);
 					}

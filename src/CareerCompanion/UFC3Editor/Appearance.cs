@@ -58,8 +58,7 @@ internal static class Appearance
 
 	internal static long CheckShortsMenu(string root, Fighter f)
 	{
-		Binary.Require(!Binary.Reborn(root), "Career shorts require Recomp.");
-		Process[] processesByName = Process.GetProcessesByName("ufc3");
+		Process[] processesByName = GameProcess.Sessions(root);
 		try
 		{
 			Binary.Require(processesByName.Length == 1, "Open one Recomp career at My Fighter.");
@@ -179,7 +178,17 @@ internal static class Appearance
 
 	internal static string Snapshot(string root, Fighter f, string reason = "Appearance")
 	{
-		string text = Path.Combine(root, "userdata") + Path.DirectorySeparatorChar;
+		string text = Path.GetFullPath(Binary.Saves(root)).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+		string prefix = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+		Binary.Require(text.StartsWith(prefix, StringComparison.OrdinalIgnoreCase), "Save folder outside selected installation.");
+		string branch = text.Substring(prefix.Length);
+		if (Binary.Reborn(root))
+		{
+			string parent = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(f.PathName))) + Path.DirectorySeparatorChar;
+			Binary.Require(parent.StartsWith(text, StringComparison.OrdinalIgnoreCase), "Unexpected Reborn profile.");
+			text = parent;
+			branch = "Packages";
+		}
 		string text2 = Backups.Create(root, (f.Record == null) ? Backups.Who(f.PathName, f.Caf) : f.Name, reason, manual: true);
 		List<string> list = new List<string>();
 		string[] array = new string[3]
@@ -202,13 +211,13 @@ internal static class Appearance
 		foreach (string item in list.Distinct<string>(StringComparer.OrdinalIgnoreCase))
 		{
 			Binary.Require(item.StartsWith(text, StringComparison.OrdinalIgnoreCase), "Unexpected fighter path.");
-			string text4 = Path.Combine(text2, "userdata", item.Substring(text.Length));
+			string text4 = Path.Combine(text2, branch, item.Substring(text.Length));
 			Directory.CreateDirectory(Path.GetDirectoryName(text4));
 			File.Copy(item, text4);
 			Binary.Require(Binary.Same(File.ReadAllBytes(item), File.ReadAllBytes(text4)), "Backup verification failed.");
 		}
 		Binary.Require(Binary.Same(File.ReadAllBytes(f.PathName), f.RawBank ?? f.Caf) && Binary.Same(File.ReadAllBytes(f.ListPath), f.List), "Save changed. Click Load and try again.");
-		File.WriteAllText(Path.Combine(text2, "RESTORE.txt"), "Close UFC Undisputed 3. Copy the backed-up userdata folder into your game folder to restore this snapshot. This replaces the saved fighter and shared system files, including any newer progress. Keep a copy of current userdata first.");
+		File.WriteAllText(Path.Combine(text2, "RESTORE.txt"), "Close UFC Undisputed 3. Copy the contents of " + branch + " into " + text + " to restore this snapshot. This replaces the saved fighter and shared system files, including any newer progress. Keep a copy of current saves first.");
 		return text2;
 	}
 
@@ -318,8 +327,7 @@ internal static class Appearance
 
 	internal static string Run(string root, Fighter fighter, bool enabled)
 	{
-		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock need the native Recomp. Use saved fighter edits with Xenia closed.");
-		Process[] processesByName = Process.GetProcessesByName("ufc3");
+		Process[] processesByName = GameProcess.Sessions(root);
 		Binary.Require(processesByName.Length == 1, "Open Career > My Fighter in one copy of UFC Undisputed 3.");
 		using Process process = processesByName[0];
 		GameProcess.RequireGame(root, process);
@@ -424,8 +432,7 @@ internal static class Appearance
 
 	internal static Ratings Live(string root, Fighter f, Ratings prev = null, byte[] next = null)
 	{
-		Binary.Require(!Binary.Reborn(root), "Live ratings and the appearance unlock need the native Recomp. Use saved fighter edits with Xenia closed.");
-		Process[] processesByName = Process.GetProcessesByName("ufc3");
+		Process[] processesByName = GameProcess.Sessions(root);
 		Binary.Require(processesByName.Length == 1, "Start one copy of Recomp and open Career > My Fighter.");
 		using Process process = processesByName[0];
 		GameProcess.RequireGame(root, process);

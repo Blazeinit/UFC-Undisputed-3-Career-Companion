@@ -197,7 +197,7 @@ public partial class EditorForm
 	/// <summary>True when the installed Recomp has its own career-length setting.</summary>
 	private bool RecompCareerLength()
 	{
-		return root != null && RecompConfig.Supports(root, RecompConfig.CareerFightsKey);
+		return root != null && !Binary.Reborn(root) && RecompConfig.Supports(root, RecompConfig.CareerFightsKey);
 	}
 
 	/// <summary>
@@ -236,6 +236,8 @@ public partial class EditorForm
 		{
 			how = (num2 > RecompConfig.StockAwardFights) ? "This Recomp has no extended-career support. Seasons past year 20 are experimental. Update the Recomp for 96, 144 or 192." : "Keep the extension installed for any career that has passed the original limit.";
 		}
+		if (Binary.Reborn(root))
+			how = "Shared Reborn schedule. Close Xenia and MONS before applying." + (num2 > 80 ? " Seasons beyond year 20 are experimental." : "");
 		lengthNote.Text = "Final season   /   Fights " + (num2 - 3) + "–" + num2 + ((fighter != null && fighter.Career) ? ("     •     Simulated age " + (startAge.Value + num2 / 4 - 1m)) : "") + "\n" + how;
 	}
 
@@ -288,7 +290,7 @@ public partial class EditorForm
 		string warning = "";
 		if (num2 > RecompConfig.StockAwardFights && !viaRecomp)
 		{
-			warning = recomp ? "\n\nThis length isn't a Recomp setting, so year awards after year 20 won't be recorded. Choose 96, 144 or 192 to avoid this." : "\n\nThis Recomp has no extended-career support. Seasons past year 20 are experimental.";
+			warning = recomp ? "\n\nThis length isn't a Recomp setting, so year awards after year 20 won't be recorded. Choose 96, 144 or 192 to avoid this." : "\n\nThis edition has no extended award tracking. Seasons past year 20 are experimental.";
 		}
 		if ((int)MessageBox.Show(this, "Set the shared schedule to " + num2 + " fights? This affects all careers. Backups will be made before applying." + warning, "Career length", (MessageBoxButtons)4) != 6)
 		{
@@ -320,6 +322,7 @@ public partial class EditorForm
 				{ key, paramNext },
 				{ tomlKey, tomlAfter }
 			}, checkGame: true, "Career length to " + num2);
+			Binary.Require(CareerLength.Count(File.ReadAllBytes(Binary.Asset(root, CareerLength.Asset))) == fileFights, "Schedule verification failed. Reload and check your backup.");
 			paramExpected = paramNext;
 			paramSource = array;
 			RefreshLength();
