@@ -1,7 +1,7 @@
 
 Career Mode Expansion for UFC Undisputed 3 Recomp
 
-**[Download the latest version](https://github.com/Blazeinit/UFC-Undisputed-3-Career-Companion/releases/latest)**  |  [Source for 1.3.1](https://github.com/Blazeinit/UFC-Undisputed-3-Career-Companion/tree/companion-1.3.1)
+**[Download the latest version](https://github.com/Blazeinit/UFC-Undisputed-3-Career-Companion/releases/latest)**  |  [Source for 1.0.7](https://github.com/Blazeinit/UFC-Undisputed-3-Career-Companion/tree/companion-1.0.7)
 
 A standalone Career Mode expansion designed to give UFC Undisputed 3 a deeper, more personal, and modern career experience—while keeping everything that made the original game great.
 What started as a simple stat editor has evolved into a full career companion featuring progression tracking, realism mechanics, and dynamic world-building.
