@@ -57,6 +57,13 @@ internal static partial class UnitTests
 		Check(GameEdition.MonsSources(settings).SequenceEqual(new string[1] { mons }), "Games: UFC3MONS's source list is read, ISO and empty entries left out");
 		List<string> found = GameEdition.Detect(library, new string[3] { recomp, null, recomp + "\\" }, settings);
 		Check(found.SequenceEqual(new string[3] { recomp, reborn, mons }), "Games: all three are listed once, Recomp first");
+		string chosen = Path.Combine(temp, "memory", "games.txt");
+		Check(!RootMemory.GamesChosen(chosen) && RootMemory.LoadGames(chosen).Count == 0, "Games: a new PC asks for its games");
+		RootMemory.SaveGames(new string[2] { recomp + "\\", mons }, chosen);
+		Check(RootMemory.GamesChosen(chosen) && RootMemory.LoadGames(chosen).SequenceEqual(new string[3] { recomp, mons, reborn }), "Games: the games found are remembered, UFC3MONS with its Reborn folder");
+		Check(GameEdition.Detect(Path.Combine(temp, "nowhere"), RootMemory.LoadGames(chosen), Path.Combine(temp, "no-settings")).Count == 3, "Games: games outside the usual folder stay in the switcher");
+		RootMemory.SaveGames(new string[0], chosen);
+		Check(RootMemory.GamesChosen(chosen) && RootMemory.LoadGames(chosen).Count == 0, "Games: an empty choice is remembered too");
 		Check(GameEdition.IsGameProcess("UFC3") && GameEdition.IsGameProcess("ufc3-launcher-l1") && GameEdition.IsGameProcess("ufc3-original-v48") && GameEdition.IsGameProcess("xenia_canary") && !GameEdition.IsGameProcess("UFC Undisputed 3 Career Companion") && !GameEdition.IsGameProcess("explorer"), "Games: every game's process is recognised as running");
 	}
 }

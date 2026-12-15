@@ -21,13 +21,25 @@ public partial class EditorForm
 {
 
 	/// <summary>
-	/// Opens a game folder at start-up without asking when one is known (see <see cref="RootMemory.Candidates"/>);
-	/// only shows the folder picker when none of them holds the game.
+	/// Opens a game folder at start-up. The first start on a PC asks for both games ("Find your games"); after that
+	/// it opens the last game without asking (see <see cref="RootMemory.Candidates"/>) and only shows the folder
+	/// picker when none of them holds a game any more.
 	/// </summary>
 	internal bool PickEdition()
 	{
 		string text = null;
-		foreach (string item in RootMemory.Candidates(AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), DefaultRoot))
+		IEnumerable<string> candidates = RootMemory.Candidates(AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), DefaultRoot);
+		if (!RootMemory.GamesChosen() && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("U3CC_SETUP_ROOT")))
+		{
+			List<string> games = FindGames(firstStart: true);
+			if (games == null)
+			{
+				return false;
+			}
+			string last = RootMemory.Load();
+			candidates = games.Where((string x) => string.Equals(x, last, StringComparison.OrdinalIgnoreCase)).Concat(games).ToList();
+		}
+		foreach (string item in candidates)
 		{
 			try
 			{
@@ -55,7 +67,7 @@ public partial class EditorForm
 	/// <summary>The games on this PC, the open one ticked. Picking another one switches to it and remembers it.</summary>
 	private void AddGames(ContextMenuStrip menu)
 	{
-		foreach (string item in GameEdition.Detect(Library, new string[2] { root, DefaultRoot }))
+		foreach (string item in GameEdition.Detect(Library, KnownGames()))
 		{
 			string folder = item;
 			bool current = string.Equals(folder, root, StringComparison.OrdinalIgnoreCase);
@@ -95,7 +107,7 @@ public partial class EditorForm
 			lines.AddRange(from ToolStripItem x in menu.Items
 				select x.Text.Trim() + "   " + x.ToolTipText);
 		}
-		List<string> games = GameEdition.Detect(Library, new string[2] { root, DefaultRoot });
+		List<string> games = GameEdition.Detect(Library, KnownGames());
 		foreach (string item in games.Where((string x) => !string.Equals(x, first, StringComparison.OrdinalIgnoreCase)).Concat(new string[1] { first }))
 		{
 			SwitchGame(item, remember: false);
@@ -144,6 +156,17 @@ public partial class EditorForm
 		val.Font = this.Font;
 		ContextMenuStrip menu = val;
 		AddGames(menu);
+		menu.Items.Add("Find your games…", null, delegate
+		{
+			Guard(delegate
+			{
+				List<string> games = FindGames(firstStart: false);
+				if (games != null && !games.Contains(root, StringComparer.OrdinalIgnoreCase) && games.Count > 0)
+				{
+					SwitchGame(games[0]);
+				}
+			});
+		});
 		menu.Items.Add("Choose another folder…", null, delegate
 		{
 			ChooseFolder();
@@ -277,7 +300,7 @@ public partial class EditorForm
 			GameKind.Mons => "UFC3MONS    /    V",
 			GameKind.Reborn => "REBORN  1.1    /    V",
 			_ => "RECOMP    /    V"
-		}) + AppInfo.Version;
+		}) + AppInfo.Display;
 		loading = true;
 		try
 		{
@@ -425,6 +448,14 @@ public partial class EditorForm
 
 	public void RenderPreviews(string path)
 	{
+		// For the README pictures: U3CC_PREVIEW_FIGHTER picks the fighter by name.
+		string wanted = Environment.GetEnvironmentVariable("U3CC_PREVIEW_FIGHTER");
+		Fighter chosen = string.IsNullOrEmpty(wanted) ? null : fighters.Items.OfType<Fighter>().FirstOrDefault((Fighter x) => x.Name == wanted);
+		if (chosen != null && chosen != fighter)
+		{
+			fighters.SelectedItem = chosen;
+			Application.DoEvents();
+		}
 		if (fighter != null && !fighter.Pending)
 		{
 			RatingsDialog(new Appearance.Ratings

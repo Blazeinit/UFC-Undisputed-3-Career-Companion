@@ -43,6 +43,9 @@ internal static class Updater
 		internal long Size;
 
 		internal string Label => Version.ToString(3);
+
+		/// <summary>The version as shown: 1.1 for 1.1.0, 1.0.10 as it is.</summary>
+		internal string Display => (Version.Build == 0) ? Version.ToString(2) : Label;
 	}
 
 	internal static Version Current => new Version(AppInfo.Version);

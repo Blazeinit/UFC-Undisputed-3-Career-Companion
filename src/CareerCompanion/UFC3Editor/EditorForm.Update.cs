@@ -69,7 +69,7 @@ public partial class EditorForm
 			}
 			else if (!quiet)
 			{
-				status.Text = "You have the newest version, " + AppInfo.Version + ".";
+				status.Text = "You have the newest version, " + AppInfo.Display + ".";
 			}
 		}
 		catch (Exception ex)
@@ -88,10 +88,10 @@ public partial class EditorForm
 	private void OfferUpdate(Updater.Release release)
 	{
 		update = release;
-		updateButton.Text = "Update to " + release.Label;
+		updateButton.Text = "Update to " + release.Display;
 		updateButton.Notice = true;
 		updateButton.Invalidate();
-		status.Text = "Version " + release.Label + " is available. Choose Update to " + release.Label + " in the sidebar.";
+		status.Text = "Version " + release.Display + " is available. Choose Update to " + release.Display + " in the sidebar.";
 	}
 
 	/// <summary>GitHub's Markdown as plain text: headings, bold and links lose their marks.</summary>
@@ -122,13 +122,13 @@ public partial class EditorForm
 		};
 		Label title = new Label
 		{
-			Text = "VERSION " + release.Label,
+			Text = "VERSION " + release.Display,
 			Bounds = new Rectangle(24, 16, 500, 40)
 		};
 		Theme.UseDisplay(title, 21f);
 		Label info = new Label
 		{
-			Text = "You have " + AppInfo.Version + ". The program restarts itself when it's done. Saves, backups and settings stay as they are.",
+			Text = "You have " + AppInfo.Display + ". The program restarts itself when it's done. Saves, backups and settings stay as they are.",
 			ForeColor = Ink.Dim,
 			Bounds = new Rectangle(26, 58, 508, 40)
 		};
@@ -197,7 +197,7 @@ public partial class EditorForm
 			string folder = null;
 			try
 			{
-				info.Text = "Downloading " + release.Label + " from GitHub…";
+				info.Text = "Downloading " + release.Display + " from GitHub…";
 				folder = await Task.Run(() => Updater.Fetch(release, delegate(int percent)
 				{
 					form.BeginInvoke((Action)delegate

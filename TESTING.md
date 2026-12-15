@@ -133,6 +133,20 @@ mode (career builds its skins from shared parts). For career:
 - [ ] Launch game starts UFC3MONS, and Xenia for Reborn.
 - [ ] In game on Reborn: a rating edit and a tattoo show.
 
+## Version 1.1
+
+- [x] Find your games: a new PC asks for both games, remembers them, and
+      UFC3MONS comes with Reborn (`--unit-test`, `--preview-setup`).
+- [ ] On a PC without `%LOCALAPPDATA%\UFC3 Career Companion\games.txt`: the
+      window appears, Find… rejects a wrong folder, Start opens the game.
+- [x] On copies, both Reborn layouts: Cruz's stance and movement in both
+      copies, Default stance, Reset moves back to the first backup
+      (`--edition-test`).
+- [ ] In game: Nick Madsen moves like Dominick Cruz after Copy stance &
+      movement; Default stance undoes it.
+- [ ] In game: after Lower one per camp, the camp offers training again.
+- [ ] An update from 1.0.10 to 1.1.0 is accepted (the EXE says 1.1.0).
+
 ## Fighter cards (1.0.10)
 
 - [x] On a copy: 282 cards and 3 faces made, right cards untouched, undo

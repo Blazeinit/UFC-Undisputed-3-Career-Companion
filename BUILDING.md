@@ -136,7 +136,7 @@ root folder; saves, backups and settings live under that root and never mix.
 `Updater.cs` reads the newest release from GitHub (`releases/latest`) and the
 Check for updates button installs it. A release works with it when:
 
-* the tag is `v` plus the `AppInfo.Version` in the EXE, like `v1.0.9`;
+* the tag is `v` plus the `AppInfo.Version` in the EXE, like `v1.1.0` (shown as 1.1: `AppInfo.Display`; the EXE keeps the full number, which older updaters check);
 * it has one `.zip` holding `UFC Undisputed 3 Career Companion.exe` and its
   `.config`, and it is marked as the latest release.
 
@@ -149,11 +149,33 @@ runs an update without the window; `--preview-update <game> <output>` draws it.
 ## Game folder
 
 `RootMemory.cs` remembers the last game folder in
-`%LOCALAPPDATA%\UFC3 Career Companion\game-folder.txt`. At start-up the
-Companion tries, in order: `U3CC_SETUP_ROOT`, the remembered folder, the game
-folder the EXE sits in (the installed edition lives in `<game>\CareerCompanion`),
-then the default Recomp folder. The folder picker only appears when none of
-them holds `ufc3.exe` and its assets.
+`%LOCALAPPDATA%\UFC3 Career Companion\game-folder.txt` and the games the
+player found in `games.txt` beside it. The first start on a PC (no
+`games.txt`) shows **Find your games** (`EditorForm.Setup.cs`): one row for the
+Recomp, one for Reborn, filled in from what `GameEdition.Detect` finds. Finding
+Reborn or UFC3MONS stores both. After that the Companion opens the last game
+without asking: `U3CC_SETUP_ROOT`, the remembered folder, the game folder the
+EXE sits in, then the default Recomp folder. Switch game › Find your games
+opens the window again. `--preview-setup <game> <out.png>` draws it.
+
+## Stance, movement and starting moves
+
+Every fighter has a 276-byte profile: roster fighters in `plpm` of
+`static_x.mpc`, a created fighter at byte 179296 of CAFPRM.DAT and again in
+its CAFLIST.DAT slot (224 + slot × 8864). Bytes 128–175 are twelve stance sets
+and 176–179 the movement set; a created fighter has 0x17D6BE4E in the first of
+each group of three and no movement set. `FighterStyle.cs` copies them;
+both copies must change together.
+
+The game has no fixed starting move list (three of the 24 depend on the style
+chosen at creation), so Reset moves (`StartingMoves.cs`) takes the four move
+tables (experience at 296, levels at 1368, camps at 1880, equipped levels at
+178660) from the oldest "Moves" backup of that fighter.
+
+Camps only train moves below level 3. With every move of a camp at level 3 the
+game shows "You must learn a new move at this camp…", which players read as
+"my moves aren't learned". Lower one per camp and Update in-game message are
+the answers; there is no other per-move record to fix.
 
 ## Tattoos
 

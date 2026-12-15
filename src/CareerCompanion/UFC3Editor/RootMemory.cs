@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace UFC3Editor;
 
@@ -46,6 +47,61 @@ internal static class RootMemory
 			string path = file ?? StoreFile;
 			Directory.CreateDirectory(Path.GetDirectoryName(path));
 			File.WriteAllText(path, Path.GetFullPath(folder).TrimEnd('\\') + Environment.NewLine);
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException)
+		{
+		}
+	}
+
+	/// <summary>Every game the player pointed the Companion at, one folder per line (see <see cref="SaveGames"/>).</summary>
+	internal static string GamesFile => Path.Combine(Path.GetDirectoryName(StoreFile), "games.txt");
+
+	/// <summary>True once the player has been through "Find your games" on this PC.</summary>
+	internal static bool GamesChosen(string file = null)
+	{
+		return File.Exists(file ?? GamesFile);
+	}
+
+	/// <summary>The games the player found that still hold a game.</summary>
+	internal static List<string> LoadGames(string file = null)
+	{
+		try
+		{
+			string path = file ?? GamesFile;
+			return File.Exists(path) ? File.ReadAllLines(path).Select((string x) => x.Trim()).Where(IsGame).Distinct(StringComparer.OrdinalIgnoreCase).ToList() : new List<string>();
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+		{
+			return new List<string>();
+		}
+	}
+
+	/// <summary>
+	/// Stores the games, each Reborn game with its other edition: Reborn (Xenia) and UFC3MONS share one folder,
+	/// so finding one finds both.
+	/// </summary>
+	internal static void SaveGames(IEnumerable<string> games, string file = null)
+	{
+		List<string> list = new List<string>();
+		foreach (string game in games.Where(IsGame).Select((string x) => Path.GetFullPath(x).TrimEnd('\\')))
+		{
+			list.Add(game);
+			string outer = Path.GetDirectoryName(game);
+			string inner = Path.Combine(game, GameEdition.RebornData);
+			if (GameEdition.Kind(game) == GameKind.Mons && GameEdition.Kind(outer) == GameKind.Reborn)
+			{
+				list.Add(outer);
+			}
+			if (GameEdition.Kind(game) == GameKind.Reborn && GameEdition.Kind(inner) == GameKind.Mons)
+			{
+				list.Add(inner);
+			}
+		}
+		try
+		{
+			string path = file ?? GamesFile;
+			Directory.CreateDirectory(Path.GetDirectoryName(path));
+			File.WriteAllLines(path, list.Distinct(StringComparer.OrdinalIgnoreCase));
 		}
 		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException)
 		{

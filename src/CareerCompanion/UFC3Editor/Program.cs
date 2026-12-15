@@ -95,6 +95,13 @@ internal static class Program
 				editorForm.Close();
 				return 0;
 			}
+			if (args.Length >= 3 && args[0] == "--preview-setup")
+			{
+				// --preview-setup <game> <output.png>
+				editorForm.LoadRoot(args[1]);
+				editorForm.FindGames(firstStart: true, args[2]);
+				return 0;
+			}
 			if (args.Length >= 3 && args[0] == "--preview-cards")
 			{
 				// --preview-cards <game> <output.png>

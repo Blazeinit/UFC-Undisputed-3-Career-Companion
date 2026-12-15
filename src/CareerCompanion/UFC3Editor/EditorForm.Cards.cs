@@ -14,7 +14,7 @@ public partial class EditorForm
 		string game = root;
 		Cursor.Current = Cursors.WaitCursor;
 		bool isFixed = FighterCards.Fixed(game).Count > 0;
-		string recomp = GameEdition.Detect(Library, new string[2] { RootMemory.Load(), DefaultRoot }).FirstOrDefault((string x) => GameEdition.Kind(x) == GameKind.Recomp);
+		string recomp = GameEdition.Detect(Library, KnownGames()).FirstOrDefault((string x) => GameEdition.Kind(x) == GameKind.Recomp);
 		Cursor.Current = Cursors.Default;
 		using Form form = new Form
 		{

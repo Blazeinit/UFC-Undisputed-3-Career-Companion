@@ -179,12 +179,23 @@ public partial class EditorForm
 		val11.Dock = 0;
 		val11.Width = 190;
 		val9.Controls.Add(val11);
-		Control.ControlCollection controls = val9.Controls;
-		Label val12 = new Label();
-		val12.Text = "Review moves in Techniques.";
-		val12.AutoSize = true;
-		val12.Margin = new Padding(12, 11, 0, 0);
-		controls.Add(val12);
+		ToolTip styleTips = new ToolTip { InitialDelay = 350 };
+		foreach (var (label, width, action, tip) in new (string, int, Action, string)[3]
+		{
+			("Copy stance & movement", 230, CopyStyle, "Gives the created fighter this roster fighter's stance and footwork. Saved straight away, with a backup."),
+			("Default stance", 150, DefaultStyle, "Puts the created-fighter stance and movement back."),
+			("Reset moves", 150, ResetMoves, "Gives back the moves the fighter had before the Companion first changed them.")
+		})
+		{
+			Button button = Btn(label, delegate
+			{
+				Guard(action);
+			});
+			button.Dock = 0;
+			button.Width = width;
+			styleTips.SetToolTip(button, tip);
+			val9.Controls.Add(button);
+		}
 		val.Controls.Add(val9, 0, 2);
 	}
 
@@ -315,7 +326,7 @@ public partial class EditorForm
 
 	private void BuildCamps()
 	{
-		TableLayoutPanel val = Tab("Camp training", "Counts include your pending technique changes. Repair missing camp records, then save the fighter.\nThe optional English message applies to every career. The game uses one message for empty and maxed camps.");
+		TableLayoutPanel val = Tab("Camp training", "A camp only trains moves below level 3. When all its moves are at level 3 (MAX LEVEL), the game says to learn a new move there first.\nTo keep training at a camp, use Lower one per camp on Techniques, or Update in-game message to explain it in the game.");
 		campGrid.ReadOnly = true;
 		campGrid.Columns.Add("Camp", "Training camp");
 		campGrid.Columns[0].FillWeight = 160f;

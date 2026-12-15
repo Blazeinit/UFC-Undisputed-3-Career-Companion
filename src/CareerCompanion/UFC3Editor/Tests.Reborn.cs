@@ -92,6 +92,28 @@ public static partial class Tests
 			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
 			Check(Binary.Same(File.ReadAllBytes(caf), fighter.Caf), name + ": Restore backup undoes it byte for byte");
 
+			// Stance and movement from Dominick Cruz, then back to the created-fighter one.
+			byte[] cruz = FighterStyle.Roster(root, 146);
+			Transactions.Apply(root, fighter.Expected(), FighterStyle.Apply(fighter, cruz), checkGame: false, "Stance from Dominick Cruz", fighter.Name);
+			Fighter styled = Fighter.Open(caf);
+			Check(Binary.Same(FighterStyle.Of(styled), cruz) && Binary.Same(Binary.Slice(styled.List, FighterStyle.InList(styled.Slot) + 128, 52), cruz) && Binary.Same(Binary.Slice(styled.Caf, 128, 179424 - 128), Binary.Slice(fighter.Caf, 128, 179424 - 128)), name + ": Cruz's stance and movement go in both copies and nothing else changes");
+			Transactions.Apply(root, styled.Expected(), FighterStyle.Apply(styled, FighterStyle.Default), checkGame: false, "Default stance", fighter.Name);
+			Check(FighterStyle.IsDefault(Fighter.Open(caf)), name + ": the created-fighter stance comes back");
+			Transactions.Apply(root, Fighter.Open(caf).Expected(), new Dictionary<string, byte[]> { { caf, fighter.Caf }, { fighter.ListPath, fighter.List } }, checkGame: false, "Test cleanup", fighter.Name);
+
+			// Reset moves: after a moves change, the moves from before it come back.
+			byte[] startSave = File.ReadAllBytes(caf);
+			Dictionary<int, int> levels = Enumerable.Range(0, 512).Where((int k) => startSave[1368 + k] >= 1 && startSave[1368 + k] <= 3).ToDictionary((int k) => k, (int k) => 3);
+			levels[moves.Keys.First((int k) => !levels.ContainsKey(k))] = 3;
+			Transactions.Apply(root, fighter.Expected(), fighter.Output(fighter.Edit(stats.Select((int x, int i) => (int)fighter.Caf[172 + i]).ToArray(), fighter.Caf[119273], levels, moves, importing: true)), checkGame: false, "Moves from Test", fighter.Name);
+			Fighter changed = Fighter.Open(caf);
+			StartingMoves.Found found = StartingMoves.Find(root, changed);
+			Check(found != null && found.Count == levels.Count - 1, name + ": the moves from before the first change are found in the backups");
+			Transactions.Apply(root, changed.Expected(), StartingMoves.Apply(changed, found.Save), checkGame: false, "Moves reset", fighter.Name);
+			byte[] resetSave = File.ReadAllBytes(caf);
+			Check(Binary.Same(Binary.Slice(resetSave, 1368, 512), Binary.Slice(startSave, 1368, 512)) && Binary.Same(Binary.Slice(resetSave, 1880, 512), Binary.Slice(startSave, 1880, 512)) && Binary.Same(Binary.Slice(resetSave, 296, 1024), Binary.Slice(startSave, 296, 1024)), name + ": Reset moves gives back levels, camps and experience");
+			Transactions.Apply(root, Fighter.Open(caf).Expected(), new Dictionary<string, byte[]> { { caf, fighter.Caf } }, checkGame: false, "Test cleanup", fighter.Name);
+
 			string original = Environment.GetEnvironmentVariable("U3CC_TEST_MAGAZINE");
 			if (!string.IsNullOrEmpty(original)) {
 				string magazine = Binary.Target(root,Magazine.Asset);

@@ -5,4 +5,4 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyTitle(UFC3Editor.AppInfo.Name)]
 [assembly: AssemblyFileVersion(UFC3Editor.AppInfo.FullVersion)]
 [assembly: AssemblyVersion(UFC3Editor.AppInfo.FullVersion)]
-[assembly: AssemblyInformationalVersion(UFC3Editor.AppInfo.Display)]
+[assembly: AssemblyInformationalVersion(UFC3Editor.AppInfo.Version)]

@@ -267,7 +267,7 @@ public partial class EditorForm
 		InstallUpdateButton(updates);
 		Action<Control, int> action4 = add;
 		Label val6 = new Label();
-		val6.Text = "COMPANION    V" + AppInfo.Version;
+		val6.Text = "COMPANION    V" + AppInfo.Display;
 		val6.Dock = (DockStyle)5;
 		val6.TextAlign = (ContentAlignment)16;
 		val6.Padding = new Padding(18, 0, 0, 0);
