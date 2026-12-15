@@ -83,7 +83,7 @@ Many of Reborn's career pictures still show the 2012 fighter of that slot, or a 
 
 **The game says "learn a new move" at a camp.** Every move from that camp is at level 3. See [Camp training](#4-camp-training).
 
-**A Reborn career fight goes black after the introductions.** This happened to us at the 12th fight of a career, and **Career Update v1.3** for Undisputed Reborn 1.1 fixed it. **We didn't make this update:** all credit goes to the people who did. It isn't part of the Companion, so get it from the Reborn community.
+**A Reborn career fight goes black after the introductions.** This happened to us at the 12th fight of a career, and **Career Update v1.3** for Undisputed Reborn 1.1 fixed it. **We didn't make this update:** it's **Kadenruu's Career Update**, and all credit goes to Kadenruu and the people whose patches it includes. It isn't part of the Companion, so get it from the Reborn community.
 - Close the game, then back up your game's `DAT` folder, `Xenia Canary\patches` folder and saves.
 - Follow its readme: copy its `DAT` folder into the inner `UFC Undisputed Reborn 1.1` folder, and replace your patches with its patches.
 - It replaces some career files, so set **Career length** or **Starting stats** again if you had changed them.
