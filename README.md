@@ -11,7 +11,7 @@ What started as a simple stat editor has evolved into a full career companion fe
 
 ## ✨ What it does
 
-- **Fighter studio:** edit attributes, skills and training actions. Copy moves from any roster fighter, and now their **stance and movement** too.
+- **Fighter studio:** edit attributes, skills and training actions. Copy moves from any roster fighter.
 - **Your look:** UFC shorts, tattoos and gear from the roster, kept through the game's Customize screen and shown in career fights.
 - **Longer, more realistic careers:** go past the original retirement age, with optional ageing, damage and retirement pressure.
 - **Career dashboard:** record, streaks, fight history, rivals and a retirement clock, updated as you play.
@@ -50,10 +50,9 @@ The first start asks for the Recomp and for Undisputed Reborn. Change them later
 
 ![Fighter library](docs/images/fighter-library.jpg)
 
-### 3. Copy moves, stance and movement
+### 3. Copy moves
 On **Copy moves**, search for a roster fighter.
 - **Preview merge** adds his moves to yours; **Preview replacement** takes his whole move list. Check them on **Techniques**, then **Save fighter**.
-- **Copy stance & movement** gives your fighter his stance and footwork. **Default stance** puts the created-fighter one back.
 - **Reset moves** gives back the moves your fighter had before the Companion first changed them.
 
 ![Copy moves](docs/images/copy-moves.jpg)

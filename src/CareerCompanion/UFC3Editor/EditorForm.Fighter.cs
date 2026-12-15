@@ -179,23 +179,14 @@ public partial class EditorForm
 		val11.Dock = 0;
 		val11.Width = 190;
 		val9.Controls.Add(val11);
-		ToolTip styleTips = new ToolTip { InitialDelay = 350 };
-		foreach (var (label, width, action, tip) in new (string, int, Action, string)[3]
+		Button reset = Btn("Reset moves", delegate
 		{
-			("Copy stance & movement", 230, CopyStyle, "Gives the created fighter this roster fighter's stance and footwork. Saved straight away, with a backup."),
-			("Default stance", 150, DefaultStyle, "Puts the created-fighter stance and movement back."),
-			("Reset moves", 150, ResetMoves, "Gives back the moves the fighter had before the Companion first changed them.")
-		})
-		{
-			Button button = Btn(label, delegate
-			{
-				Guard(action);
-			});
-			button.Dock = 0;
-			button.Width = width;
-			styleTips.SetToolTip(button, tip);
-			val9.Controls.Add(button);
-		}
+			Guard(ResetMoves);
+		});
+		reset.Dock = 0;
+		reset.Width = 150;
+		new ToolTip { InitialDelay = 350 }.SetToolTip(reset, "Gives back the moves the fighter had before the Companion first changed them.");
+		val9.Controls.Add(reset);
 		val.Controls.Add(val9, 0, 2);
 	}
 

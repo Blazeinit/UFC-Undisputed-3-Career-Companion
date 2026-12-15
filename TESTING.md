@@ -139,11 +139,10 @@ mode (career builds its skins from shared parts). For career:
       UFC3MONS comes with Reborn (`--unit-test`, `--preview-setup`).
 - [ ] On a PC without `%LOCALAPPDATA%\UFC3 Career Companion\games.txt`: the
       window appears, Find… rejects a wrong folder, Start opens the game.
-- [x] On copies, both Reborn layouts: Cruz's stance and movement in both
-      copies, Default stance, Reset moves back to the first backup
+- [x] On copies, both Reborn layouts: Reset moves back to the first backup
       (`--edition-test`).
-- [ ] In game: Nick Madsen moves like Dominick Cruz after Copy stance &
-      movement; Default stance undoes it.
+- [x] In game: stance copying does not stick (the game restores the generic
+      style on save), so it was removed in 1.1.1.
 - [ ] In game: after Lower one per camp, the camp offers training again.
 - [ ] An update from 1.0.10 to 1.1.0 is accepted (the EXE says 1.1.0).
 

@@ -30,33 +30,6 @@ public partial class EditorForm
 		return fighterDirty && MessageBox.Show(this, "This fighter has unsaved changes, which will be lost. Continue?", "Unsaved changes", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes;
 	}
 
-	private void CopyStyle()
-	{
-		Binary.Require(fighter != null && fighter.Record == null && !fighter.Pending, "Select a created fighter.");
-		Binary.Require(donors.SelectedItem is Donor, "Choose the roster fighter whose stance and movement you want.");
-		Donor donor = (Donor)donors.SelectedItem;
-		if (Unsaved())
-		{
-			return;
-		}
-		byte[] style = FighterStyle.Roster(root, donor.Id);
-		Binary.Require(style != null, donor.Name + " has no stance and movement of his own.");
-		if (MessageBox.Show(this, "Give " + fighter.Name + " the stance and movement of " + donor.Name + "?\n\nMoves, ratings and looks stay as they are. A backup is made first, and Default stance puts the created-fighter stance back.", "Copy stance and movement", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-		{
-			WriteFighter(FighterStyle.Apply(fighter, style), "Stance from " + donor.Name);
-		}
-	}
-
-	private void DefaultStyle()
-	{
-		Binary.Require(fighter != null && fighter.Record == null && !fighter.Pending, "Select a created fighter.");
-		Binary.Require(!FighterStyle.IsDefault(fighter), fighter.Name + " already has the created-fighter stance and movement.");
-		if (!Unsaved() && MessageBox.Show(this, "Put the created-fighter stance and movement back on " + fighter.Name + "?", "Default stance", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-		{
-			WriteFighter(FighterStyle.Apply(fighter, FighterStyle.Default), "Default stance");
-		}
-	}
-
 	private void ResetMoves()
 	{
 		Binary.Require(fighter != null && fighter.Career && fighter.Record == null && !fighter.Pending, "Select a created career fighter.");

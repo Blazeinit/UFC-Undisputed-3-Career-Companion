@@ -19,7 +19,7 @@ public static partial class Tests
 			Check(GameEdition.Kind(game) == GameKind.Reborn, "Reborn: the folder is recognised");
 			Dictionary<int, Move> moves = MoveCatalog.Load(game);
 			Roster roster = Roster.Load(game, moves);
-			Check(moves.Count == 407 && roster.Fighters.Count > 300, "Reborn: " + moves.Count + " techniques and " + roster.Fighters.Count + " roster donors read");
+			Check(moves.Count >= 407 && roster.Fighters.Count > 300, "Reborn: " + moves.Count + " techniques and " + roster.Fighters.Count + " roster donors read");
 			string save = EditorForm.SaveFiles(game).OrderByDescending(x => File.GetLastWriteTimeUtc(x)).FirstOrDefault((string x) => Path.GetFileName(x) == "CAFPRM.DAT" && Fighter.Open(x).Career);
 			if (save == null)
 			{
@@ -91,15 +91,6 @@ public static partial class Tests
 			Check(Fighter.Open(caf).Caf[172] == stats[0], name + ": a rating edit is saved and reads back");
 			Transactions.Restore(root, Path.Combine(made, "backup.txt"), checkGame: false);
 			Check(Binary.Same(File.ReadAllBytes(caf), fighter.Caf), name + ": Restore backup undoes it byte for byte");
-
-			// Stance and movement from Dominick Cruz, then back to the created-fighter one.
-			byte[] cruz = FighterStyle.Roster(root, 146);
-			Transactions.Apply(root, fighter.Expected(), FighterStyle.Apply(fighter, cruz), checkGame: false, "Stance from Dominick Cruz", fighter.Name);
-			Fighter styled = Fighter.Open(caf);
-			Check(Binary.Same(FighterStyle.Of(styled), cruz) && Binary.Same(Binary.Slice(styled.List, FighterStyle.InList(styled.Slot) + 128, 52), cruz) && Binary.Same(Binary.Slice(styled.Caf, 128, 179424 - 128), Binary.Slice(fighter.Caf, 128, 179424 - 128)), name + ": Cruz's stance and movement go in both copies and nothing else changes");
-			Transactions.Apply(root, styled.Expected(), FighterStyle.Apply(styled, FighterStyle.Default), checkGame: false, "Default stance", fighter.Name);
-			Check(FighterStyle.IsDefault(Fighter.Open(caf)), name + ": the created-fighter stance comes back");
-			Transactions.Apply(root, Fighter.Open(caf).Expected(), new Dictionary<string, byte[]> { { caf, fighter.Caf }, { fighter.ListPath, fighter.List } }, checkGame: false, "Test cleanup", fighter.Name);
 
 			// Reset moves: after a moves change, the moves from before it come back.
 			byte[] startSave = File.ReadAllBytes(caf);

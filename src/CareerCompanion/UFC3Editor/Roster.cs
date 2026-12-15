@@ -15,11 +15,6 @@ public class Roster
 
 	public List<Donor> Fighters = new List<Donor>();
 
-	internal static int Table(byte[] data, string name)
-	{
-		return Leaf(data, name);
-	}
-
 	private static int Leaf(byte[] data, string name)
 	{
 		int num = (int)Binary.U32(data, 12);

@@ -9,11 +9,11 @@ internal static class AppInfo
 {
 	internal const string Name = "UFC Undisputed 3 Career Companion";
 
-	internal const string Version = "1.1.0";
+	internal const string Version = "1.1.1";
 
 	/// <summary>Four-part version for the EXE and the uninstall entry, e.g. 1.0.7.0.</summary>
 	internal const string FullVersion = Version + ".0";
 
-	/// <summary>Shown on screen, e.g. "1.1". The EXE itself always says the full version: older copies check it when updating.</summary>
-	internal const string Display = "1.1";
+	/// <summary>Shown on screen. The EXE itself always says the full version: older copies check it when updating.</summary>
+	internal const string Display = Version;
 }

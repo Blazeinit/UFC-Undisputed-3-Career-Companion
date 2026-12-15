@@ -158,14 +158,12 @@ without asking: `U3CC_SETUP_ROOT`, the remembered folder, the game folder the
 EXE sits in, then the default Recomp folder. Switch game › Find your games
 opens the window again. `--preview-setup <game> <out.png>` draws it.
 
-## Stance, movement and starting moves
+## Starting moves
 
-Every fighter has a 276-byte profile: roster fighters in `plpm` of
-`static_x.mpc`, a created fighter at byte 179296 of CAFPRM.DAT and again in
-its CAFLIST.DAT slot (224 + slot × 8864). Bytes 128–175 are twelve stance sets
-and 176–179 the movement set; a created fighter has 0x17D6BE4E in the first of
-each group of three and no movement set. `FighterStyle.cs` copies them;
-both copies must change together.
+Copying a roster fighter's stance and movement to a created fighter was
+tried in 1.1 and removed in 1.1.1: the bytes can be written (CAFPRM.DAT and
+CAFLIST.DAT), but the game puts its generic created-fighter style back the
+next time it saves. Don't bring it back without a game save that keeps it.
 
 The game has no fixed starting move list (three of the 24 depend on the style
 chosen at creation), so Reset moves (`StartingMoves.cs`) takes the four move
