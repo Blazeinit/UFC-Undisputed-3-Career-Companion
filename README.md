@@ -1,6 +1,6 @@
 # UFC Undisputed 3 Career Companion
 
-**A career mode expansion for UFC Undisputed 3 on PC: the Recomp and Undisputed Reborn 1.1.**
+**A career mode expansion for UFC Undisputed 3 on PC: the Recomp and Undisputed Reborn.**
 
 **[⬇ Download the latest version](https://github.com/Blazeinit/UFC-Undisputed-3-Career-Companion/releases/latest)** · [Picture guide](#picture-guide) · [Help](#help)
 
@@ -33,8 +33,8 @@ Needs Windows 10 or 11. Nothing to install: the .NET Framework it uses is part o
 | Game | Folder to pick |
 |---|---|
 | UFC Undisputed 3 **Recomp** (1.2.2 to 1.3.1) | The folder with `ufc3.exe` |
-| **Undisputed Reborn 1.1** (Xenia) | The `Undisputed Reborn 1.1` folder |
-| Undisputed Reborn 1.1 through **UFC3MONS** | Found together with Reborn |
+| **Undisputed Reborn** (Xenia) | The `Undisputed Reborn 1.1` folder |
+| Undisputed Reborn through **UFC3MONS** | Found together with Reborn |
 
 Switch between them any time with **Switch game** in the sidebar. Each game keeps its own saves and backups.
 
