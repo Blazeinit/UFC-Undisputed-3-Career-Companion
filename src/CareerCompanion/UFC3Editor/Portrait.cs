@@ -224,7 +224,7 @@ internal static class Portrait
 	{
 		try
 		{
-			bool flag = path.IndexOf("\\Xenia Canary\\content\\", StringComparison.OrdinalIgnoreCase) >= 0;
+			bool flag = path.IndexOf("\\content\\", StringComparison.OrdinalIgnoreCase) >= 0;
 			string text = Path.Combine(Path.GetDirectoryName(path), "CAFTML.DAT");
 			if (new FileInfo(text).Length != 401472)
 			{

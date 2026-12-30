@@ -227,6 +227,7 @@ internal static class FighterCards
 	internal static Result Fix(string root, Dictionary<int, string> names, string recomp, Func<int, bool> progress, bool checkGame = true, IEnumerable<int> only = null, string models = null)
 	{
 		Binary.Require(Binary.Reborn(root), "Select Undisputed Reborn first.");
+		Binary.Require(GameEdition.ClientData(root) == null, "This Reborn checks its own game files, so the Companion only changes your saves there.");
 		if (checkGame)
 		{
 			Transactions.GameClosed();

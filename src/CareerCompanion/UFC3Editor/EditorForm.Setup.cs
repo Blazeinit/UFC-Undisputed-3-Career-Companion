@@ -55,8 +55,8 @@ public partial class EditorForm
 			Bounds = new Rectangle(30, 62, 580, 44)
 		};
 		form.Controls.AddRange(new Control[2] { title, info });
-		string[] names = new string[2] { "UFC UNDISPUTED 3 RECOMP", "UNDISPUTED REBORN 1.1" };
-		string[] hints = new string[2] { "The folder with ufc3.exe, for example UFC3-Recomp-v1.2.2.", "The \"Undisputed Reborn 1.1\" or UFC3MONS folder. Both editions are found." };
+		string[] names = new string[2] { "UFC UNDISPUTED 3 RECOMP", "UNDISPUTED REBORN" };
+		string[] hints = new string[2] { "The folder with ufc3.exe, for example UFC3-Recomp-v1.2.2.", "Your Undisputed Reborn folder (any version) or UFC3MONS folder." };
 		Label[] paths = new Label[2];
 		ToolTip tips = new ToolTip();
 		form.Disposed += delegate { tips.Dispose(); };
@@ -155,7 +155,7 @@ public partial class EditorForm
 	{
 		using FolderBrowserDialog dialog = new FolderBrowserDialog
 		{
-			Description = recomp ? "Choose the Recomp folder: the one with ufc3.exe." : "Choose the \"Undisputed Reborn 1.1\" folder, or the UFC3MONS folder.",
+			Description = recomp ? "Choose the Recomp folder: the one with ufc3.exe." : "Choose your Undisputed Reborn folder (any version), or the UFC3MONS folder.",
 			SelectedPath = start ?? (Directory.Exists(Library) ? Library : "")
 		};
 		while (dialog.ShowDialog(owner) == DialogResult.OK)

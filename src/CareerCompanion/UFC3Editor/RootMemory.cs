@@ -87,7 +87,7 @@ internal static class RootMemory
 		{
 			list.Add(game);
 			string outer = Path.GetDirectoryName(game);
-			string inner = Path.Combine(game, GameEdition.RebornData);
+			string inner = GameEdition.Inner(game);
 			if (GameEdition.Kind(game) == GameKind.Mons && GameEdition.Kind(outer) == GameKind.Reborn)
 			{
 				list.Add(outer);

@@ -16,6 +16,7 @@ internal static partial class UnitTests
 
 	private static void Editions(string temp)
 	{
+		GameEdition.ClientHome = Path.Combine(temp, "no-client");
 		// 128 x 128 DXT1: 1024 blocks. A portrait: an empty surround, normal blocks, some reversed ones on the edge.
 		byte[] portrait = new byte[8192];
 		byte[] noise = new byte[8192];

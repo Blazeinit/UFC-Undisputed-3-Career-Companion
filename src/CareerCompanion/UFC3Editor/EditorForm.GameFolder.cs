@@ -240,7 +240,7 @@ public partial class EditorForm
 			menu.Items.Add("Fix fighter cards…", null, delegate { Guard(() => CardsDialog(null)); });
 			menu.Items.Add("Career magazine artwork…", null, delegate { Guard(MagazineOptions); });
 		}
-		if (GameEdition.Kind(root) == GameKind.Reborn)
+		if (GameEdition.Kind(root) == GameKind.Reborn && GameEdition.ClientData(root) == null)
 		{
 			menu.Items.Add("Reborn portrait settings…", null, delegate
 			{
@@ -298,7 +298,7 @@ public partial class EditorForm
 		edition.Text = (GameEdition.Kind(root) switch
 		{
 			GameKind.Mons => "UFC3MONS    /    V",
-			GameKind.Reborn => "REBORN  1.1    /    V",
+			GameKind.Reborn => "REBORN  " + GameEdition.Version(root) + "    /    V",
 			_ => "RECOMP    /    V"
 		}) + AppInfo.Display;
 		loading = true;

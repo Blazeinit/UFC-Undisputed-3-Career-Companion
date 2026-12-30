@@ -101,7 +101,7 @@ public static class Transactions
 			return relative;
 		}
 		Match match = Regex.Match(relative, "^\\.ufc3mons-[^\\\\]+\\\\user\\\\Reborn-static-[^\\\\]+\\\\(.+)$", RegexOptions.IgnoreCase);
-		return match.Success ? ("userdata\\" + match.Groups[1].Value) : (GameEdition.RebornData + "\\" + relative);
+		return match.Success ? ("userdata\\" + match.Groups[1].Value) : (Path.GetFileName(root.TrimEnd('\\')) + "\\" + relative);
 	}
 
 	/// <summary>The game's own copy of a game file (mods\X → assets\X; for Reborn, the copy kept before the first edit), or null.</summary>
@@ -211,6 +211,7 @@ public static class Transactions
 		{
 			return null;
 		}
+		Binary.Require(GameEdition.ClientData(root) == null || array.All((string p) => Path.GetFullPath(p).StartsWith(Path.GetFullPath(root).TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)), "This Reborn checks its own game files, so the Companion only changes your saves there.");
 		foreach (string key in next.Keys)
 		{
 			SafePath(root, key);
@@ -281,7 +282,7 @@ public static class Transactions
 			string text2 = SafePath(root, text);
 			string relative = text2.Substring(Path.GetFullPath(root).TrimEnd(new char[1] { '\\' }).Length + 1);
 			relative = KnownLayout(root, relative);
-			Binary.Require(relative.Equals(GameEdition.RebornData + "\\" + Magazine.Asset, StringComparison.OrdinalIgnoreCase) || relative.Equals("mods\\DAT\\stage\\u3cc-venue.txt", StringComparison.OrdinalIgnoreCase) || League.Packages.Any((string x) => string.Equals(relative, "mods\\" + x, StringComparison.OrdinalIgnoreCase)) || Regex.IsMatch(relative, "^((userdata|Xenia Canary\\\\content)\\\\([a-f0-9]+\\\\5451087D\\\\00000001\\\\)?(UFC2012_CAF_\\d{3}\\\\(CAFPRM|CAFTEX)\\.DAT|UFC2012_SYSTEM_DATA\\\\(CAFLIST|CAROLIST|CARO00[0-6])\\.DAT)|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\caf\\\\cafdata_yz\\.mpc|mods\\\\DAT\\\\stage\\\\0400_00_octlogo\\.tex|mods\\\\DAT\\\\ytx\\\\EN\\\\(career|generic|exhibition|guide|caf|shop)\\.ytx|mods\\\\DAT\\\\menu\\\\Structure\\.mpc|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\ytx\\\\EN\\\\system\\.ytx|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\shop\\\\CredShop\\.pac|(mods|UFC Undisputed Reborn 1\\.1)\\\\DAT\\\\careermode\\\\career_(background|param)\\.bin|ufc3\\.toml)$", RegexOptions.IgnoreCase), "Unsupported backup target.");
+			Binary.Require(relative.Equals(Path.GetFileName(GameEdition.Inner(root)) + "\\" + Magazine.Asset, StringComparison.OrdinalIgnoreCase) || relative.Equals("mods\\DAT\\stage\\u3cc-venue.txt", StringComparison.OrdinalIgnoreCase) || League.Packages.Any((string x) => string.Equals(relative, "mods\\" + x, StringComparison.OrdinalIgnoreCase)) || Regex.IsMatch(relative, "^((userdata|content|Xenia Canary\\\\content)\\\\([a-f0-9]+\\\\5451087D\\\\00000001\\\\)?(UFC2012_CAF_\\d{3}\\\\(CAFPRM|CAFTEX)\\.DAT|UFC2012_SYSTEM_DATA\\\\(CAFLIST|CAROLIST|CARO00[0-6])\\.DAT)|(mods|UFC Undisputed Reborn[^\\\\]*)\\\\DAT\\\\caf\\\\cafdata_yz\\.mpc|mods\\\\DAT\\\\stage\\\\0400_00_octlogo\\.tex|mods\\\\DAT\\\\ytx\\\\EN\\\\(career|generic|exhibition|guide|caf|shop)\\.ytx|mods\\\\DAT\\\\menu\\\\Structure\\.mpc|(mods|UFC Undisputed Reborn[^\\\\]*)\\\\DAT\\\\ytx\\\\EN\\\\system\\.ytx|(mods|UFC Undisputed Reborn[^\\\\]*)\\\\DAT\\\\shop\\\\CredShop\\.pac|(mods|UFC Undisputed Reborn[^\\\\]*)\\\\DAT\\\\careermode\\\\career_(background|param)\\.bin|ufc3\\.toml)$", RegexOptions.IgnoreCase), "Unsupported backup target.");
 			byte[] array3 = ReadMaybe(text2);
 			Binary.Require(((array3 == null) ? "absent" : Binary.Hex(array3)) == array2[2], "This file changed after the edit. Automatic restore stopped to protect newer progress: " + text2);
 			dictionary[text2] = array3;

@@ -32,6 +32,68 @@ internal static class GameEdition
 {
 	internal const string RebornData = "UFC Undisputed Reborn 1.1";
 
+	/// <summary>Where Reborn's own launcher keeps its folders (tests point this elsewhere).</summary>
+	internal static string ClientHome = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+	/// <summary>
+	/// Reborn 1.2 and later run from their own launcher: saves in %LOCALAPPDATA%\Reborn *\content, game files in the
+	/// folder of the default.xex named in launcher.settings. The launcher folder is the game's root, so saves and
+	/// backups stay inside it and the game files, which the launcher verifies, stay outside it and are only read.
+	/// Returns that game folder, or null when <paramref name="root"/> is not such a launcher folder.
+	/// </summary>
+	internal static string ClientData(string root)
+	{
+		try
+		{
+			string settings = string.IsNullOrEmpty(root) ? null : Path.Combine(root, "launcher.settings");
+			if (settings == null || !File.Exists(settings) || !Directory.Exists(Path.Combine(root, "content")))
+			{
+				return null;
+			}
+			string xex = File.ReadLines(settings).Take(20).Select((string x) => x.Trim()).FirstOrDefault((string x) => x.EndsWith("default.xex", StringComparison.OrdinalIgnoreCase) && File.Exists(x));
+			string data = (xex == null) ? null : Path.GetDirectoryName(xex);
+			return (data != null && File.Exists(Path.Combine(data, Catalog))) ? data : null;
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException)
+		{
+			return null;
+		}
+	}
+
+	/// <summary>Reborn launcher folders on this PC, newest first.</summary>
+	internal static List<string> Clients()
+	{
+		try
+		{
+			return Directory.GetDirectories(ClientHome, "*Reborn*").Where((string x) => ClientData(x) != null).OrderByDescending(Directory.GetLastWriteTimeUtc).ToList();
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+		{
+			return new List<string>();
+		}
+	}
+
+	/// <summary>The "UFC Undisputed Reborn x.y" folder inside a game folder, whatever its version.</summary>
+	internal static string Inner(string root)
+	{
+		try
+		{
+			string found = Directory.Exists(root) ? Directory.GetDirectories(root, "UFC Undisputed Reborn*").Where((string x) => File.Exists(Path.Combine(x, Catalog))).OrderByDescending((string x) => x, StringComparer.OrdinalIgnoreCase).FirstOrDefault() : null;
+			return found ?? Path.Combine(root, RebornData);
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+		{
+			return Path.Combine(root, RebornData);
+		}
+	}
+
+	/// <summary>"1.2" for a Reborn game, from its game folder's name.</summary>
+	internal static string Version(string root)
+	{
+		var match = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(RebornFolder(root).TrimEnd('\\')), @"\d+(\.\d+)+");
+		return match.Success ? match.Value : "";
+	}
+
 	private const string Catalog = "DAT\\static_x.mpc";
 
 	/// <summary>UFC3MONS's own folder inside a game folder it has run, or null.</summary>
@@ -62,13 +124,17 @@ internal static class GameEdition
 			{
 				return GameKind.None;
 			}
+			if (ClientData(root) != null)
+			{
+				return GameKind.Reborn;
+			}
 			if (IsMons(root))
 			{
 				return File.Exists(Path.Combine(root, Catalog)) ? GameKind.Mons : GameKind.None;
 			}
-			if (Directory.Exists(Path.Combine(root, RebornData, "DAT")))
+			if (Directory.Exists(Path.Combine(Inner(root), "DAT")))
 			{
-				return (File.Exists(Path.Combine(root, RebornData, Catalog)) && Directory.Exists(Path.Combine(root, "Xenia Canary"))) ? GameKind.Reborn : GameKind.None;
+				return (File.Exists(Path.Combine(Inner(root), Catalog)) && Directory.Exists(Path.Combine(root, "Xenia Canary"))) ? GameKind.Reborn : GameKind.None;
 			}
 			return (File.Exists(Path.Combine(root, "ufc3.exe")) && File.Exists(Binary.Asset(root, Catalog))) ? GameKind.Recomp : GameKind.None;
 		}
@@ -83,8 +149,8 @@ internal static class GameEdition
 		return Kind(root) switch
 		{
 			GameKind.Recomp => "Recomp" + ((GameProcess.RecompVersion(root) == null) ? "" : (" " + GameProcess.RecompVersion(root))),
-			GameKind.Reborn => "Reborn 1.1 (Xenia)",
-			GameKind.Mons => "Reborn 1.1 (UFC3MONS)",
+			GameKind.Reborn => "Reborn " + Version(root) + ((ClientData(root) != null) ? "" : " (Xenia)"),
+			GameKind.Mons => "Reborn " + Version(root) + " (UFC3MONS)",
 			_ => "Unknown game"
 		};
 	}
@@ -92,7 +158,7 @@ internal static class GameEdition
 	/// <summary>The folder holding DAT for a Reborn game.</summary>
 	internal static string RebornFolder(string root)
 	{
-		return IsMons(root) ? root : Path.Combine(root, RebornData);
+		return ClientData(root) ?? (IsMons(root) ? root : Inner(root));
 	}
 
 	internal static string Saves(string root)
@@ -101,6 +167,10 @@ internal static class GameEdition
 		{
 			string path = Path.Combine(MonsHome(root), "user");
 			return Newest(path, "Reborn-static-*") ?? Path.Combine(path, "Reborn-static-r9");
+		}
+		if (ClientData(root) != null)
+		{
+			return Path.Combine(root, "content");
 		}
 		return Path.Combine(root, Binary.Reborn(root) ? "Xenia Canary\\content" : "userdata");
 	}
@@ -115,13 +185,22 @@ internal static class GameEdition
 		{
 			return null;
 		}
-		foreach (string item in new string[4]
+		string picked = Path.GetFullPath(folder).TrimEnd('\\');
+		string client = Clients().FirstOrDefault((string x) => (ClientData(x) + "\\").StartsWith(picked + "\\", StringComparison.OrdinalIgnoreCase));
+		if (client != null)
 		{
-			folder,
-			Path.Combine(folder, "Undisputed Reborn 1.1", RebornData),
-			Path.Combine(folder, "Undisputed Reborn 1.1"),
-			Path.Combine(folder, RebornData)
-		})
+			return client;
+		}
+		List<string> tries = new List<string> { folder, Inner(folder) };
+		if (Directory.Exists(folder))
+		{
+			foreach (string child in Directory.GetDirectories(folder, "Undisputed Reborn*"))
+			{
+				tries.Add(Inner(child));
+				tries.Add(child);
+			}
+		}
+		foreach (string item in tries)
 		{
 			if (Kind(item) != GameKind.None)
 			{
@@ -151,6 +230,10 @@ internal static class GameEdition
 		{
 			add(item);
 		}
+		foreach (string item4 in Clients())
+		{
+			add(item4);
+		}
 		List<string> folders = new List<string>();
 		foreach (string item2 in MonsSources(monsSettings))
 		{
@@ -164,7 +247,7 @@ internal static class GameEdition
 				foreach (string directory in Directory.GetDirectories(library))
 				{
 					folders.Add(directory);
-					folders.Add(Path.Combine(directory, "Undisputed Reborn 1.1"));
+					folders.AddRange(Directory.GetDirectories(directory, "Undisputed Reborn*"));
 				}
 			}
 		}
@@ -174,7 +257,7 @@ internal static class GameEdition
 		foreach (string item3 in folders.Where((string x) => !string.IsNullOrEmpty(x)))
 		{
 			add(item3);
-			add(Path.Combine(item3, RebornData));
+			add(Inner(item3));
 		}
 		return list.OrderBy((string x) => Kind(x)).ToList();
 	}
@@ -221,6 +304,12 @@ internal static class GameEdition
 	/// <summary>How to start a Reborn game.</summary>
 	internal static ProcessStartInfo Launch(string root)
 	{
+		if (ClientData(root) != null)
+		{
+			string exe = Path.Combine(root, "Reborn Client.exe");
+			Binary.Require(File.Exists(exe), "Start Reborn with its own launcher.");
+			return new ProcessStartInfo(exe) { WorkingDirectory = root, UseShellExecute = true };
+		}
 		if (IsMons(root))
 		{
 			string text = MonsProgram(root);
@@ -244,7 +333,7 @@ internal static class GameEdition
 	internal static bool IsGameProcess(string name)
 	{
 		string text = (name ?? "").ToLowerInvariant();
-		return text == "ufc3" || text.StartsWith("xenia") || text.StartsWith("ufc3-original") || text.StartsWith("ufc3-launcher") || text.StartsWith("ufc3-reborn") || text.StartsWith("undisputed reborn online");
+		return text == "ufc3" || text.StartsWith("xenia") || text == "reborn_emulator" || text.StartsWith("ufc3-original") || text.StartsWith("ufc3-launcher") || text.StartsWith("ufc3-reborn") || text.StartsWith("undisputed reborn online");
 	}
 
 	internal static bool Running()

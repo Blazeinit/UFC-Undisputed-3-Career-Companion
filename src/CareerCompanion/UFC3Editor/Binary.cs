@@ -195,7 +195,7 @@ public static class Binary
 	{
 		if (root != null)
 		{
-			return Directory.Exists(Path.Combine(root, GameEdition.RebornData, "DAT")) || GameEdition.IsMons(root);
+			return GameEdition.ClientData(root) != null || Directory.Exists(Path.Combine(GameEdition.Inner(root), "DAT")) || GameEdition.IsMons(root);
 		}
 		return false;
 	}
